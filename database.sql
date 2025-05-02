@@ -1,0 +1,28 @@
+CREATE TABLE users(
+    user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    password_ TEXT NOT NULL,
+    full_name TEXT NOT NULL
+);
+CREATE TABLE user_roles(
+    user_id INTEGER,
+    role TEXT CHECK (role IN ('client', 'freelancer', 'admin')),
+    PRIMARY KEY (user_id, role),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+CREATE TABLE categories(
+    category_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL
+);
+CREATE TABLE services(
+    service_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    freelancer_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT,
+    category_id INTEGER,
+    price REAL NOT NULL,
+    delivery_time_days INTEGER NOT NULL,
+    FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
+    FOREIGN KEY (category_id) REFERENCES categories(category_id)
+);
