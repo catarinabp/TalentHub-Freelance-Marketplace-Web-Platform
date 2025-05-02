@@ -99,6 +99,6 @@ The database will be automatically created and populated with initial data when 
 
 ## Authors
 - Ana Catarina Patrício | up202107383
-- [Team Member 2]
+- Hugo André Afonso Ribeiro | up202304496
 - [Team Member 3]
 
