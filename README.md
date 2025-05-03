@@ -100,5 +100,5 @@ The database will be automatically created and populated with initial data when 
 ## Authors
 - Ana Catarina Patrício | up202107383
 - Hugo André Afonso Ribeiro | up202304496
-- [Team Member 3]
+- Joana Couto Salgado | up202305013
 
