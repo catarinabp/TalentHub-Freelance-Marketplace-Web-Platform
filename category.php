@@ -1,24 +1,16 @@
 <?php
 $db = new SQLite3('database.db');
-
 if (!isset($_GET['name'])) {
     die("Category not specified.");
 }
-
 $categoryName = $_GET['name'];
-
-// Get the category ID
 $stmt = $db->prepare("SELECT category_id FROM categories WHERE name = ?");
 $stmt->bindValue(1, $categoryName, SQLITE3_TEXT);
 $result = $stmt->execute()->fetchArray();
-
 if (!$result) {
     die("Category not found.");
 }
-
 $categoryId = $result['category_id'];
-
-// Get services in that category
 $stmt = $db->prepare("
   SELECT s.*, u.username 
   FROM services s 
@@ -28,7 +20,6 @@ $stmt = $db->prepare("
 $stmt->bindValue(1, $categoryId, SQLITE3_INTEGER);
 $services = $stmt->execute();
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -36,9 +27,7 @@ $services = $stmt->execute();
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <h1><?= htmlspecialchars($categoryName) ?> Services</h1>
-
 <section class="service-list-category">
   <?php while ($service = $services->fetchArray()): ?>
     <div class="service-card-category">
@@ -47,10 +36,11 @@ $services = $stmt->execute();
       <p><strong>By: <?= htmlspecialchars($service['username']) ?></p>
       <p><strong>Price: $<?= $service['price'] ?></p>
       <p><strong>Delivery: <?= $service['delivery_time_days'] ?> Days</p>
-      <button>View Details</button>
+      <a href="service.php?id=<?= $service['service_id'] ?>">
+        <button>View Details</button>
+      </a>  
     </div>
   <?php endwhile; ?>
 </section>
-
 </body>
 </html>
