@@ -13,8 +13,8 @@
       <h1>TalentHub</h1>
       <nav>
         <ul class="nav-links">
-          <li><a href="#" onclick="loadPage('register')">Register</a></li>
-          <li><a href="#" onclick="loadPage('login')">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login.html">Login</a></li>
           <li><a href="#" onclick="logout()">Logout</a></li>
         </ul>
       </nav>
@@ -39,7 +39,28 @@
       </select>
       <button onclick="applyFilters()">Filter</button>
     </section>
-  
+    <section class="category-buttons">
+      <button class="category-card" data-category="programming">
+        💻
+        <span>Programming & Tech</span>
+      </button>
+      <button class="category-card" data-category="design">
+        🎨
+        <span>Graphics & Design</span>
+      </button>
+      <button class="category-card" data-category="marketing">
+        📱
+        <span>Digital Marketing</span>
+      </button>
+      <button class="category-card" data-category="writing">
+        ✍️
+        <span>Writing & Translation</span>
+      </button>
+      <button class="category-card" data-category="video">
+        🎥
+        <span>Video & Animation</span>
+      </button>
+    </section>
     <section id="service-list" class="service-list">
       <!-- Exemplo de um serviço -->
       <div class="service-card">
