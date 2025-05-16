@@ -1,22 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Register - TalentHub</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body class="register-page">
-  <div class="register-container">
-    <h1>Join TalentHub</h1>
-    <form action="register.php" method="POST" class="register-form">
-      <input type="text" name="full_name" placeholder="Full Name" required />
-      <input type="text" name="username" placeholder="Username" required />
-      <input type="email" name="email" placeholder="Email" required />
-      <input type="password" name="password" placeholder="Password" required />
-      <button type="submit">Register</button>
-    </form>
-    <p>Already have an account? <a href="login.html">Log in</a></p>
-  </div>
-</body>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="register.css" />
+
+  </head>
+  <body>
+    <div class="register">
+      <div class="div">
+        <header class="header">
+          <div class="text-wrapper">TalentHub</div>
+          <div class="text-wrapper-2">Find Talent</div>
+          <div class="text-wrapper-3">Work with us</div>
+          <div class="text-wrapper-4">My profile</div>
+          <div class="cart-button"><div class="text-wrapper-5">Log in</div></div>
+        </header>
+        <div class="background-shadow">
+          <div class="heading"><div class="text-wrapper-6">Join TalentHub</div></div>
+          <div class="form">
+            <div class="input"><input class="container" placeholder="Full Name" type="text" /></div>
+            <div class="input"><input class="container-2" placeholder="Username" type="text" /></div>
+            <div class="input"><input class="container-3" placeholder="Email" type="email" /></div>
+            <div class="input">
+              <div class="div-wrapper"><div class="text-wrapper-7">Password</div></div>
+            </div>
+            <button class="button-margin">
+              <button class="button"><div class="text-wrapper-8">Register</div></button>
+            </button>
+          </div>
+          <div class="container-4">
+            <div class="already-have-an">Already have an account?</div>
+            <div class="link"><div class="text-wrapper-9">Log in</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
