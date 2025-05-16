@@ -192,6 +192,7 @@
   }
   
   .category-card {
+    text-decoration: none;
     background-color: #ECE2D0;
     border: none;
     border-radius: 12px;
