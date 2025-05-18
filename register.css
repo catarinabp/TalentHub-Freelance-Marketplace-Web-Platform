@@ -152,7 +152,7 @@ a {
   position: relative;
   width: fit-content;
   margin-top: -1.00px;
-  font-family: "Newsreader-Bold", Helvetica;
+  font-family: "Newsreader", Helvetica;
   font-weight: 700;
   color: #8a7a79;
   font-size: 39px;
@@ -306,8 +306,8 @@ a {
 .register .container-4 {
   width: 582px;
   justify-content: center;
-  position: absolute;
-  top: 409px;
+  position: relative;
+  top: 430px;
   left: 32px;
   display: flex;
   align-items: flex-start;
