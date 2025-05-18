@@ -38,7 +38,7 @@ a {
     width: 1020px;
     top: 193px;
     left: 210px;
-    font-family: "Newsreader-Regular", Helvetica;
+    font-family: "Newsreader", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 64px;
@@ -52,7 +52,7 @@ a {
   }
   
   .homepage .span {
-    font-family: "Newsreader-Italic", Helvetica;
+    font-family: "Newsreader", Helvetica;
     font-style: italic;
     letter-spacing: -0.82px;
   }
@@ -75,7 +75,8 @@ a {
     height: 26px;
     top: 20px;
     left: 22px;
-    font-family: "Inter-SemiBold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: semi-bold;
     font-weight: 600;
     color: #ffffff;
     font-size: 20px;
@@ -89,7 +90,7 @@ a {
     height: 32px;
     top: 429px;
     left: 588px;
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 25px;
@@ -103,7 +104,7 @@ a {
     width: 854px;
     top: 1421px;
     left: 277px;
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 20px;
@@ -112,7 +113,7 @@ a {
   }
   
   .homepage .text-wrapper-3 {
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 20px;
@@ -121,7 +122,8 @@ a {
   }
   
   .homepage .text-wrapper-4 {
-    font-family: "Inter-Bold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: bold;
     font-weight: 700;
   }
   
@@ -130,7 +132,8 @@ a {
     width: 181px;
     top: 1426px;
     left: 96px;
-    font-family: "Inter-SemiBold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: semi-bold;
     font-weight: 600;
     color: #000000;
     font-size: 14px;
@@ -139,11 +142,12 @@ a {
   }
   
   .homepage .our-mission {
-    top: 1652px;
+    top: 1710px;
     position: absolute;
     width: 181px;
     left: 93px;
-    font-family: "Inter-SemiBold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: semi-bold;
     font-weight: 600;
     color: #000000;
     font-size: 14px;
@@ -152,11 +156,12 @@ a {
   }
   
   .homepage .our-values {
-    top: 1713px;
+    top: 1772px;
     position: absolute;
     width: 181px;
     left: 93px;
-    font-family: "Inter-SemiBold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: semi-bold;
     font-weight: 600;
     color: #000000;
     font-size: 14px;
@@ -169,7 +174,8 @@ a {
     width: 736px;
     top: 1203px;
     left: 658px;
-    font-family: "Inter-Bold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: bold;
     font-weight: 400;
     color: #000000;
     font-size: 14px;
@@ -183,7 +189,7 @@ a {
   }
   
   .homepage .text-wrapper-7 {
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     letter-spacing: -0.02px;
   }
   
@@ -238,7 +244,7 @@ a {
     position: absolute;
     top: 40px;
     left: 96px;
-    font-family: "Newsreader-Medium", Helvetica;
+    font-family: "Newsreader", Helvetica;
     font-weight: 500;
     color: #8a7a7a;
     font-size: 32px;
@@ -252,7 +258,7 @@ a {
     height: 21px;
     top: 45px;
     left: 820px;
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 16px;
@@ -267,7 +273,7 @@ a {
     height: 21px;
     top: 44px;
     left: 946px;
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 16px;
@@ -282,7 +288,7 @@ a {
     height: 21px;
     top: 45px;
     left: 1093px;
-    font-family: "Inter-Regular", Helvetica;
+    font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
     font-size: 16px;
@@ -308,7 +314,8 @@ a {
     height: 21px;
     top: 12px;
     left: 40px;
-    font-family: "Inter-SemiBold", Helvetica;
+    font-family: "Inter", Helvetica;
+    font-style: semi-bold;
     font-weight: 600;
     color: #ffffff;
     font-size: 16px;
