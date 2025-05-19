@@ -129,7 +129,7 @@ a {
 .register .background-shadow {
   position: absolute;
   width: 646px;
-  height: 483px;
+  height: 499px;
   top: 307px;
   left: 397px;
   background-color: #ffffff;
@@ -200,7 +200,7 @@ a {
   font-family: "Inter", Helvetica;
   font-weight: 400;
   color: #757575;
-  font-size: 15.6px;
+  font-size: 16px;
   letter-spacing: 0;
   line-height: normal;
 }
@@ -216,12 +216,44 @@ a {
   font-family: "Inter", Helvetica;
   font-weight: 400;
   color: #757575;
-  font-size: 15.2px;
+  font-size: 16px;
   letter-spacing: 0;
   line-height: normal;
 }
 
 .register .container-3 {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  padding: 0px 0px 1px;
+  border: none;
+  background: none;
+  margin-top: -1.00px;
+  font-family: "Inter", Helvetica;
+  font-weight: 400;
+  color: #757575;
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.register .container-4 {
+  position: relative;
+  align-self: stretch; 
+  width: 100%;
+  padding: 0px 0px 1px;
+  border: none;
+  background: none;
+  margin-top: -1.00px;
+  font-family: "Inter", Helvetica;
+  font-weight: 400;
+  color: #757575;
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.register .container-5 {
   position: relative;
   align-self: stretch;
   width: 100%;
@@ -248,17 +280,6 @@ a {
   padding: 0px 0px 1px;
 }
 
-.register .text-wrapper-7 {
-  position: relative;
-  align-self: stretch;
-  margin-top: -1.00px;
-  font-family: "Inter", Helvetica;
-  font-weight: 400;
-  color: #757575;
-  font-size: 15.2px;
-  letter-spacing: 0;
-  line-height: normal;
-}
 
 .register .button-margin {
   all: unset;
@@ -303,16 +324,17 @@ a {
   font-style: var(--semantic-button-font-style);
 }
 
-.register .container-4 {
-  width: 582px;
-  justify-content: center;
-  position: absolute;
-  top: 440px;
-  left: 32px;
+.register .container-6 {
+  position: relative;
+  top: 480px;
+  width: 100%;
   display: flex;
-  align-items: flex-start;
-  padding: 0px 0px 1px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px; /* espaço acima */
+  margin-top: 20px;  /* ou outro valor conforme o necessário */
 }
+
 
 .register .already-have-an {
   position: relative;
