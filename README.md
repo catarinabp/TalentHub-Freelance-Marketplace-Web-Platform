@@ -8,6 +8,10 @@ This platform connects freelancers and clients, allowing users to list services,
 
 - Link for the project's mockup: https://www.figma.com/proto/ed6I3j7JBZyoiY62Q4MYVZ/up202305013's-team-library?node-id=0-1&t=uFa8xeb67cH8BAia-1
 
+- Screenshot with the flow of the project's mockup:
+![Project's mochup flow](imagens/Project's%20Mochup%20flow.png)
+
+
 ## Features
 
 ### User Types
