@@ -65,31 +65,14 @@ This platform connects freelancers and clients, allowing users to list services,
 - SQLite 3
 - Git
 
-### Local Development Setup
-1. Clone the repository:
-   ```
-   git clone https://github.com/yourusername/freelance-marketplace.git
-   ```
+## About the CSS file
+Currently, this platform is optimized for desktop use in fullscreen mode. While developing the interface, we prioritized pixel-perfect alignment with the original mockup, which meant we didn’t get to fully adapt the design for other screen sizes.
 
-2. Navigate to project directory:
-   ```
-   cd freelance-marketplace
-   ```
+We’re aware that adapting the platform for various devices and screen sizes is an important step, and given more time, enhancing its responsiveness would be a key next phase.
 
-3. Start the PHP development server:
-   ```
-   php -S localhost:9000
-   ```
+Thank you for understanding!
 
-4. Access the website in your browser:
-   ```
-   http://localhost:9000/
-   ```
-
-### Database Setup
-The database will be automatically created and populated with initial data when you first access the website. If you wish to reset the database, delete the `database.db` file and refresh the page.
-
-## Additional Features (Planned)
+## Additional Features (Ideas)
 - Rating and review system (still not implemented)
 - Promotional features for service visibility (still not implemented)
 - Analytics dashboard for freelancers (still not implemented)
