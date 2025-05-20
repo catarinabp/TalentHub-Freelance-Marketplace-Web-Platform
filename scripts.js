@@ -12,3 +12,19 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+  fetch(`search.php?term=${encodeURIComponent(term)}&category=${encodeURIComponent(cat)}&price=${encodeURIComponent(pri)}`)
+  .then(response => response.json())
+  .then(data => {
+    console.log("Fetched data:", data); // Add this
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+    if (data.length === 0) {
+      results.innerHTML = "<p>No results found.</p>";
+    } else {
+      data.forEach(item => {
+        const div = document.createElement("div");
+        div.innerHTML = `<strong>${item.name}</strong><br>Category: ${item.category}<br>Price: ${item.price}`;
+        results.appendChild(div);
+      });
+    }
+  });  

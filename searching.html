@@ -98,16 +98,80 @@
           <a href="myprofile.html"><div class="text-wrapper-12">My profile</div></a>
           <a href="login.html"><div class="my-profile"><div class="text-wrapper-13">Log in</div></div></a>
         </header>
+        <style>
+          #results {
+            position: absolute;
+            background-color: white;
+            border: 1px solid #ccc;
+            width: 100%;
+            z-index: 10;
+            max-height: 100px;
+            overflow-y: auto;
+            display: none;
+          }
+          #results div {
+            padding: 10px;
+            cursor: pointer;
+          }
+          #results div:hover {
+            background-color: #f0f0f0;
+          }
+        </style>
+        
         <div class="search">
-          <div class="input"><input class="container" placeholder="Search for services..." type="text" /></div>
+          <div class="input">
+            <input id="searchInput" class="container" placeholder="Search for services..." type="text" />
+            <div id="results"></div>
+          </div>
           <div class="options">
-            <div class="div-wrapper"><div class="text-wrapper-14">All Categories</div></div>
+            <div class="div-wrapper">
+              <div class="text-wrapper-14" id="categorySelect" data-value="">All Categories</div>
+            </div>
           </div>
           <div class="container-wrapper">
-            <div class="div-wrapper"><div class="text-wrapper-15">All Prices</div></div>
+            <div class="div-wrapper">
+              <div class="text-wrapper-15" id="priceSelect" data-="">All Prices</div>
+            </div>
           </div>
-          <button class="button-2"><div class="text-wrapper-16">Filter</div></button>
+          <button class="button-2" id="filterButton">
+            <div class="text-wrapper-16">Filter</div>
+          </button>
         </div>
+        <script>
+          const input = document.getElementById('searchInput');
+          const category = document.getElementById('categorySelect');
+          const price = document.getElementById('priceSelect');
+          const button = document.getElementById('filterButton');
+          const results = document.getElementById('results');
+          function fetchResults() {
+            const term = input.value;
+            const cat = category.dataset.value || '';
+            const pri = price.dataset.value || '';
+            if (term.trim() === '') {
+              results.innerHTML = '';
+              results.style.display = 'none';
+              return;
+            }
+            fetch(`search.php?term=${encodeURIComponent(term)}&category=${encodeURIComponent(cat)}&price=${encodeURIComponent(pri)}`)
+              .then(response => response.json())
+              .then(data => {
+                if (data.length === 0) {
+                  results.innerHTML = '<div>No results found</div>';
+                } else {
+                  results.innerHTML = data.map(item => `<div>${item.name}</div>`).join('');
+                }
+                results.style.display = 'block';
+              });
+          }
+          input.addEventListener('input', fetchResults);
+          button.addEventListener('click', fetchResults);
+          input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              fetchResults();
+            }
+          });
+        </script>
         <div class="rodap">
           <div class="overlap-group"><div class="text-wrapper-17">© 2025 TalentHub</div></div>
         </div>
