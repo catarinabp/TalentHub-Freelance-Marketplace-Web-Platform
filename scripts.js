@@ -12,3 +12,48 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const receiverId = urlParams.get('receiver_id');
+  document.getElementById("receiver-id").value = receiverId;
+
+  const messageList = document.getElementById("message-list");
+
+  function loadMessages() {
+    fetch(`get_messages.php?other_user_id=${receiverId}`)
+      .then(res => res.json())
+      .then(messages => {
+        messageList.innerHTML = '';
+        messages.forEach(msg => {
+          const div = document.createElement('div');
+          div.classList.add('message');
+          div.classList.add(msg.sender_id == receiverId ? 'them' : 'me');
+          div.textContent = msg.content;
+          messageList.appendChild(div);
+        });
+        messageList.scrollTop = messageList.scrollHeight;
+      });
+  }
+
+  document.getElementById('message-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+
+    fetch('send_message.php', {
+      method: 'POST',
+      body: formData
+    })
+      .then(res => res.text())
+      .then(response => {
+        if (response.includes("Message sent")) {
+          e.target.reset();
+          loadMessages();
+        } else {
+          alert("Failed to send: " + response);
+        }
+      });
+  });
+
+  loadMessages();
+});
