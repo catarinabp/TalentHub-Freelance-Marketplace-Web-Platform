@@ -1,22 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Register - TalentHub</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body class="register-page">
-  <div class="register-container">
-    <h1>Join TalentHub</h1>
-    <form action="register.php" method="POST" class="register-form">
-      <input type="text" name="full_name" placeholder="Full Name" required />
-      <input type="text" name="username" placeholder="Username" required />
-      <input type="email" name="email" placeholder="Email" required />
-      <input type="password" name="password" placeholder="Password" required />
-      <button type="submit">Register</button>
-    </form>
-    <p>Already have an account? <a href="login.html">Log in</a></p>
-  </div>
-</body>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+    <link rel="stylesheet" href="register.css" />
+  </head>
+  <body>
+    <div class="register">
+      <div class="div">
+        <header class="header">
+          <a href="homepage.html"><div class="text-wrapper">TalentHub</div></a>
+          <a href="searching.html"><div class="text-wrapper-2">Find Talent</div></a>
+          <a href=""><div class="text-wrapper-3">Become a Seller</div></a>
+          <a href="myprofile.html"><div class="text-wrapper-4">My profile</div></a>
+          <a href="login.html"><div class="cart-button"><div class="text-wrapper-5">Log in</div></div></a>
+        </header>
+        <div class="background-shadow">
+          <div class="heading">
+            <div class="text-wrapper-6">Join TalentHub</div>
+          </div>
+          <form class="form" method="POST" action="/submit-registration">
+            <div class="input">
+              <input class="container" name="fullName" placeholder="Full Name" type="text" required />
+            </div>
+            <div class="input">
+              <input class="container-2" name="username" placeholder="Username" type="text" required />
+            </div>
+            <div class="input">
+              <input class="container-3" name="email" placeholder="Email" type="email" required />
+            </div>
+            <div class="input">
+              <input class="container-4" name="password" placeholder="Password" type="password" required />
+            </div>
+            <div class="input">
+              <input class="container-5" name="confirmPassword" placeholder="Confirm password" type="password" required />
+            </div>
+            <button class="button-margin" type="submit" href="searching.html">
+              <div class="button"><div class="text-wrapper-8">Register</div></div>
+            </button>
+          </form>
+
+          <div class="container-6">
+            <div class="already-have-an">Already have an account?</div>
+            <a href="login.html"><div class="link"><div class="text-wrapper-9">Log in</div></div></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

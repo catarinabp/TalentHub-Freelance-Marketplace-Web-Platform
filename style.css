@@ -259,12 +259,12 @@
 }
 
 .register-form input:focus {
-  border-color: #80BDC7;
+  border-color: #7a6b6b;
   outline: none;
 }
 
 .register-form button {
-  background-color: #80BDC7;
+  background-color: #8a7a7a;
   color: white;
   padding: 0.75rem;
   width: 100%;
@@ -277,11 +277,11 @@
 }
 
 .register-form button:hover {
-  background-color: #5aa3ae;
+  background-color: #f9f6f0;
 }
 
 .register-container a {
-  color: #F2BAC9;
+  color: #8a7a7a;
   text-decoration: none;
 }
 
@@ -331,14 +331,14 @@ body {
 }
 
 .message.me {
-  background-color: #80BDC7;
+  background-color: #8a7a7a;
   color: white;
   float: right;
   text-align: right;
 }
 
 .message.them {
-  background-color: #F2BAC9;
+  background-color: #8a7a7a;
   color: #333;
   float: left;
 }

@@ -1,0 +1,391 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  height: 100%;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+
+
+.my-profile {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .my-profile .div {
+    background-color: #ffffff;
+    overflow: hidden;
+    width: 1440px;
+    height: 1024px;
+    position: relative;
+  }
+  
+  .my-profile .page-heading {
+    position: absolute;
+    width: 1440px;
+    height: 149px;
+    top: 112px;
+    left: 0;
+    background-color: #ffffff;
+  }
+  
+  .my-profile .text-wrapper {
+    height: 77px;
+    top: 55px;
+    left: 96px;
+    font-family: "Newsreader", Helvetica;
+    font-size: 64px;
+    letter-spacing: -1.28px;
+    line-height: 76.8px;
+    position: absolute;
+    font-weight: 400;
+    color: #000000;
+    white-space: nowrap;
+  }
+  
+  .my-profile .divider {
+    position: absolute;
+    width: 1256px;
+    height: 2px;
+    top: 147px;
+    left: 92px;
+    object-fit: cover;
+  }
+  
+  .my-profile .header {
+    position: absolute;
+    width: 1440px;
+    height: 112px;
+    top: 0;
+    left: 1px;
+    background-color: transparent;
+  }
+  
+  .my-profile .text-wrapper-2 {
+    position: absolute;
+    top: 40px;
+    left: 96px;
+    font-family: "Newsreader", Helvetica;
+    font-weight: 500;
+    color: #8a7a7a;
+    font-size: 32px;
+    letter-spacing: -0.32px;
+    line-height: 32px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-3 {
+    position: absolute;
+    height: 21px;
+    top: 45px;
+    left: 820px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-4 {
+    position: absolute;
+    height: 21px;
+    top: 45px;
+    left: 943px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-5 {
+    height: 21px;
+    top: 45px;
+    left: 1093px;
+    font-family: "Inter", Helvetica;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    position: absolute;
+    font-weight: 400;
+    color: #000000;
+    white-space: nowrap;
+  }
+  
+  .my-profile .cart-button {
+    position: absolute;
+    width: 126px;
+    height: 48px;
+    top: 32px;
+    left: 1218px;
+    background-color: #8a7a7a;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .my-profile .text-wrapper-6 {
+    left: 40px;
+    position: absolute;
+    height: 21px;
+    top: 12px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .profile {
+    position: absolute;
+    width: 395px;
+    height: 618px;
+    top: 301px;
+    left: 96px;
+    background-color: #fafaf5;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid;
+    border-color: #e6e6e6;
+  }
+  
+  .my-profile .text-wrapper-7 {
+    position: absolute;
+    top: 492px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-8 {
+    position: absolute;
+    top: 522px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #5a8188;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-9 {
+    position: absolute;
+    top: 564px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #6d6d6d;
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .imagem {
+    position: absolute;
+    width: 395px;
+    height: 470px;
+    top: 0;
+    left: 0;
+    box-shadow: 0px 4px 4px #5a8188;
+  }
+  
+  .my-profile .profile-2 {
+    position: absolute;
+    width: 756px;
+    height: 618px;
+    top: 301px;
+    left: 565px;
+    background-color: #fafaf5;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid;
+    border-color: #e6e6e6;
+  }
+  
+  .my-profile .text-wrapper-10 {
+    position: absolute;
+    width: 252px;
+    top: 46px;
+    left: 252px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 25px;
+    letter-spacing: 0;
+    line-height: 32.5px;
+  }
+  
+  .my-profile .overlap-group {
+    position: absolute;
+    width: 378px;
+    height: 67px;
+    top: 493px;
+    left: 185px;
+  }
+  
+  .my-profile .text-wrapper-11 {
+    position: absolute;
+    width: 267px;
+    top: 0;
+    left: 55px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 25px;
+    letter-spacing: 0;
+    line-height: 32.5px;
+  }
+  
+  .my-profile .text-wrapper-12 {
+    position: absolute;
+    top: 41px;
+    left: 0;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-13 {
+    position: absolute;
+    top: 137px;
+    left: 84px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-14 {
+    position: absolute;
+    top: 194px;
+    left: 84px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-15 {
+    top: 251px;
+    left: 84px;
+    position: absolute;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .text-wrapper-16 {
+    top: 307px;
+    left: 82px;
+    position: absolute;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+  
+  .my-profile .div-wrapper {
+    position: absolute;
+    width: 126px;
+    height: 48px;
+    top: 379px;
+    left: 315px;
+    background-color: #b53232;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .my-profile .text-wrapper-17 {
+    left: 34px;
+    position: absolute;
+    height: 21px;
+    top: 12px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+  }
+
+  
+
+  :root {
+    --fuschia-100: rgba(239, 93, 168, 1);
+    --fuschia-80: rgba(241, 120, 182, 1);
+    --fuschia-60: rgba(252, 221, 236, 1);
+    --iris-100: rgba(93, 95, 239, 1);
+    --iris-80: rgba(120, 121, 241, 1);
+    --iris-60: rgba(165, 166, 246, 1);
+    --header-1-font-family: "Work Sans", Helvetica;
+    --header-1-font-weight: 700;
+    --header-1-font-size: 34px;
+    --header-1-letter-spacing: -0.68px;
+    --header-1-line-height: normal;
+    --header-1-font-style: normal;
+    --header-2-font-family: "Work Sans", Helvetica;
+    --header-2-font-weight: 700;
+    --header-2-font-size: 20px;
+    --header-2-letter-spacing: -0.4px;
+    --header-2-line-height: normal;
+    --header-2-font-style: normal;
+    --body-font-family: "Work Sans", Helvetica;
+    --body-font-weight: 400;
+    --body-font-size: 13px;
+    --body-letter-spacing: -0.26px;
+    --body-line-height: normal;
+    --body-font-style: normal;
+  }
+
+  
+  
