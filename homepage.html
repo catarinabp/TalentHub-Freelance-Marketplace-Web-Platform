@@ -1,83 +1,582 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="utf-8" />
-
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentHub - Helping Talent Shine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-      </style>
-
-    <link rel="stylesheet" href="homepage.css" />
-
-  </head>
-  <body>
-    <div class="homepage">
-      <div class="div">
-        <p class="where-talent-meets">
-          <span class="text-wrapper">Helping talent</span>
-          <span class="span">Shine </span>
-          <span class="text-wrapper">one match at a </span>
-          <span class="span">Time.</span>
-        </p>
-        <a class="button" href="register.html"><div class="text-wrapper-2">Create your account</div></a>
-        <p class="p">Are you new from here?</p>
-        <p class="at-talenthub-we-re">
-          <span class="text-wrapper-3">At </span>
-          <span class="text-wrapper-4">TalentHub</span>
-          <span class="text-wrapper-3"
-            >, we’re redefining the way freelancers and clients connect. Our platform is designed to empower
-          </span>
-          <span class="text-wrapper-4">creativity</span>
-          <span class="text-wrapper-3">, </span>
-          <span class="text-wrapper-4">productivity</span>
-          <span class="text-wrapper-3">, and </span>
-          <span class="text-wrapper-4">collaboration</span>
-          <span class="text-wrapper-3">
-            by offering a seamless space where services can be listed, discovered, and delivered with ease.<br /><br />
-            Whether you're a freelancer showcasing your skills or a client searching for the perfect partner to bring your
-            project to life, our tools make the process simple and efficient — from smart search and detailed service
-            descriptions to built-in communication and secure transactions.<br /><br />
-            To create a trusted, user-first ecosystem where talent and opportunity thrive together.
-            <br /><br />
-          </span>
-          <span class="text-wrapper-4">Transparency:</span>
-          <span class="text-wrapper-3"> Clear, honest interactions for both clients and freelancers.<br /></span>
-          <span class="text-wrapper-4">Quality: </span>
-          <span class="text-wrapper-3">We prioritize skilled professionals and meaningful work.<br /></span>
-          <span class="text-wrapper-4">Accessibility:</span>
-          <span class="text-wrapper-3"> Opportunities for everyone, everywhere.<br /></span>
-          <span class="text-wrapper-4">Innovation: </span>
-          <span class="text-wrapper-3">Constantly improving tools for better connections and results.<br /></span>
-          <span class="text-wrapper-4">Community:</span>
-          <span class="text-wrapper-3"> Supporting growth through feedback, trust, and collaboration.</span>
-        </p>
-        <div class="text-wrapper-5">ABOUT US</div>
-        <div class="our-mission">OUR MISSION</div>
-        <div class="our-values">OUR VALUES</div>
-        <p class="bringing-ideas-to">
-          <span class="text-wrapper-6">Bringing ideas to life</span>
-          <span class="text-wrapper-7"> — connect with </span>
-          <span class="text-wrapper-6">experts</span>
-          <span class="text-wrapper-7"> and build your </span>
-          <span class="text-wrapper-6">vision</span>
-          <span class="text-wrapper-7">.</span>
-        </p>
-        <img class="imagem" src="imagens/coding.avif" />
-        <div class="rodap">
-          <div class="overlap-group"><div class="text-wrapper-8">© 2025 TalentHub</div></div>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            font-family: 'Newsreader', serif;
+            font-size: 32px;
+            font-weight: 500;
+            color: #8a7a7a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .logo:hover {
+            color: #6b5b5b;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #8a7a7a;
+        }
+        .login-btn {
+            background-color: #8a7a7a;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .login-btn:hover {
+            background-color: #6b5b5b;
+        }
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23000000" stop-opacity="0.05"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23a)"/></svg>');
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-family: 'Newsreader', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            color: #000;
+            letter-spacing: -1.28px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            max-width: 1020px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero h1 .highlight {
+            font-style: italic;
+            color: #8a7a7a;
+        }
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            color: #000;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #8a7a7a;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .cta-button:hover {
+            background-color: #6b5b5b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 122, 122, 0.3);
+        }
+        .content-section {
+            padding: 100px 0;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        .content-text {
+            order: 1;
+        }
+        .content-image {
+            order: 2;
+        }
+        .content-grid:nth-child(even) .content-text {
+            order: 2;
+        }
+        .content-grid:nth-child(even) .content-image {
+            order: 1;
+        }
+        .content-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .content-image img:hover {
+            transform: scale(1.02);
+        }
+        .tagline {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+        .tagline .highlight {
+            font-weight: 700;
+            color: #333;
+        }
+        .about-section {
+            background-color: #f8f9fa;
+            padding: 100px 0;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 60px;
+        }
+        .about-nav {
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+        .about-nav ul {
+            list-style: none;
+        }
+        .about-nav li {
+            margin-bottom: 30px;
+        }
+        .about-nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.56px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-left: 20px;
+        }
+        .about-nav a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background-color: #8a7a7a;
+            transition: height 0.3s ease;
+        }
+        .about-nav a:hover,
+        .about-nav a.active {
+            color: #333;
+        }
+        .about-nav a:hover::before,
+        .about-nav a.active::before {
+            height: 20px;
+        }
+        .about-content {
+            max-width: 800px;
+        }
+        .about-section-content {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .about-section-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .about-section-content h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .about-section-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .about-section-content .highlight {
+            font-weight: 700;
+            color: #333;
+        }
+        .values-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .value-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .value-item h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .value-item p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .footer {
+            background-color: #8a7a7a;
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+            margin-top: 100px;
+        }
+        .footer p {
+            font-size: 14.5px;
+        }
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-nav {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                justify-content: center;
+            }
+            .about-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 30px;
+                justify-content: center;
+            }
+            .about-nav li {
+                margin-bottom: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                transform: translateY(-50%);
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                flex-direction: column;
+                padding: 20px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero {
+                padding: 60px 0;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .content-grid:nth-child(even) .content-text,
+            .content-text {
+                order: 2;
+            }
+            .content-grid:nth-child(even) .content-image,
+            .content-image {
+                order: 1;
+            }
+            .about-nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .values-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 0;
+            }
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+            .content-section {
+                padding: 60px 0;
+            }
+            .about-section {
+                padding: 60px 0;
+            }
+            .value-item {
+                padding: 20px;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">TalentHub</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="searching.html">Find Talent</a>
+                    <a href="#">Become a Seller</a>
+                    <a href="myprofile.html">My profile</a>
+                    <a href="login.html" class="login-btn">Log in</a>
+                </nav>
+            </div>
         </div>
-        <header class="header">
-          <div class="text-wrapper-9">TalentHub</div>
-          <a href="searching.html"><div class="text-wrapper-10">Find Talent</div> </a>
-          <a> <div class="text-wrapper-11">Become a Seller</div></a>
-          <a href="myprofile.html"> <div class="text-wrapper-12">My profile</div></a>
-          <a href="login.html"><div class="cart-button"><div class="text-wrapper-13">Log in</div></div> </a>
-        </header>
-        <img class="img" src="imagens/design.avif" />
-      </div>
-    </div>
-  </body>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Helping talent <span class="highlight">Shine</span> one click at a <span class="highlight">Time.</span></h1>
+                <p class="hero-subtitle">Are you new here?</p>
+                <a href="register.html" class="cta-button">Create your account</a>
+            </div>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="container">
+            <div class="content-grid fade-in">
+                <div class="content-text">
+                    <p class="tagline">
+                        <span class="highlight">Bringing ideas to life</span> — connect with 
+                        <span class="highlight">experts</span> and build your 
+                        <span class="highlight">vision</span>.
+                    </p>
+                </div>
+                <div class="content-image">
+                    <img src="/api/placeholder/600/400" alt="Design workspace with creative tools">
+                </div>
+            </div>
+            <div class="content-grid fade-in">
+                <div class="content-text">
+                    <p class="tagline">
+                        Discover talented professionals ready to bring your projects to life. From creative design to technical development, find the perfect gig for your needs.
+                    </p>
+                </div>
+                <div class="content-image">
+                    <img src="/api/placeholder/600/400" alt="Professional working on coding project">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <nav class="about-nav">
+                    <ul>
+                        <li><a href="#about" class="nav-link active">About Us</a></li>
+                        <li><a href="#mission" class="nav-link">Our Mission</a></li>
+                        <li><a href="#values" class="nav-link">Our Values</a></li>
+                    </ul>
+                </nav>
+                <div class="about-content">
+                    <div id="about" class="about-section-content visible">
+                        <h2>About TalentHub</h2>
+                        <p>At <span class="highlight">TalentHub</span>, we're redefining the way freelancers and clients connect. Our platform is designed to empower <span class="highlight">creativity</span>, <span class="highlight">productivity</span>, and <span class="highlight">collaboration</span> by offering a seamless space where services can be listed, discovered, and delivered with ease.</p>
+                        
+                        <p>Whether you're a freelancer showcasing your skills or a client searching for the perfect partner to bring your project to life, our tools make the process simple and efficient — from smart search and detailed service descriptions to built-in communication and secure transactions.</p>
+                    </div>
+                    <div id="mission" class="about-section-content">
+                        <h2>Our Mission</h2>
+                        <p>To create a trusted, user-first ecosystem where talent and opportunity thrive together. We believe in connecting passionate professionals with meaningful projects that drive innovation and success.</p>
+                    
+                        <p>Our mission extends beyond simple matchmaking – we're building a community where creativity flourishes, businesses grow, and professional relationships are built on trust and excellence.</p>
+                    </div>
+                    <div id="values" class="about-section-content">
+                        <h2>Our Values</h2>
+                        <div class="values-list">
+                            <div class="value-item">
+                                <h3>Transparency</h3>
+                                <p>Clear, honest interactions for both clients and freelancers.</p>
+                            </div>
+                            <div class="value-item">
+                                <h3>Quality</h3>
+                                <p>We prioritize skilled professionals and meaningful work.</p>
+                            </div>
+                            <div class="value-item">
+                                <h3>Accessibility</h3>
+                                <p>Opportunities for everyone, everywhere.</p>
+                            </div>
+                            <div class="value-item">
+                                <h3>Innovation</h3>
+                                <p>Constantly improving tools for better connections and results.</p>
+                            </div>
+                            <div class="value-item">
+                                <h3>Community</h3>
+                                <p>Supporting growth through feedback, trust, and collaboration.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 TalentHub</p>
+        </div>
+    </footer>
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.about-section-content').forEach(section => {
+                    section.classList.remove('visible');
+                });
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    setTimeout(() => {
+                        targetSection.classList.add('visible');
+                    }, 150);
+                }
+            });
+        });
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
 </html>

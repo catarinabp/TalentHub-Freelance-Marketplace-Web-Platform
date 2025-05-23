@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $db = new SQLite3('database.db');
 if (!isset($_GET['id'])) {
     die("Service ID not specified.");
@@ -16,6 +18,8 @@ $service = $stmt->execute()->fetchArray();
 if (!$service) {
     die("Service not found.");
 }
+$current_user_logged_in = isset($_SESSION['user_id']);
+$is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['freelancer_id'];
 ?>
 <!DOCTYPE html>
 <html>
@@ -35,5 +39,19 @@ if (!$service) {
   <p><?= htmlspecialchars($service['features']) ?></p>
   <p><strong>Price:</strong> $<?= $service['price'] ?></p>
   <p><strong>Delivery:</strong> <?= $service['delivery_time_days'] ?> Days</p>
+  
+  <div style="margin-top: 30px; padding: 20px; border: 1px solid #ddd; background: #f9f9f9;">
+    <h3>Contact <?= htmlspecialchars($service['username']) ?></h3>
+    <?php if (!$current_user_logged_in): ?>
+      <p>Please <a href="login.php">log in</a> to contact this freelancer.</p>
+    <?php elseif ($is_own_service): ?>
+      <p>This is your own service listing.</p>
+    <?php else: ?>
+      <a href="message.html?user_id=<?= $service['freelancer_id'] ?>" 
+         style="display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+        💬 Start Conversation
+      </a>
+    <?php endif; ?>
+  </div>
 </body>
 </html>

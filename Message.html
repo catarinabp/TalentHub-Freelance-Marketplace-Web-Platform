@@ -2,21 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Messages</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="message-container">
-    <h2>Conversation</h2>
-    <div id="message-list"></div>
+    <div class="message-header">
+      <h2 id="conversation-title">Loading...</h2>
+      <div class="user-info" id="user-info"></div>
+    </div>
+    
+    <div id="message-list">
+      <div class="loading">Loading messages...</div>
+    </div>
 
-    <form id="message-form">
-      <input type="hidden" name="receiver_id" id="receiver-id" />
-      <textarea name="content" placeholder="Write a message..." required></textarea>
-      <button type="submit">Send</button>
-    </form>
+    <div class="message-form-container">
+      <form id="message-form">
+        <input type="hidden" name="receiver_id" id="receiver-id" />
+        <textarea name="content" placeholder="Write a message..." required rows="1"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
   </div>
-  </script>
+
   <script src="scripts.js"></script>
 </body>
 </html>
