@@ -65,12 +65,10 @@ This platform connects freelancers and clients, allowing users to list services,
 - SQLite 3
 - Git
 
-## About the CSS file
-Currently, this platform is optimized for desktop use in fullscreen mode. While developing the interface, we prioritized pixel-perfect alignment with the original mockup, which meant we didn’t get to fully adapt the design for other screen sizes.
+## About the CSS files
+At first, we built the platform to match the mockup as closely as possible, aiming for pixel-perfect precision on desktop fullscreen. While that approach helped us stay true to the design, it unfortunately made the platform unusable on smaller screens or different devices.
 
-We’re aware that adapting the platform for various devices and screen sizes is an important step, and given more time, enhancing its responsiveness would be a key next phase.
-
-Thank you for understanding!
+After realizing the limitation, we decided to rework the CSS from scratch to make the layout responsive. This meant restructuring a good portion of the styles, but in the end, it allowed the platform to properly adapt across a variety of screen sizes — from laptops to mobile devices.
 
 ## Additional Features (Ideas)
 - Rating and review system (still not implemented)
