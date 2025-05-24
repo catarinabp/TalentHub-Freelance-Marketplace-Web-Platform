@@ -21,26 +21,33 @@ $stmt->bindValue(1, $categoryId, SQLITE3_INTEGER);
 $services = $stmt->execute();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title><?= htmlspecialchars($categoryName) ?> Services</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><?= htmlspecialchars($categoryName) ?> Services – TalentHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="category.css"/>
 </head>
 <body>
-<h1><?= htmlspecialchars($categoryName) ?> Services</h1>
-<section class="service-list-category">
-  <?php while ($service = $services->fetchArray()): ?>
-    <div class="service-card-category">
-      <h3><strong><?= htmlspecialchars($service['title']) ?></h3>
-      <p><strong><?= htmlspecialchars($service['description']) ?></p>
-      <p><strong>By: <?= htmlspecialchars($service['username']) ?></p>
-      <p><strong>Price: $<?= $service['price'] ?></p>
-      <p><strong>Delivery: <?= $service['delivery_time_days'] ?> Days</p>
-      <a href="service.php?id=<?= $service['service_id'] ?>">
-        <button>View Details</button>
-      </a>  
+  <div class="page-wrapper">
+    <div class="form-container">
+      <h1><?= htmlspecialchars($categoryName) ?> Services</h1>
+
+      <section class="service-grid">
+        <?php while ($service = $services->fetchArray()): ?>
+          <div class="service-card">
+            <h3><?= htmlspecialchars($service['title']) ?></h3>
+            <p class="description"><?= htmlspecialchars($service['description']) ?></p>
+            <p class="meta">By <strong><?= htmlspecialchars($service['username']) ?></strong></p>
+            <p class="price">€<?= number_format($service['price'], 2) ?> – <?= $service['delivery_time_days'] ?> days</p>
+            <a href="service.php?id=<?= $service['service_id'] ?>">
+              <button>View Details</button>
+            </a>
+          </div>
+        <?php endwhile; ?>
+      </section>
     </div>
-  <?php endwhile; ?>
-</section>
+  </div>
 </body>
 </html>
