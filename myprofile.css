@@ -8,7 +8,6 @@ body {
   margin: 0px;
   height: 100%;
 }
-/* a blue color as a generic focus style */
 button:focus-visible {
   outline: 2px solid #4a90e2 !important;
   outline: -webkit-focus-ring-color auto 5px !important;
@@ -371,6 +370,25 @@ a {
     line-height: 20.8px;
     white-space: nowrap;
   }
+
+  .edit-links {
+  position: absolute;
+  top: 137px;
+  left: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.editable-link {
+  font-family: "Inter", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 26px;
+  white-space: nowrap;
+}
 
   
 
