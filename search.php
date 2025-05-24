@@ -31,7 +31,6 @@ if ($category !== '') {
 }
 
 if ($price !== '') {
-  // Assuming price is max price filter
   $sql .= " AND s.price <= :price";
   $params[':price'] = $price;
 }
@@ -46,8 +45,6 @@ $result = $stmt->execute();
 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
   $results[] = [
     'name' => $row['title'],
-    'category' => $row['category_name'],  // note this changed to alias
-    'price' => $row['price']
   ];
 }
 
