@@ -47,7 +47,7 @@ $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['f
     <?php elseif ($is_own_service): ?>
       <p>This is your own service listing.</p>
     <?php else: ?>
-      <a href="message.html?user_id=<?= $service['freelancer_id'] ?>" 
+      <a href="message.html?user_id=<?= $service['freelancer_id'] ?>&service_id=<?= $service['service_id'] ?>" 
          style="display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
         💬 Start Conversation
       </a>

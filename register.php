@@ -33,7 +33,7 @@ try {
         $role_stmt->execute([':user_id' => $user_id, ':role' => $role]);
     }
 
-    echo "Account created successfully! <a href='MainPage.html'>Go to main page</a>";
+    echo "Account created successfully! <a href='searching.html'>Go to main page</a>";
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
 }
