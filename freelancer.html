@@ -317,15 +317,13 @@
     </div>
     </div>
 
-    //Para mudar o tipo de utilizador para freelancer e redirecionar para o perfil
+    
     <script>
   document.querySelector('.seller-form').addEventListener('submit', function (e) {
-    e.preventDefault(); // prevenir reload da página
+    e.preventDefault();
 
-    // Guardar tipo de utilizador como freelancer
     localStorage.setItem('accountType', 'freelancer');
 
-    // Redirecionar para o perfil (ou outra página que quiseres)
     window.location.href = 'profile.html';
   });
 </script>
