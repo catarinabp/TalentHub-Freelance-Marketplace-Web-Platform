@@ -3,7 +3,8 @@ CREATE TABLE users(
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password_ TEXT NOT NULL,
-    full_name TEXT NOT NULL
+    full_name TEXT NOT NULL,
+    profile_image TEXT
 );
 CREATE TABLE user_roles(
     user_id INTEGER,
@@ -39,4 +40,16 @@ CREATE TABLE messages (
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(user_id),
     FOREIGN KEY (receiver_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+        order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        client_id INTEGER NOT NULL,
+        freelancer_id INTEGER NOT NULL,
+        service_id INTEGER NOT NULL,
+        status TEXT DEFAULT 'pending',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (client_id) REFERENCES users(user_id),
+        FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
+        FOREIGN KEY (service_id) REFERENCES services(service_id)
 );

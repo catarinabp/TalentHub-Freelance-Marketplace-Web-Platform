@@ -34,10 +34,12 @@ a {
     position: relative;
   }
   
+
   .my-profile .page-heading {
     position: absolute;
     width: 1440px;
-    height: 149px;
+    min-height: 100vh;
+    height: auto;
     top: 112px;
     left: 0;
     background-color: #ffffff;
@@ -158,9 +160,67 @@ a {
     line-height: 20.8px;
     white-space: nowrap;
   }
-  
-  
-  
+
+
+/* Seller Form Styles */
+
+.seller-form {
+  margin-top: 40px;
+  margin-left: 96px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.seller-form label {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.seller-form input[type="text"],
+.seller-form input[type="email"],
+.seller-form textarea {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.seller-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.seller-form button {
+  padding: 12px 24px;
+  background-color: #705d5d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.seller-form button:hover {
+  background-color: #594a4a;
+}
+
 
   :root {
     --fuschia-100: rgba(239, 93, 168, 1);
