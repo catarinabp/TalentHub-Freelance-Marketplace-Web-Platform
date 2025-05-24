@@ -315,19 +315,20 @@
             <button type="submit">Become a Seller</button>
         </form>
     </div>
+    </div>
 
+    //Para mudar o tipo de utilizador para freelancer e redirecionar para o perfil
     <script>
-        function toggleMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
-        document.addEventListener('click', (e) => {
-            const navLinks = document.getElementById('navLinks');
-            const menuToggle = document.querySelector('.mobile-menu-toggle');
-            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-                navLinks.classList.remove('active');
-            }
-        });
-    </script>
+  document.querySelector('.seller-form').addEventListener('submit', function (e) {
+    e.preventDefault(); // prevenir reload da página
+
+    // Guardar tipo de utilizador como freelancer
+    localStorage.setItem('accountType', 'freelancer');
+
+    // Redirecionar para o perfil (ou outra página que quiseres)
+    window.location.href = 'profile.html';
+  });
+</script>
+
   </body>
 </html>
