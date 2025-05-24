@@ -51,10 +51,16 @@ class MessageSystem {
     const urlParams = new URLSearchParams(window.location.search);
     this.otherUserId = urlParams.get('user_id');
     
-    if (!this.otherUserId) {
-      this.showError('No user specified in URL');
-      return;
-    }
+    const profileLink = document.getElementById('profileLink');
+if (userId) {
+    profileLink.href = `myprofile.html?user_id=${userId}`;
+} else {
+    profileLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('Please log in to access your profile');
+        window.location.href = 'login.html';
+    });
+}
     
     this.receiverIdInput.value = this.otherUserId;
     
@@ -204,24 +210,7 @@ window.addEventListener('beforeunload', () => {
     window.messageSystem.destroy();
   }
 });
-//Pop-up functionality for the user to change their profile picture
-document.querySelectorAll('.editable-link').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();  // prevent default navigation
 
-    // The div inside the link
-    const div = link.querySelector('div');
-
-    // Current text inside the div
-    const currentText = div.textContent;
-
-    // Prompt user for new value
-    const newValue = prompt("Edit this field:", currentText);
-
-    if (newValue !== null && newValue.trim() !== '') {
-      div.textContent = newValue.trim();
-    }
-  });
 
   // Update account type display based on localStorage value on My Profile page
   // POR TESTAR!!!!!!
@@ -237,10 +226,9 @@ document.querySelectorAll('.editable-link').forEach(link => {
       }
     }
   });
-});
+
 
 //imagem perfil
-
 function changeProfileImage() {
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
