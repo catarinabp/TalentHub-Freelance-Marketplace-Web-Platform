@@ -51,10 +51,16 @@ class MessageSystem {
     const urlParams = new URLSearchParams(window.location.search);
     this.otherUserId = urlParams.get('user_id');
     
-    if (!this.otherUserId) {
-      this.showError('No user specified in URL');
-      return;
-    }
+    const profileLink = document.getElementById('profileLink');
+if (userId) {
+    profileLink.href = `myprofile.html?user_id=${userId}`;
+} else {
+    profileLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('Please log in to access your profile');
+        window.location.href = 'login.html';
+    });
+}
     
     this.receiverIdInput.value = this.otherUserId;
     
@@ -200,20 +206,6 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
-document.querySelectorAll('.editable-link').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-
-    const div = link.querySelector('div');
-
-    const currentText = div.textContent;
-
-    const newValue = prompt("Edit this field:", currentText);
-
-    if (newValue !== null && newValue.trim() !== '') {
-      div.textContent = newValue.trim();
-    }
-  });
 
   // Update account type display based on localStorage value on My Profile page
   // POR TESTAR!!!!!!
@@ -229,4 +221,47 @@ document.querySelectorAll('.editable-link').forEach(link => {
       }
     }
   });
-});
+
+
+//imagem perfil
+function changeProfileImage() {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    
+    fileInput.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const profileImage = document.querySelector('.imagem');
+            
+            const reader = new FileReader();//aparecer no ecra
+            reader.onload = function(e) {
+                profileImage.style.backgroundImage = `url(${e.target.result})`;
+                profileImage.style.backgroundSize = 'cover';
+                profileImage.style.backgroundPosition = 'center';
+            };
+            reader.readAsDataURL(file);
+            const formData = new FormData();//fazer upload para a base de dados
+            formData.append('profile_image', file);
+            
+            fetch('upload_profile_image.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Image saved to database!');
+                } else {
+                    alert('Failed to save image: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Upload error:', error);
+                alert('Failed to upload image');
+            });
+        }
+    };
+    
+    fileInput.click();
+}

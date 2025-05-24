@@ -1,6 +1,50 @@
-# TalentHub, The Freelance Marketplace Platform
+# ltw07g07 - "TalentHub"
 
-We developed a web platform that facilitates the offering and hiring of freelance services, within the Web Languages and Technologies (LTW) course 2024/25.
+## Features
+
+**User:**
+- [x] Register a new account.
+- [x] Log in and out.
+- [x] Edit their profile, including their name, username, password, and email.
+
+**Freelancers:**
+- [x] List new services, providing details such as category, pricing, delivery time, and service description, along with images or videos.
+- [ ] Track and manage their offered services.
+- [x] Respond to inquiries from clients regarding their services and provide custom offers if needed.
+- [ ] Mark services as completed once delivered.
+
+**Clients:**
+- [x] Browse services using filters like category, price, and rating.
+- [x] Engage with freelancers to ask questions or request custom orders.
+- [ ] Hire freelancers and proceed to checkout (simulate payment process).
+- [ ] Leave ratings and reviews for completed services.
+
+**Admins:**
+- [ ] Elevate a user to admin status.
+- [ ] Introduce new service categories and other pertinent entities.
+- [ ] Oversee and ensure the smooth operation of the entire system.
+
+**Extra:**
+- [x] "About Us" section introducing the platform’s purpose and values.
+- [x] "Terms and Conditions" page for user and freelancer agreement upon registration.
+- [x] Responsive layout for across a variety of screen sizes.
+
+## Running
+
+    sqlite3 database/database.db < database/database.sql
+    php -S localhost:9000
+
+## Credentials
+
+> Use the following test accounts to log in:
+
+- admin/p4s5w0rd
+- johndoe/1234
+
+
+# Project Documentation
+
+TalentHub is a freelance marketplace web platform developed as part of the Web Languages and Technologies (LTW) course, 2024/25.
 
 ## Project Overview
 
@@ -53,10 +97,13 @@ This platform connects freelancers and clients, allowing users to list services,
 
 ## Security Implementation
 
-- Protection against SQL injection using prepared statements
-- XSS attack prevention through input/output sanitization
-- CSRF protection with anti-CSRF tokens
-- Secure password storage with proper hashing and salting
+The project includes key security practices:
+
+- [x] Protection against SQL injection using prepared statements (via PDO)
+- [x] Secure password storage using hashing (`password_hash`)
+- [ ] XSS prevention (input/output sanitization not fully implemented)
+- [ ] CSRF protection (anti-CSRF tokens not implemented)
+- [x] Basic input validation (e.g., email format check)
 
 ## Setup and Installation
 
@@ -68,7 +115,7 @@ This platform connects freelancers and clients, allowing users to list services,
 ## About the CSS files
 At first, we built the platform to match the mockup as closely as possible, aiming for pixel-perfect precision on desktop fullscreen. While that approach helped us stay true to the design, it unfortunately made the platform unusable on smaller screens or different devices.
 
-After realizing the limitation, we decided to rework the CSS from scratch to make the layout responsive. This meant restructuring a good portion of the styles, but in the end, it allowed the platform to properly adapt across a variety of screen sizes — from laptops to mobile devices.
+After realizing the limitation, we decided to rework the CSS from scratch to make the layout responsive. This meant restructuring a good portion of the styles, but in the end, it allowed the platform to properly adapt across a variety of screen sizes.
 
 ## Additional Features (Ideas)
 - Rating and review system (still not implemented)

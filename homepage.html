@@ -18,7 +18,7 @@
                 <nav class="nav-links" id="navLinks">
                     <a href="searching.html">Find Talent</a>
                     <a href="freelancer.html">Become a Seller</a>
-                    <a href="myprofile.html">My profile</a>
+                    <a href="#" id="profileLink">My profile</a>
                     <a href="login.html" class="login-btn">Log in</a>
                 </nav>
             </div>
@@ -121,6 +121,22 @@
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('active');
         }
+        document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const userId = urlParams.get('user_id');
+    
+    const profileLink = document.getElementById('profileLink');
+    if (profileLink) {
+        if (userId) {
+            profileLink.href = `myprofile.html?user_id=${userId}`;
+        } else {
+            profileLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Please log in or create an account to access your profile');
+            });
+        }
+    }
+});
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', function(e) {
                 e.preventDefault();
