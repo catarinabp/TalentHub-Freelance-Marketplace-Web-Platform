@@ -8,7 +8,6 @@ body {
   margin: 0px;
   height: 100%;
 }
-/* a blue color as a generic focus style */
 button:focus-visible {
   outline: 2px solid #4a90e2 !important;
   outline: -webkit-focus-ring-color auto 5px !important;
@@ -71,7 +70,7 @@ a {
     width: 1440px;
     height: 112px;
     top: 0;
-    left: 1px;
+    left: 0;
     background-color: transparent;
   }
   
@@ -119,17 +118,17 @@ a {
   }
   
   .my-profile .text-wrapper-5 {
+    position: absolute;
     height: 21px;
     top: 45px;
     left: 1093px;
     font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
     font-size: 16px;
     text-align: center;
     letter-spacing: 0;
     line-height: 20.8px;
-    position: absolute;
-    font-weight: 400;
-    color: #000000;
     white-space: nowrap;
   }
   
@@ -145,10 +144,10 @@ a {
   }
   
   .my-profile .text-wrapper-6 {
-    left: 40px;
     position: absolute;
     height: 21px;
     top: 12px;
+    left: 40px;
     font-family: "Inter", Helvetica;
     font-weight: 600;
     color: #ffffff;
@@ -159,10 +158,8 @@ a {
     white-space: nowrap;
   }
 
-/* Seller Form Styles */
-
 .seller-form {
-  margin-top: 175px; /* needed to go down */
+  margin-top: 175px;
   margin-left: 96px;
   max-width: 600px;
   display: flex;
@@ -245,6 +242,5 @@ a {
     --body-line-height: normal;
     --body-font-style: normal;
   }
-
   
   
