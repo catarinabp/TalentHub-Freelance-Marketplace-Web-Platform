@@ -32,7 +32,6 @@ a {
     height: 1024px;
     position: relative;
   }
-  
 
   .my-profile .page-heading {
     position: absolute;
@@ -163,7 +162,7 @@ a {
 /* Seller Form Styles */
 
 .seller-form {
-  margin-top: 40px;
+  margin-top: 175px; /* needed to go down */
   margin-left: 96px;
   max-width: 600px;
   display: flex;
