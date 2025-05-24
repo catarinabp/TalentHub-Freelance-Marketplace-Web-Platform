@@ -331,6 +331,20 @@ a {
     line-height: 26.0px;
     white-space: nowrap;
   }
+
+  .my-profile .text-wrapper-17 {
+    top: 317px;
+    left: 82px;
+    position: absolute;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
+  }
+
   
   .my-profile .div-wrapper {
     position: absolute;
@@ -343,7 +357,7 @@ a {
     overflow: hidden;
   }
   
-  .my-profile .text-wrapper-17 {
+  .my-profile .text-wrapper-18 {
     left: 34px;
     position: absolute;
     height: 21px;
