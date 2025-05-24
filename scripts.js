@@ -204,3 +204,24 @@ window.addEventListener('beforeunload', () => {
     window.messageSystem.destroy();
   }
 });
+
+//Pop-up functionality for the user to change their profile picture
+document.querySelectorAll('.editable-link').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();  // prevent default navigation
+
+    // The div inside the link
+    const div = link.querySelector('div');
+
+    // Current text inside the div
+    const currentText = div.textContent;
+
+    // Prompt user for new value
+    const newValue = prompt("Edit this field:", currentText);
+
+    if (newValue !== null && newValue.trim() !== '') {
+      div.textContent = newValue.trim();
+      // Optionally: send this new value to your backend server
+    }
+  });
+});

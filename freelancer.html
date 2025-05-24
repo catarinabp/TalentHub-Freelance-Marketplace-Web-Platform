@@ -1,34 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
+    <title>Become a Seller – TalentHub</title>
 
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-      </style>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&family=Inter:wght@300;600&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet" />
 
+    <!-- Styles -->
     <link rel="stylesheet" href="myprofile.css" />
-
   </head>
+
   <body>
     <div class="my-profile">
       <div class="div">
+
+        <!-- Header -->
+        <header class="header">
+          <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
+          <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
+          <a href="become_seller.html"><div class="text-wrapper-4">Become a Seller</div></a>
+          <a href="profile.html"><div class="text-wrapper-5">My Profile</div></a>
+          <a href="login.html"><div class="cart-button"><div class="text-wrapper-6">Log in</div></div></a>
+        </header>
+
+        <!-- Page Heading -->
         <div class="page-heading">
           <div class="text-wrapper">Become a Seller</div>
           <img class="divider" src="img/divider.svg" />
         </div>
-        <header class="header">
-          <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
-          <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
-          <a><div class="text-wrapper-4">Become a Seller</div></a>
-          <div class="text-wrapper-5">My profile</div>
-          <a href="login.html"><div class="cart-button"><div class="text-wrapper-6">Log in</div></div></a>
-        
+
+        <!-- Seller Form -->
+      <form class="seller-form">
+        <div class="form-group">
+          <label for="title">Professional Title</label>
+          <input type="text" id="title" placeholder="e.g., Web Developer, Logo Designer" />
         </div>
+
+        <div class="form-group">
+          <label for="bio">Short Bio</label>
+          <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="skills">Skills</label>
+          <input type="text" id="skills" placeholder="e.g., HTML, CSS, Photoshop" />
+        </div>
+
+        <div class="form-group">
+          <label for="languages">Languages Spoken</label>
+          <input type="text" id="languages" placeholder="e.g., English, Portuguese" />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="terms" />
+          <label for="terms">I agree to the platform’s terms and conditions</label>
+        </div>
+
+        <button type="submit">Become a Seller</button>
+      </form>
+
       </div>
     </div>
   </body>
 </html>
+
