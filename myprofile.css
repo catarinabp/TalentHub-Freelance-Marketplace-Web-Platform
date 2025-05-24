@@ -390,6 +390,43 @@ a {
   white-space: nowrap;
 }
 
+.create-service-btn {
+        background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        margin-right: 12px;
+      }
+      
+      .create-service-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+      }
+      
+      .button-container {
+        position: absolute;
+        top: 379px;
+        left: 177px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      
+      .button-container .div-wrapper {
+        position: relative;
+        top: auto;
+        left: auto;
+      }
+
   
 
   :root {
