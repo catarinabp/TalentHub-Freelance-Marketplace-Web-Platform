@@ -239,7 +239,7 @@ document.querySelectorAll('.editable-link').forEach(link => {
   });
 });
 
-// Replace your current JavaScript with this
+//imagem perfil
 
 function changeProfileImage() {
     const fileInput = document.createElement('input');
@@ -251,17 +251,14 @@ function changeProfileImage() {
         if (file) {
             const profileImage = document.querySelector('.imagem');
             
-            // Show image immediately
-            const reader = new FileReader();
+            const reader = new FileReader();//aparecer no ecra
             reader.onload = function(e) {
                 profileImage.style.backgroundImage = `url(${e.target.result})`;
                 profileImage.style.backgroundSize = 'cover';
                 profileImage.style.backgroundPosition = 'center';
             };
             reader.readAsDataURL(file);
-            
-            // Upload to database
-            const formData = new FormData();
+            const formData = new FormData();//fazer upload para a base de dados
             formData.append('profile_image', file);
             
             fetch('upload_profile_image.php', {

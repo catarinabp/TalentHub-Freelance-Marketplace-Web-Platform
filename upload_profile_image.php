@@ -30,7 +30,7 @@ if (!in_array($file['type'], $allowedTypes)) {
     echo json_encode(['success' => false, 'error' => 'Invalid file type. Only JPEG, PNG, GIF, and WebP are allowed.']);
     exit;
 }
-$maxSize = 5 * 1024 * 1024; // 5MB
+$maxSize = 5 * 1024 * 1024; 
 if ($file['size'] > $maxSize) {
     echo json_encode(['success' => false, 'error' => 'File size too large. Maximum 5MB allowed.']);
     exit;
