@@ -204,7 +204,6 @@ window.addEventListener('beforeunload', () => {
     window.messageSystem.destroy();
   }
 });
-
 //Pop-up functionality for the user to change their profile picture
 document.querySelectorAll('.editable-link').forEach(link => {
   link.addEventListener('click', event => {
@@ -239,3 +238,50 @@ document.querySelectorAll('.editable-link').forEach(link => {
     }
   });
 });
+
+// Replace your current JavaScript with this
+
+function changeProfileImage() {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    
+    fileInput.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const profileImage = document.querySelector('.imagem');
+            
+            // Show image immediately
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                profileImage.style.backgroundImage = `url(${e.target.result})`;
+                profileImage.style.backgroundSize = 'cover';
+                profileImage.style.backgroundPosition = 'center';
+            };
+            reader.readAsDataURL(file);
+            
+            // Upload to database
+            const formData = new FormData();
+            formData.append('profile_image', file);
+            
+            fetch('upload_profile_image.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('Image saved to database!');
+                } else {
+                    alert('Failed to save image: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Upload error:', error);
+                alert('Failed to upload image');
+            });
+        }
+    };
+    
+    fileInput.click();
+}
