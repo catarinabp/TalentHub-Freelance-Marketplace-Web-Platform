@@ -221,7 +221,21 @@ document.querySelectorAll('.editable-link').forEach(link => {
 
     if (newValue !== null && newValue.trim() !== '') {
       div.textContent = newValue.trim();
-      // Optionally: send this new value to your backend server
+    }
+  });
+
+  // Update account type display based on localStorage value on My Profile page
+  // POR TESTAR!!!!!!
+    window.addEventListener("DOMContentLoaded", () => {
+    const accountTypeElement = document.getElementById("account-type");
+    const userType = localStorage.getItem("accountType");
+
+    if (accountTypeElement) {
+      if (userType === "freelancer") {
+        accountTypeElement.textContent = "Freelancer Account";
+      } else {
+        accountTypeElement.textContent = "Client Profile";
+      }
     }
   });
 });
