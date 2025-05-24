@@ -129,7 +129,6 @@ class MessageSystem {
     const content = this.textArea.value.trim();
     if (!content) return;
     
-    // Disable form while sending
     this.submitBtn.disabled = true;
     this.textArea.disabled = true;
     
@@ -145,7 +144,7 @@ class MessageSystem {
       if (data.success) {
         this.textArea.value = '';
         this.autoResizeTextarea();
-        this.loadMessages(); // Refresh messages immediately
+        this.loadMessages();
       } else {
         this.showError(data.error || 'Failed to send message');
       }
@@ -168,7 +167,6 @@ class MessageSystem {
     errorDiv.className = 'error';
     errorDiv.textContent = message;
     
-    // Remove existing errors
     const existingError = document.querySelector('.error');
     if (existingError) {
       existingError.remove();
@@ -176,7 +174,6 @@ class MessageSystem {
     
     this.messageList.parentNode.insertBefore(errorDiv, this.messageList);
     
-    // Auto-remove after 5 seconds
     setTimeout(() => errorDiv.remove(), 5000);
   }
   
@@ -193,30 +190,24 @@ class MessageSystem {
   }
 }
 
-// Initialize when page loads
 document.addEventListener('DOMContentLoaded', () => {
   window.messageSystem = new MessageSystem();
 });
 
-// Clean up on page unload
 window.addEventListener('beforeunload', () => {
   if (window.messageSystem) {
     window.messageSystem.destroy();
   }
 });
 
-//Pop-up functionality for the user to change their profile picture
 document.querySelectorAll('.editable-link').forEach(link => {
   link.addEventListener('click', event => {
-    event.preventDefault();  // prevent default navigation
+    event.preventDefault();
 
-    // The div inside the link
     const div = link.querySelector('div');
 
-    // Current text inside the div
     const currentText = div.textContent;
 
-    // Prompt user for new value
     const newValue = prompt("Edit this field:", currentText);
 
     if (newValue !== null && newValue.trim() !== '') {
