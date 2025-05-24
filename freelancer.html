@@ -1,64 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="utf-8" />
     <title>Become a Seller – TalentHub</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&family=Inter:wght@300;600&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="myprofile.css" />
+    <style>
+        @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+        
+        * {
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            margin: 0px;
+            height: 100%;
+        }
+        
+        button:focus-visible {
+            outline: 2px solid #4a90e2 !important;
+            outline: -webkit-focus-ring-color auto 5px !important;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Newsreader', serif;
+            font-size: 32px;
+            font-weight: 500;
+            color: #8a7a7a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #6b5b5b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #8a7a7a;
+        }
+
+        .login-btn {
+            background-color: #8a7a7a;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #6b5b5b;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .page-heading {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            height: auto;
+            top: 0;
+            background-color: #ffffff;
+            padding-top: 55px;
+        }
+
+        .text-wrapper {
+            height: 77px;
+            text-align: center;
+            font-family: "Newsreader", Helvetica;
+            font-size: 64px;
+            letter-spacing: -1.28px;
+            line-height: 76.8px;
+            font-weight: 400;
+            color: #000000;
+            white-space: nowrap;
+        }
+
+        .divider {
+            width: calc(100% - 184px);
+            height: 2px;
+            margin: 39px 0 0 92px;
+            object-fit: cover;
+        }
+
+        .seller-form {
+            margin-top: 60px;
+            margin-left: 96px;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-family: "Inter", sans-serif;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .seller-form label {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .seller-form input[type="text"],
+        .seller-form input[type="email"],
+        .seller-form textarea {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .seller-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .seller-form button {
+            padding: 12px 24px;
+            background-color: #705d5d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .seller-form button:hover {
+            background-color: #594a4a;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                position: relative;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                transform: translateY(-50%);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .text-wrapper {
+                font-size: 48px;
+                text-align: center;
+            }
+
+            .divider {
+                margin-left: 20px;
+                width: calc(100% - 40px);
+            }
+
+            .seller-form {
+                margin-left: 20px;
+                max-width: calc(100% - 40px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text-wrapper {
+                font-size: 36px;
+                line-height: 44px;
+            }
+        }
+    </style>
   </head>
 
   <body>
-    <div class="my-profile">
-      <div class="div">
-
-        <header class="header">
-          <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
-          <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
-          <a href="become_seller.html"><div class="text-wrapper-4">Become a Seller</div></a>
-          <a href="profile.html"><div class="text-wrapper-5">My Profile</div></a>
-          <a href="login.html"><div class="cart-button"><div class="text-wrapper-6">Log in</div></div></a>
-        </header>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="homepage.html" class="logo">TalentHub</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="searching.html">Find Talent</a>
+                    <a href="freelancer.html">Become a Seller</a>
+                    <a href="myprofile.html">My profile</a>
+                    <a href="login.html" class="login-btn">Log in</a>
+                </nav>
+            </div>
+        </div>
+    </header>
 
     <div class="page-heading">
-      <div class="text-wrapper">Become a Seller</div>
-      <img class="divider" src="img/divider.svg" />
+        <div class="text-wrapper">Become a Seller</div>
+        <svg class="divider" width="100%" height="2" viewBox="0 0 1256 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1256" height="2" fill="#E0E0E0"/>
+        </svg>
 
-      <form class="seller-form">
-        <div class="form-group">
-          <label for="title">Professional Title</label>
-          <input type="text" id="title" placeholder="e.g., Web Developer, Logo Designer" />
-        </div>
+        <form class="seller-form">
+            <div class="form-group">
+                <label for="title">Professional Title</label>
+                <input type="text" id="title" placeholder="e.g., Web Developer, Logo Designer" />
+            </div>
 
-        <div class="form-group">
-          <label for="bio">Short Bio</label>
-          <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
-        </div>
+            <div class="form-group">
+                <label for="bio">Short Bio</label>
+                <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
+            </div>
 
-        <div class="form-group">
-          <label for="skills">Skills</label>
-          <input type="text" id="skills" placeholder="e.g., HTML, CSS, Photoshop" />
-        </div>
+            <div class="form-group">
+                <label for="skills">Skills</label>
+                <input type="text" id="skills" placeholder="e.g., HTML, CSS, Photoshop" />
+            </div>
 
-        <div class="form-group">
-          <label for="languages">Languages Spoken</label>
-          <input type="text" id="languages" placeholder="e.g., English, Portuguese" />
-        </div>
+            <div class="form-group">
+                <label for="languages">Languages Spoken</label>
+                <input type="text" id="languages" placeholder="e.g., English, Portuguese" />
+            </div>
 
-        <div class="form-group checkbox-group">
-          <input type="checkbox" id="terms" />
-          <label for="terms">I agree to the platform’s terms and conditions</label>
-        </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="terms" />
+                <label for="terms">I agree to the platform's <a href="terms.html" style="color: #8a7a7a;">Terms and Conditions</a></label>
+            </div>
 
-        <button type="submit">Become a Seller</button>
-      </form>
+            <button type="submit">Become a Seller</button>
+        </form>
     </div>
-    </div>
 
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
   </body>
 </html>
-
