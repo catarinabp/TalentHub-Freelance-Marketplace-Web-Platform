@@ -7,7 +7,7 @@ session_start();
    // exit;
 // }
 
-$user_id = $_SESSION['user_id'];
+$user_id = 1;
 
 // Connect to SQLite database (adjust path if needed)
 $db = new SQLite3('database.db');
