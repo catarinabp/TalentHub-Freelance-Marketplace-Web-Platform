@@ -5,55 +5,299 @@
     <title>Terms and Conditions – TalentHub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&family=Inter:wght@300;600&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="myprofile.css" />
+    
     <style>
-      .terms-container {
-        margin-top: 175px;
-        margin-left: 96px;
-        max-width: 800px;
-        font-family: "Inter", sans-serif;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
+        @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+        
+        * {
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            margin: 0px;
+            height: 100%;
+        }
+        
+        button:focus-visible {
+            outline: 2px solid #4a90e2 !important;
+            outline: -webkit-focus-ring-color auto 5px !important;
+        }
+        
+        a {
+            text-decoration: none;
+        }
 
-      .terms-container h1 {
-        font-family: "Newsreader", serif;
-        font-size: 48px;
-        color: #000;
-        margin-bottom: 12px;
-      }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-      .terms-container p {
-        font-size: 16px;
-        color: #333;
-        line-height: 1.6;
-      }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Newsreader', serif;
+            font-size: 32px;
+            font-weight: 500;
+            color: #8a7a7a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #6b5b5b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #8a7a7a;
+        }
+
+        .login-btn {
+            background-color: #8a7a7a;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #6b5b5b;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .page-heading {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            height: auto;
+            top: 0;
+            background-color: #ffffff;
+            padding-top: 55px;
+        }
+
+        .text-wrapper {
+            height: 77px;
+            text-align: center;
+            font-family: "Newsreader", Helvetica;
+            font-size: 64px;
+            letter-spacing: -1.28px;
+            line-height: 76.8px;
+            font-weight: 400;
+            color: #000000;
+            white-space: nowrap;
+        }
+
+        .divider {
+            width: calc(100% - 184px);
+            height: 2px;
+            margin: 39px 0 0 92px;
+            object-fit: cover;
+        }
+
+        .terms-container {
+            margin-top: 60px;
+            margin-left: 96px;
+            margin-right: 96px;
+            max-width: 800px;
+            font-family: "Inter", sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 60px;
+        }
+
+        .terms-container h1 {
+            font-family: "Newsreader", serif;
+            font-size: 48px;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .terms-container p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .terms-container strong {
+            color: #8a7a7a;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                position: relative;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                transform: translateY(-50%);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .text-wrapper {
+                font-size: 48px;
+                text-align: center;
+            }
+
+            .divider {
+                margin-left: 20px;
+                width: calc(100% - 40px);
+            }
+
+            .terms-container {
+                margin-left: 20px;
+                margin-right: 20px;
+                max-width: calc(100% - 40px);
+            }
+
+            .terms-container h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text-wrapper {
+                font-size: 36px;
+                line-height: 44px;
+            }
+
+            .terms-container h1 {
+                font-size: 28px;
+            }
+
+            .terms-container p {
+                font-size: 14px;
+            }
+        }
     </style>
   </head>
+
   <body>
-    <div class="my-profile">
-      <div class="div">
-        <header class="header">
-          <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
-          <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
-          <a href="freelancer.html"><div class="text-wrapper-4">Become a Seller</div></a>
-          <a href="myprofile.html"><div class="text-wrapper-5">My Profile</div></a>
-          <a href="login.html"><div class="cart-button"><div class="text-wrapper-6">Log in</div></div></a>
-        </header>
-
-        <div class="page-heading">
-          <div class="terms-container">
-  <h1>Terms and Conditions</h1>
-  <p>Last updated: May 24, 2025</p>
-  <p>This is a placeholder Terms and Conditions page for TalentHub.</p>
-  <p>By using this site, you agree to follow our totally reasonable and not-at-all arbitrary rules. Please treat others with respect, avoid spammy behavior, and generally try to be a decent human being.</p>
-  <p>Use of the platform implies acceptance of these fictional terms. They may or may not be enforced by invisible digital unicorns. 🦄</p>
-  <p>For any questions, concerns, or bug reports that mysteriously vanish, contact us at <strong>support@talenthub.fake</strong>.</p>
-</div>
-
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="homepage.html" class="logo">TalentHub</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="searching.html">Find Talent</a>
+                    <a href="freelancer.html">Become a Seller</a>
+                    <a href="myprofile.html">My Profile</a>
+                    <a href="login.html" class="login-btn">Log in</a>
+                </nav>
+            </div>
         </div>
-      </div>
+    </header>
+
+    <div class="page-heading">
+        <div class="text-wrapper">Terms and Conditions</div>
+        <svg class="divider" width="100%" height="2" viewBox="0 0 1256 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1256" height="2" fill="#E0E0E0"/>
+        </svg>
+
+        <div class="terms-container">
+            <p>Last updated: May 24, 2025</p>
+            <p>This is a placeholder Terms and Conditions page for TalentHub.</p>
+            <p>By using this site, you agree to follow our totally reasonable and not-at-all arbitrary rules. Please treat others with respect, avoid spammy behavior, and generally try to be a decent human being.</p>
+            <p>Use of the platform implies acceptance of these fictional terms. They may or may not be enforced by invisible digital unicorns. 🦄</p>
+            <p>For any questions, concerns, or bug reports that mysteriously vanish, contact us at <strong>support@talenthub.fake</strong>.</p>
+        </div>
     </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!navLinks.contains(event.target) && !toggle.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when window is resized to desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+        });
+    </script>
   </body>
 </html>
