@@ -185,26 +185,6 @@ window.addEventListener('beforeunload', () => {
 });
 
 
-  // Update account type display based on localStorage value on My Profile page
-  // POR TESTAR!!!!!!
-    window.addEventListener("DOMContentLoaded", () => {
-    const accountTypeElement = document.getElementById("account-type");
-    const userType = localStorage.getItem("accountType");
-
-    if (accountTypeElement) {
-      if (userType === "freelancer") {
-        accountTypeElement.textContent = "Freelancer Account";
-      } 
-      if (userType === "admin") {
-        accountTypeElement.textContent = "Admin";
-      }
-        else {
-          accountTypeElement.textContent = "Client Profile";
-      }
-    }
-  });
-
-
 //imagem perfil
 function changeProfileImage() {
     const fileInput = document.createElement('input');
