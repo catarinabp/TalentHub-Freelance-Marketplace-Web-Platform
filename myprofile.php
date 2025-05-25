@@ -1,6 +1,17 @@
 <?php
 session_start();
 
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.html');
+    exit;
+}
+
+$db = new SQLite3('database.db');
+$stmt = $db->prepare("SELECT * FROM users WHERE user_id = :user_id");
+$stmt->bindValue(':user_id', $_SESSION['user_id'], SQLITE3_INTEGER);
+$result = $stmt->execute();
+$user = $result->fetchArray(SQLITE3_ASSOC);
+?>
 // Redirect to login if not logged in
  // if (!isset($_SESSION['user_id'])) {
     // header('Location: login.html');

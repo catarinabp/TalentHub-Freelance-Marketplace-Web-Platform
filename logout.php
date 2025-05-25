@@ -2,6 +2,6 @@
 session_start();
 session_unset();
 session_destroy();
-header("Location: MainPage.html");
+header("Location: homepage.html");
 exit;
 ?>
