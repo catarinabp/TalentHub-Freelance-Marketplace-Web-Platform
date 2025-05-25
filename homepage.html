@@ -17,7 +17,7 @@
                 <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
                 <nav class="nav-links" id="navLinks">
                     <a href="searching.html">Find Talent</a>
-                    <a href="freelancer.html">Become a Seller</a>
+                    <a href="freelancer.php">Become a Seller</a>
                     <a href="myprofile.php">My profile</a>
                     <a href="login.html" class="login-btn">Log in</a>
                 </nav>
@@ -123,7 +123,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            // About section navigation
             document.querySelectorAll('.about-nav .nav-link').forEach(link => {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
@@ -142,7 +141,6 @@
                 });
             });
 
-            // Intersection Observer for animations
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
