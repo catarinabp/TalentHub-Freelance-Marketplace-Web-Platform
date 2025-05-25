@@ -7,8 +7,7 @@
       @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
       @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
       @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-      </style>
-
+    </style>
     <link rel="stylesheet" href="login.css" />
   </head>
   <body>
@@ -17,20 +16,26 @@
         <div class="frame">
           <div class="background-shadow">
             <div class="heading"><div class="text-wrapper">Welcome Back!</div></div>
-            <div class="form">
-              <div class="input"><input class="container" placeholder="Email" type="email" /></div>
-              <div class="input"><input class="container" placeholder="Password" type="password" /></div>
-              <button class="button-margin">
-                <a class="button" href="homepage.html?user_id=${userId}"><div class="text-wrapper-3">Login</div></a>
-              </button>
-            </div>
+            <form method="POST" action="login.php">
+              <div class="form">
+                <div class="input">
+                  <input class="container" name="email" placeholder="Email" type="email" required>
+                </div>
+                <div class="input">
+                  <input class="container" name="password" placeholder="Password" type="password" required>
+                </div>
+                <button type="submit" class="button" class="button-margin">
+                  <div class="text-wrapper-3">Login</div>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
         <header class="header">
           <a href="homepage.html"><div class="text-wrapper-4">TalentHub</div></a>
           <a href="searching.html"><div class="text-wrapper-5">Find Talent</div></a>
-          <a href=""><div class="text-wrapper-6">Become a Seller</div></a>
-          <a href="myprofile.css"><div class="text-wrapper-7">My profile</div></a>
+          <a href="freelancer.html"><div class="text-wrapper-6">Become a Seller</div></a>
+          <a href="myprofile.html"><div class="text-wrapper-7">My profile</div></a>
         </header>
       </div>
     </div>

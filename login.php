@@ -1,13 +1,14 @@
 <?php
 session_start();
-
 try {
     $db = new PDO('sqlite:database.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: login.html');
+        exit;
+    }
     $email = trim($_POST['email']);
     $password = $_POST['password'];
-
     $stmt = $db->prepare("SELECT * FROM users WHERE email = :email");
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -15,16 +16,15 @@ try {
     if ($user && password_verify($password, $user['password_'])) {
         $_SESSION['user_id'] = $user['user_id'];
         $_SESSION['username'] = $user['username'];
-        $_SESSION['email'] = $user['email'];
-        $_SESSION['full_name'] = $user['full_name'];
-
-        header('Location: MainPage.html');
+        header('Location: homepage.html?user_id=' . $user['user_id']);
         exit;
     } else {
-        echo "Invalid email or password. <a href='login.html'>Try again</a>";
+        header('Location: login.html?error=invalid');
+        exit;
     }
-
 } catch (PDOException $e) {
-    echo "Error: " . $e->getMessage();
+    error_log('Database error: ' . $e->getMessage());
+    header('Location: login.html?error=database');
+    exit;
 }
 ?>
