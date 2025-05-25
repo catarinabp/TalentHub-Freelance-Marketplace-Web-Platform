@@ -22,36 +22,65 @@ $current_user_logged_in = isset($_SESSION['user_id']);
 $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['freelancer_id'];
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title><?= htmlspecialchars($service['title']) ?></title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><?= htmlspecialchars($service['title']) ?> – TalentHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="service.css"/>
 </head>
 <body>
-  <h1><?= htmlspecialchars($service['title']) ?></h1>
-  <p><strong>About the gig</p>
-  <p><?= htmlspecialchars($service['about_freelancer']) ?></p>
-  <p><strong>Why Work with Me?</strong> </p>
-  <p><?= htmlspecialchars($service['why_work_with_me']) ?></p>
-  <p><strong>My Services</strong> </p>
-  <p><?= htmlspecialchars($service['services']) ?></p>
-  <p><strong>Features</strong> </p>
-  <p><?= htmlspecialchars($service['features']) ?></p>
-  <p><strong>Price:</strong> $<?= $service['price'] ?></p>
-  <p><strong>Delivery:</strong> <?= $service['delivery_time_days'] ?> Days</p>
-  
-  <div style="margin-top: 30px; padding: 20px; border: 1px solid #ddd; background: #f9f9f9;">
-    <h3>Contact <?= htmlspecialchars($service['username']) ?></h3>
-    <?php if (!$current_user_logged_in): ?>
-      <p>Please <a href="login.php">log in</a> to contact this freelancer.</p>
-    <?php elseif ($is_own_service): ?>
-      <p>This is your own service listing.</p>
-    <?php else: ?>
-      <a href="message.html?user_id=<?= $service['freelancer_id'] ?>&service_id=<?= $service['service_id'] ?>" 
-         style="display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
-        💬 Start Conversation
-      </a>
-    <?php endif; ?>
+  <div class="page-wrapper">
+    <div class="service-container">
+      <h1><?= htmlspecialchars($service['title']) ?></h1>
+
+      <div class="service-section">
+        <strong>About the Gig</strong>
+        <p><?= nl2br(htmlspecialchars($service['about_freelancer'])) ?></p>
+      </div>
+
+      <div class="service-section">
+        <strong>Why Work with Me?</strong>
+        <p><?= nl2br(htmlspecialchars($service['why_work_with_me'])) ?></p>
+      </div>
+
+      <div class="service-section">
+        <strong>My Services</strong>
+        <p><?= nl2br(htmlspecialchars($service['services'])) ?></p>
+      </div>
+
+      <div class="service-section">
+        <strong>Features</strong>
+        <p><?= nl2br(htmlspecialchars($service['features'])) ?></p>
+      </div>
+
+      <div class="service-section">
+        <strong>Category</strong>
+        <p><?= htmlspecialchars($service['category_name']) ?></p>
+      </div>
+
+      <div class="service-section">
+        <strong>Price</strong>
+        <p>€<?= $service['price'] ?></p>
+      </div>
+
+      <div class="service-section">
+        <strong>Delivery</strong>
+        <p><?= $service['delivery_time_days'] ?> days</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Contact <?= htmlspecialchars($service['username']) ?></h3>
+        <?php if (!$current_user_logged_in): ?>
+          <p>Please <a href="login.php" style="color: #8b7355; text-decoration: underline;">log in</a> to contact this freelancer.</p>
+        <?php elseif ($is_own_service): ?>
+          <p>This is your own service listing.</p>
+        <?php else: ?>
+          <a href="message.html?user_id=<?= $service['freelancer_id'] ?>&service_id=<?= $service['service_id'] ?>">💬 Start Conversation</a>
+        <?php endif; ?>
+      </div>
+    </div>
   </div>
 </body>
 </html>

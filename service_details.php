@@ -7,7 +7,6 @@ if (!isset($_GET['title'])) {
 
 $serviceTitle = $_GET['title'];
 
-
 $stmt = $db->prepare("
     SELECT s.*, u.username 
     FROM services s
@@ -25,33 +24,38 @@ if (!$firstService) {
 $result->reset();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title><?= htmlspecialchars($serviceTitle) ?> Services</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><?= htmlspecialchars($serviceTitle) ?> Services – TalentHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="service_details.css"/>
 </head>
 <body>
-    <h1><?= htmlspecialchars($serviceTitle) ?></h1>
-    
-    <section class="service-list">
-        <?php while ($service = $result->fetchArray()): ?>
-            <div class="service-card">
-                <h2><?= htmlspecialchars($service['title']) ?></h2>
-                <p class="description"><?= htmlspecialchars($service['description']) ?></p>
-                
-                <div class="service-meta">
-                    <p>By: <?= htmlspecialchars($service['username']) ?></p>
-                    <p>Price: $<?= number_format($service['price'], 2) ?></p>
-                    <p>Delivery: <?= $service['delivery_time_days'] ?> days</p>
-                </div>
+  <div class="page-wrapper">
+    <h1><?= htmlspecialchars($serviceTitle) ?> Services</h1>
 
-                <div class="service-actions">
-                    <a href="service.php?id=<?= $service['service_id'] ?>">
-        <button>View Details</button>
-      </a>  
-                </div>
-            </div>
-        <?php endwhile; ?>
+    <section class="service-list">
+      <?php while ($service = $result->fetchArray()): ?>
+        <div class="service-card">
+          <h2><?= htmlspecialchars($service['title']) ?></h2>
+          <p class="description"><?= htmlspecialchars($service['description']) ?></p>
+
+          <div class="service-meta">
+            <p><strong>By:</strong> <?= htmlspecialchars($service['username']) ?></p>
+            <p><strong>Price:</strong> $<?= number_format($service['price'], 2) ?></p>
+            <p><strong>Delivery:</strong> <?= $service['delivery_time_days'] ?> days</p>
+          </div>
+
+          <div class="service-actions">
+            <a href="service.php?id=<?= $service['service_id'] ?>">
+              <button>View Details</button>
+            </a>
+          </div>
+        </div>
+      <?php endwhile; ?>
     </section>
+  </div>
 </body>
 </html>
