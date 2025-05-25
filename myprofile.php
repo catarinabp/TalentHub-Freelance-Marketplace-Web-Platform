@@ -113,7 +113,7 @@ try {
 
         <div class="overlap-group">
           <div class="text-wrapper-11">Something's not right?</div>
-          <div class="text-wrapper-12">Please, contact us up202107383@up.pt</div>
+          <div class="text-wrapper-12">Please, contact us support@talenthub.fake</div>
         </div>
       </div>
     </div>
