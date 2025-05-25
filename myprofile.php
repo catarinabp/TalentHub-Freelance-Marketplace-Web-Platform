@@ -9,10 +9,8 @@ session_start();
 
 $user_id = 1;
 
-// Connect to SQLite database (adjust path if needed)
 $db = new SQLite3('database.db');
 
-// Fetch user info
 $userStmt = $db->prepare("SELECT username, full_name, email FROM users WHERE user_id = ?");
 $userStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
 $userResult = $userStmt->execute();
@@ -23,7 +21,6 @@ if (!$user) {
     exit;
 }
 
-// Fetch user roles
 $roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
 $roleStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
 $roleResult = $roleStmt->execute();
@@ -34,7 +31,6 @@ while ($row = $roleResult->fetchArray(SQLITE3_ASSOC)) {
 }
 $roleStr = !empty($roles) ? implode(', ', $roles) : 'Client';
 
-// Fetch purchased services (orders)
 $ordersStmt = $db->prepare("
     SELECT o.order_id, o.status, o.created_at,
            s.service_id, s.title, s.price, s.delivery_time_days,
@@ -61,24 +57,9 @@ while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Profile - TalentHub</title>
     <link rel="stylesheet" href="myprofile.css" />
-    <style>
-      /* Quick styling for purchased services */
-      .purchased-services-list {
-        list-style: none;
-        padding: 0;
-      }
-      .purchased-services-list li {
-        margin-bottom: 1.2rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #ccc;
-      }
-    </style>
 </head>
 <body>
   <div class="my-profile">
-    <div class="page-heading">
-      <div class="text-wrapper">My profile</div>
-    </div>
     <header class="header">
       <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
       <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
@@ -87,49 +68,60 @@ while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
       <a href="logout.php"><div class="cart-button"><div class="text-wrapper-6">Log out</div></div></a>
     </header>
 
-    <div class="profile">
-      <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name']) ?></div>
-      <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
-      <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
-      <div class="imagem"></div>
+    <div class="page-heading">
+      <div class="text-wrapper">My profile</div>
     </div>
 
-    <h2>Purchased Services</h2>
-    <?php if (count($purchasedServices) === 0): ?>
-      <p>You have not purchased any services yet.</p>
-    <?php else: ?>
-      <ul class="purchased-services-list">
-      <?php foreach ($purchasedServices as $service): ?>
-        <li>
-          <strong><?= htmlspecialchars($service['title']) ?></strong><br>
-          By: <?= htmlspecialchars($service['freelancer_name']) ?><br>
-          Price: $<?= number_format($service['price'], 2) ?><br>
-          Delivery Time: <?= (int)$service['delivery_time_days'] ?> days<br>
-          Order Status: <?= htmlspecialchars($service['status']) ?><br>
-          Ordered on: <?= htmlspecialchars($service['created_at']) ?><br>
-          <a href="service_details.php?service_id=<?= $service['service_id'] ?>">View Service</a>
-        </li>
-      <?php endforeach; ?>
-      </ul>
-    <?php endif; ?>
+    <div class="profile-container">
+      <div class="profile">
+        <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name']) ?></div>
+        <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
+        <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
+        <div class="imagem"></div>
+      </div>
 
-    <div class="profile-2">
-      <div class="text-wrapper-10">Changed your mind?</div>
-      <div class="overlap-group">
-        <div class="text-wrapper-11">Something's not right?</div>
-        <div class="text-wrapper-12">Please, contact us up202107383@up.pt</div>
+      <div class="profile-2">
+        <div class="text-wrapper-10">Changed your mind?</div>
+        
+        <div class="edit-links">
+            <a href="#" class="editable-link">Edit my first name</a>
+            <a href="#" class="editable-link">Edit my last name</a>
+            <a href="#" class="editable-link">Change my email</a>
+            <a href="#" class="editable-link">Change my password</a>
+            <a href="#" class="editable-link">Change my profile image</a>
+        </div>
+        
+        <div class="button-container">
+          <a href="CreateS.html" class="create-service-btn">Create a Service</a>
+          <div class="div-wrapper"><div class="text-wrapper-18">Log out</div></div>
+        </div>
+
+        <div class="overlap-group">
+          <div class="text-wrapper-11">Something's not right?</div>
+          <div class="text-wrapper-12">Please, contact us up202107383@up.pt</div>
+        </div>
       </div>
-      <div class="edit-links">
-          <a href="#" class="editable-link">Edit my first name</a>
-          <a href="#" class="editable-link">Edit my last name</a>
-          <a href="#" class="editable-link">Change my email</a>
-          <a href="#" class="editable-link">Change my password</a>
-          <a href="#" class="editable-link">Change my profile image</a>
-      </div>
-      <div class="button-container">
-        <a href="CreateS.html" class="create-service-btn">Create a Service</a>
-        <div class="div-wrapper"><div class="text-wrapper-18">Log out</div></div>
-      </div>
+    </div>
+
+    <div class="purchased-services-section">
+      <h2>Purchased Services</h2>
+      <?php if (count($purchasedServices) === 0): ?>
+        <p>You have not purchased any services yet.</p>
+      <?php else: ?>
+        <ul class="purchased-services-list">
+        <?php foreach ($purchasedServices as $service): ?>
+          <li>
+            <strong><?= htmlspecialchars($service['title']) ?></strong>
+            <div>By: <?= htmlspecialchars($service['freelancer_name']) ?></div>
+            <div>Price: $<?= number_format($service['price'], 2) ?></div>
+            <div>Delivery Time: <?= (int)$service['delivery_time_days'] ?> days</div>
+            <div>Order Status: <?= htmlspecialchars($service['status']) ?></div>
+            <div>Ordered on: <?= htmlspecialchars($service['created_at']) ?></div>
+            <div><a href="service_details.php?service_id=<?= $service['service_id'] ?>">View Service</a></div>
+          </li>
+        <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
     </div>
 
   </div>
