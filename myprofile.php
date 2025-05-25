@@ -10,7 +10,7 @@ session_start();
 $user_id = $_SESSION['user_id'];
 
 // Connect to SQLite database (adjust path if needed)
-$db = new SQLite3('talenthub.db');
+$db = new SQLite3('database.db');
 
 // Fetch user info
 $userStmt = $db->prepare("SELECT username, full_name, email FROM users WHERE user_id = ?");
