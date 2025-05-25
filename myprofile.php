@@ -35,10 +35,13 @@ try {
         $roles[] = $row['role'];
     }
     
-    // Check if user is a freelancer
-    $roleStr = 'Client';
-    if (in_array('freelancer', $roles)) {
+    $hasClient = in_array('client', $roles);
+    $hasFreelancer = in_array('freelancer', $roles);
+    
+    if ($hasFreelancer) {
         $roleStr = 'Freelancer';
+    } elseif ($hasClient) {
+        $roleStr = 'Client';
     }
 
     // Get purchased services/orders

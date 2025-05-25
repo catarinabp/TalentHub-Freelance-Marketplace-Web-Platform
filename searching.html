@@ -19,7 +19,7 @@
                 <nav class="nav-links" id="navLinks">
                     <a href="#">Find Talent</a>
                     <a href="freelancer.html">Become a Seller</a>
-                    <a href="#" id="profileLink">My profile</a>
+                    <a href="myprofile.php">My profile</a>
                     <a href="login.html" class="login-btn">Log in</a>
                 </nav>
             </div>
@@ -87,9 +87,7 @@
     const results = document.getElementById('results');
     function fetchResults() {
         const term = input.value;
-        const cat = category.dataset.value || '';
-        const pri = price.dataset.value || '';
-        if (term.trim() === '' && cat === '' && pri === '') {
+        if (term.trim() === '') {
             results.innerHTML = '';
             results.style.display = 'none';
             return;
@@ -98,7 +96,6 @@
             .then(response => response.json())
             .then(data => {
                 results.innerHTML = '';
-                
                 if (data.length === 0) {
                     results.innerHTML = '<div>No results found</div>';
                 } else {
@@ -149,22 +146,7 @@
         }
     });
 
-    document.addEventListener('DOMContentLoaded', function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const userId = urlParams.get('user_id');
-        const profileLink = document.getElementById('profileLink');
-        
-        if (profileLink) {
-            if (userId) {
-                profileLink.href = `myprofile.html?user_id=${userId}`;
-            } else {
-                profileLink.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    alert('Please log in or create an account to access your profile');
-                });
-            }
-        }
-    });
+
 
     </script>
   
