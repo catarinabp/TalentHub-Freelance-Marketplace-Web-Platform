@@ -11,32 +11,49 @@
     <link rel="stylesheet" href="login.css" />
   </head>
   <body>
+    <header class="header">
+      <a href="homepage.html" class="logo">TalentHub</a>
+      <nav class="nav-links">
+        <a href="searching.html" class="nav-link">Find Talent</a>
+        <a href="freelancer.html" class="nav-link">Become a Seller</a>
+        <a href="myprofile.php" class="nav-link">My profile</a>
+      </nav>
+    </header>
+
     <div class="log-in">
-      <div class="div">
-        <div class="frame">
-          <div class="background-shadow">
-            <div class="heading"><div class="text-wrapper">Welcome Back!</div></div>
-            <form method="POST" action="login.php">
-              <div class="form">
-                <div class="input">
-                  <input class="container" name="email" placeholder="Email" type="email" required>
-                </div>
-                <div class="input">
-                  <input class="container" name="password" placeholder="Password" type="password" required>
-                </div>
-                <button type="submit" class="button" class="button-margin">
-                  <div class="text-wrapper-3">Login</div>
-                </button>
-              </div>
-            </form>
-          </div>
+      <div class="form-container">
+        <div class="heading">
+          <h1>Welcome Back!</h1>
+          <p>Please sign in to your account</p>
         </div>
-        <header class="header">
-          <a href="homepage.html"><div class="text-wrapper-4">TalentHub</div></a>
-          <a href="searching.html"><div class="text-wrapper-5">Find Talent</div></a>
-          <a href="freelancer.html"><div class="text-wrapper-6">Become a Seller</div></a>
-          <a href="myprofile.php"><div class="text-wrapper-7">My profile</div></a>
-        </header>
+        
+        <form method="POST" action="login.php" class="form">
+          <div class="input-group">
+            <input 
+              class="input" 
+              name="email" 
+              placeholder="Email address" 
+              type="email" 
+              required
+              autocomplete="email"
+            >
+          </div>
+          
+          <div class="input-group">
+            <input 
+              class="input" 
+              name="password" 
+              placeholder="Password" 
+              type="password" 
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          
+          <button type="submit" class="button">
+            Sign In
+          </button>
+        </form>
       </div>
     </div>
   </body>
