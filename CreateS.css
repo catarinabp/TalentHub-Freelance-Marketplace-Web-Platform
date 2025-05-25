@@ -1,225 +1,223 @@
-/* Description: This CSS if for the CreateS.html page */
-
 * {
       box-sizing: border-box;
-    }
+}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #8b7355 0%, #a68b5b 50%, #7d6240 100%);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-    }
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #8b7355 0%, #a68b5b 50%, #7d6240 100%);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
 
-    .page-wrapper {
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+.page-wrapper {
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
 
-    .page-wrapper::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: radial-gradient(circle at 20% 80%, rgba(139, 115, 85, 0.3) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 20%, rgba(125, 98, 64, 0.3) 0%, transparent 50%);
-      pointer-events: none;
-    }
+.page-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(139, 115, 85, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(125, 98, 64, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+}
 
-    .form-container {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      padding: 48px;
-      border-radius: 24px;
-      max-width: 650px;
-      width: 100%;
-      box-shadow: 
-        0 20px 60px rgba(0, 0, 0, 0.15),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
-    }
+.form-container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 48px;
+  border-radius: 24px;
+  max-width: 650px;
+  width: 100%;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
 
-    h1 {
-      text-align: center;
-      color: #6b4423;
-      margin-bottom: 40px;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      position: relative;
-    }
+h1 {
+  text-align: center;
+  color: #6b4423;
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  position: relative;
+}
 
-    h1::after {
-      content: '';
-      position: absolute;
-      bottom: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(90deg, #8b7355, #a68b5b);
-      border-radius: 2px;
-    }
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #8b7355, #a68b5b);
+  border-radius: 2px;
+}
 
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
 
-    .form-group {
-      position: relative;
-    }
+.form-group {
+  position: relative;
+}
 
-    label {
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #4a3728;
-      font-size: 15px;
-      display: block;
-      letter-spacing: 0.3px;
-    }
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #4a3728;
+  font-size: 15px;
+  display: block;
+  letter-spacing: 0.3px;
+}
 
-    input, textarea, select {
-      width: 100%;
-      padding: 16px 20px;
-      border-radius: 12px;
-      border: 2px solid #e8ddd4;
-      font-size: 16px;
-      background-color: #fefcfa;
-      font-family: 'Inter', sans-serif;
-      color: #4a3728;
-    }
+input, textarea, select {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px solid #e8ddd4;
+  font-size: 16px;
+  background-color: #fefcfa;
+  font-family: 'Inter', sans-serif;
+  color: #4a3728;
+}
 
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: #a68b5b;
-      background-color: #ffffff;
-      box-shadow: 0 0 0 4px rgba(166, 139, 91, 0.1);
-    }
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #a68b5b;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(166, 139, 91, 0.1);
+}
 
-    textarea {
-      resize: vertical;
-      min-height: 120px;
-      line-height: 1.6;
-    }
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
 
-    select {
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b4423' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-      background-position: right 16px center;
-      background-repeat: no-repeat;
-      background-size: 16px;
-      padding-right: 50px;
-    }
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b4423' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 16px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  padding-right: 50px;
+}
 
-    .price-input-wrapper {
-      position: relative;
-    }
+.price-input-wrapper {
+  position: relative;
+}
 
-    .price-input-wrapper::before {
-      content: '€';
-      position: absolute;
-      left: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #8b7355;
-      font-weight: 600;
-      font-size: 18px;
-      z-index: 2;
-    }
+.price-input-wrapper::before {
+  content: '€';
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8b7355;
+  font-weight: 600;
+  font-size: 18px;
+  z-index: 2;
+}
 
-    .price-input-wrapper input {
-      padding-left: 45px;
-    }
+.price-input-wrapper input {
+  padding-left: 45px;
+}
 
-    .days-input-wrapper {
-      position: relative;
-    }
+.days-input-wrapper {
+  position: relative;
+}
 
-    .days-input-wrapper::after {
-      content: 'days';
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #8b7355;
-      font-weight: 500;
-      font-size: 14px;
-      z-index: 2;
-    }
+.days-input-wrapper::after {
+  content: 'days';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8b7355;
+  font-weight: 500;
+  font-size: 14px;
+  z-index: 2;
+}
 
-    .days-input-wrapper input {
-      padding-right: 60px;
-    }
+.days-input-wrapper input {
+  padding-right: 60px;
+}
 
-    button {
-      background: linear-gradient(135deg, #8b7355 0%, #a68b5b 100%);
-      color: white;
-      padding: 18px 32px;
-      font-size: 17px;
-      font-weight: 600;
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-      margin-top: 16px;
-      letter-spacing: 0.5px;
-    }
+button {
+  background: linear-gradient(135deg, #8b7355 0%, #a68b5b 100%);
+  color: white;
+  padding: 18px 32px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-top: 16px;
+  letter-spacing: 0.5px;
+}
 
-    @media (max-width: 768px) {
-      .form-container {
-        padding: 32px 24px;
-        margin: 10px;
-        border-radius: 20px;
-      }
+@media (max-width: 768px) {
+  .form-container {
+    padding: 32px 24px;
+    margin: 10px;
+    border-radius: 20px;
+  }
 
-      h1 {
-        font-size: 28px;
-        margin-bottom: 32px;
-      }
+  h1 {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
 
-      form {
-        gap: 24px;
-      }
+  form {
+    gap: 24px;
+  }
 
-      input, textarea, select {
-        padding: 14px 16px;
-      }
+  input, textarea, select {
+    padding: 14px 16px;
+  }
 
-      .price-input-wrapper::before {
-        left: 16px;
-      }
+  .price-input-wrapper::before {
+    left: 16px;
+  }
 
-      .price-input-wrapper input {
-        padding-left: 40px;
-      }
+  .price-input-wrapper input {
+    padding-left: 40px;
+  }
 
-      .days-input-wrapper::after {
-        right: 16px;
-      }
+  .days-input-wrapper::after {
+    right: 16px;
+  }
 
-      .days-input-wrapper input {
-        padding-right: 55px;
-      }
-    }
+  .days-input-wrapper input {
+    padding-right: 55px;
+  }
+}
 
-    @media (max-width: 480px) {
-      .page-wrapper {
-        padding: 10px;
-      }
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 10px;
+  }
 
-      .form-container {
-        padding: 24px 20px;
-      }
+  .form-container {
+    padding: 24px 20px;
+  }
 
-      h1 {
-        font-size: 24px;
-      }
-    }
+  h1 {
+    font-size: 24px;
+  }
+}

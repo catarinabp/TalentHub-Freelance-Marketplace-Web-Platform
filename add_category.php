@@ -1,4 +1,4 @@
-// Description: This script adds a new category to the database.
+<!-- This script adds a new category to the database. -->
 
 <?php
 $db = new SQLite3('database.db');

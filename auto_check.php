@@ -1,5 +1,5 @@
-// Description: This script checks if the user is authenticated and returns a JSON response.
-// If the user is authenticated, it returns `{"authenticated": true}`; otherwise, it returns `{"authenticated": false}`.
+<!-- This script checks if the user is authenticated and returns a JSON response. -->
+<!-- If the user is authenticated, it returns `{"authenticated": true}`; otherwise, it returns `{"authenticated": false}`. -->
 
 <?php
 session_start();

@@ -17,36 +17,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db = new PDO('sqlite:database.db');
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
+        // Sanitize form inputs
         $title = trim($_POST['title'] ?? '');
         $bio = trim($_POST['bio'] ?? '');
         $skills = trim($_POST['skills'] ?? '');
         $languages = trim($_POST['languages'] ?? '');
         $terms = isset($_POST['terms']);
         
+        // All fields must be filled and terms accepted
         if (empty($title) || empty($bio) || empty($skills) || empty($languages) || !$terms) {
             $error_message = 'All fields are required and you must accept the terms.';
         } else {
+            // Check if user already has the freelancer role
             $roleCheckStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ? AND role = 'freelancer'");
             $roleCheckStmt->execute([$user_id]);
             $existingRole = $roleCheckStmt->fetch();
             
+            // If not, assign the freelancer role to the user
             if (!$existingRole) {
                 $roleInsertStmt = $db->prepare("INSERT INTO user_roles (user_id, role) VALUES (?, 'freelancer')");
                 $roleInsertStmt->execute([$user_id]);
             }
             
+            // Check if a freelancer profile already exists
             $profileCheckStmt = $db->prepare("SELECT freelancer_id FROM freelancer_profiles WHERE user_id = ?");
             $profileCheckStmt->execute([$user_id]);
             $existingProfile = $profileCheckStmt->fetch();
             
             if ($existingProfile) {
+                
+                // Update existing profile
                 $updateStmt = $db->prepare("
                     UPDATE freelancer_profiles 
                     SET title = ?, bio = ?, skills = ?, languages = ?, updated_at = CURRENT_TIMESTAMP 
                     WHERE user_id = ?
                 ");
                 $updateStmt->execute([$title, $bio, $skills, $languages, $user_id]);
+            
             } else {
+                
+                // Insert new profile
                 $insertStmt = $db->prepare("
                     INSERT INTO freelancer_profiles (user_id, title, bio, skills, languages, created_at, updated_at) 
                     VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)

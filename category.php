@@ -1,4 +1,4 @@
-// Description: Category Services Display Page
+<!-- Category Services Display Page -->
 
 <?php
 $db = new SQLite3('database.db');
