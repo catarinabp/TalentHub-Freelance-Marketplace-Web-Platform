@@ -194,8 +194,12 @@ window.addEventListener('beforeunload', () => {
     if (accountTypeElement) {
       if (userType === "freelancer") {
         accountTypeElement.textContent = "Freelancer Account";
-      } else {
-        accountTypeElement.textContent = "Client Profile";
+      } 
+      if (userType === "admin") {
+        accountTypeElement.textContent = "Admin";
+      }
+        else {
+          accountTypeElement.textContent = "Client Profile";
       }
     }
   });
