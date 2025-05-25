@@ -31,7 +31,6 @@ class MessageSystem {
   }
   
   init() {
-    // Get user ID from URL parameters
     const urlParams = new URLSearchParams(window.location.search);
     this.otherUserId = urlParams.get('user_id');
     
@@ -48,16 +47,12 @@ if (userId) {
     
     this.receiverIdInput.value = this.otherUserId;
     
-    // Set up form submission
     this.messageForm.addEventListener('submit', (e) => this.sendMessage(e));
     
-    // Auto-resize textarea
     this.textArea.addEventListener('input', () => this.autoResizeTextarea());
     
-    // Load initial messages
     this.loadMessages();
     
-    // Set up auto-refresh every 3 seconds
     this.refreshInterval = setInterval(() => this.loadMessages(), 3000);
   }
   
@@ -102,7 +97,6 @@ if (userId) {
       this.messageList.appendChild(messageDiv);
     });
     
-    // Scroll to bottom
     this.messageList.scrollTop = this.messageList.scrollHeight;
   }
   

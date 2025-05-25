@@ -73,7 +73,7 @@ $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['f
       <div class="contact-box">
         <h3>Contact <?= htmlspecialchars($service['username']) ?></h3>
         <?php if (!$current_user_logged_in): ?>
-          <p>Please <a href="login.php" style="color: #8b7355; text-decoration: underline;">log in</a> to contact this freelancer.</p>
+          <p>Please <a href="login.php" style="color:rgb(255, 255, 255); text-decoration: underline;">log in</a> to contact this freelancer.</p>
         <?php elseif ($is_own_service): ?>
           <p>This is your own service listing.</p>
         <?php else: ?>

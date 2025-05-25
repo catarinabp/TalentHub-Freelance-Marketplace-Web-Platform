@@ -1,0 +1,137 @@
+<?php
+session_start();
+
+// Redirect to login if not logged in
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.html');
+    exit;
+}
+
+$user_id = $_SESSION['user_id'];
+
+// Connect to SQLite database (adjust path if needed)
+$db = new SQLite3('talenthub.db');
+
+// Fetch user info
+$userStmt = $db->prepare("SELECT username, full_name, email FROM users WHERE user_id = ?");
+$userStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
+$userResult = $userStmt->execute();
+$user = $userResult->fetchArray(SQLITE3_ASSOC);
+
+if (!$user) {
+    echo "User not found.";
+    exit;
+}
+
+// Fetch user roles
+$roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
+$roleStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
+$roleResult = $roleStmt->execute();
+
+$roles = [];
+while ($row = $roleResult->fetchArray(SQLITE3_ASSOC)) {
+    $roles[] = $row['role'];
+}
+$roleStr = !empty($roles) ? implode(', ', $roles) : 'Client';
+
+// Fetch purchased services (orders)
+$ordersStmt = $db->prepare("
+    SELECT o.order_id, o.status, o.created_at,
+           s.service_id, s.title, s.price, s.delivery_time_days,
+           u.full_name AS freelancer_name
+    FROM orders o
+    JOIN services s ON o.service_id = s.service_id
+    JOIN users u ON s.freelancer_id = u.user_id
+    WHERE o.client_id = ?
+    ORDER BY o.created_at DESC
+");
+$ordersStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
+$ordersResult = $ordersStmt->execute();
+
+$purchasedServices = [];
+while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
+    $purchasedServices[] = $order;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Profile - TalentHub</title>
+    <link rel="stylesheet" href="myprofile.css" />
+    <style>
+      /* Quick styling for purchased services */
+      .purchased-services-list {
+        list-style: none;
+        padding: 0;
+      }
+      .purchased-services-list li {
+        margin-bottom: 1.2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #ccc;
+      }
+    </style>
+</head>
+<body>
+  <div class="my-profile">
+    <div class="page-heading">
+      <div class="text-wrapper">My profile</div>
+    </div>
+    <header class="header">
+      <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
+      <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
+      <a href="CreateS.html"><div class="text-wrapper-4">Become a Seller</div></a>
+      <div class="text-wrapper-5">My profile</div>
+      <a href="logout.php"><div class="cart-button"><div class="text-wrapper-6">Log out</div></div></a>
+    </header>
+
+    <div class="profile">
+      <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name']) ?></div>
+      <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
+      <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
+      <div class="imagem"></div>
+    </div>
+
+    <h2>Purchased Services</h2>
+    <?php if (count($purchasedServices) === 0): ?>
+      <p>You have not purchased any services yet.</p>
+    <?php else: ?>
+      <ul class="purchased-services-list">
+      <?php foreach ($purchasedServices as $service): ?>
+        <li>
+          <strong><?= htmlspecialchars($service['title']) ?></strong><br>
+          By: <?= htmlspecialchars($service['freelancer_name']) ?><br>
+          Price: $<?= number_format($service['price'], 2) ?><br>
+          Delivery Time: <?= (int)$service['delivery_time_days'] ?> days<br>
+          Order Status: <?= htmlspecialchars($service['status']) ?><br>
+          Ordered on: <?= htmlspecialchars($service['created_at']) ?><br>
+          <a href="service_details.php?service_id=<?= $service['service_id'] ?>">View Service</a>
+        </li>
+      <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
+
+    <div class="profile-2">
+      <div class="text-wrapper-10">Changed your mind?</div>
+      <div class="overlap-group">
+        <div class="text-wrapper-11">Something's not right?</div>
+        <div class="text-wrapper-12">Please, contact us up202107383@up.pt</div>
+      </div>
+      <div class="edit-links">
+          <a href="#" class="editable-link">Edit my first name</a>
+          <a href="#" class="editable-link">Edit my last name</a>
+          <a href="#" class="editable-link">Change my email</a>
+          <a href="#" class="editable-link">Change my password</a>
+          <a href="#" class="editable-link">Change my profile image</a>
+      </div>
+      <div class="button-container">
+        <a href="CreateS.html" class="create-service-btn">Create a Service</a>
+        <div class="div-wrapper"><div class="text-wrapper-18">Log out</div></div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
