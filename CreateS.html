@@ -12,14 +12,17 @@
     <div class="form-container">
       <h1>Create a New Service</h1>
 
+      <!-- Use POST method for form submission to avoid exposing data in the URL -->
       <form action="create_service.php" method="POST">
         <div class="form-group">
           <label for="title">Service Title</label>
+          <!-- required prevents incomplete submissions -->
           <input type="text" name="title" id="title" placeholder="Enter your service title..." required />
         </div>
 
         <div class="form-group">
           <label for="description">Service Description</label>
+          <!-- Large text input – escape this on output to prevent XSS -->
           <textarea name="description" id="description" rows="4" placeholder="Describe what you'll deliver and what makes your service unique..." required></textarea>
         </div>
 
