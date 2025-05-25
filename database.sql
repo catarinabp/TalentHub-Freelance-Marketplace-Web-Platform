@@ -53,3 +53,16 @@ CREATE TABLE IF NOT EXISTS orders (
         FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
         FOREIGN KEY (service_id) REFERENCES services(service_id)
 );
+
+CREATE TABLE ratings (
+    rating_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL UNIQUE, -- one rating per order
+    client_id INTEGER NOT NULL,
+    freelancer_id INTEGER NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    review TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (client_id) REFERENCES users(user_id),
+    FOREIGN KEY (freelancer_id) REFERENCES users(user_id)
+);
