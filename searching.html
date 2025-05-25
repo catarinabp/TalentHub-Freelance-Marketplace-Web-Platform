@@ -81,8 +81,7 @@
         navLinks.classList.toggle('active');
     }
     const input = document.getElementById('searchInput');
-    const category = document.getElementById('categorySelect');
-    const price = document.getElementById('priceSelect');
+    
     const button = document.getElementById('filterButton');
     const results = document.getElementById('results');
     function fetchResults() {
@@ -92,7 +91,7 @@
             results.style.display = 'none';
             return;
         }
-        fetch(`search.php?term=${encodeURIComponent(term)}&category=${encodeURIComponent(cat)}&price=${encodeURIComponent(pri)}`)
+        fetch(`search.php?term=${encodeURIComponent(term)}`)
             .then(response => response.json())
             .then(data => {
                 results.innerHTML = '';
