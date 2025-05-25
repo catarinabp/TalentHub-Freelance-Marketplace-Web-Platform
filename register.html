@@ -10,47 +10,138 @@
     </style>
     <link rel="stylesheet" href="register.css" />
   </head>
-  <body>
-    <div class="register">
-      <div class="div">
-        <header class="header">
-          <a href="homepage.html"><div class="text-wrapper">TalentHub</div></a>
-          <a href="searching.html"><div class="text-wrapper-2">Find Talent</div></a>
-          <a href=""><div class="text-wrapper-3">Become a Seller</div></a>
-          <a href="myprofile.html"><div class="text-wrapper-4">My profile</div></a>
-          <a href="login.html"><div class="cart-button"><div class="text-wrapper-5">Log in</div></div></a>
-        </header>
-        <div class="background-shadow">
-          <div class="heading">
-            <div class="text-wrapper-6">Join TalentHub</div>
-          </div>
-          <form class="form" method="POST" action="register.php">
-            <div class="input">
-              <input class="container" name="fullName" placeholder="First Name" type="text" required />
-            </div>
-            <div class="input">
-              <input class="container-2" name="username" placeholder="Username" type="text" required />
-            </div>
-            <div class="input">
-              <input class="container-3" name="email" placeholder="Email" type="email" required />
-            </div>
-            <div class="input">
-              <input class="container-4" name="password" placeholder="Password" type="password" required />
-            </div>
-            <div class="input">
-              <input class="container-5" name="confirmPassword" placeholder="Confirm password" type="password" required />
-            </div>
-            <button class="button-margin" type="submit" href="searching.html">
-              <div class="button"><div class="text-wrapper-8">Register</div></div>
-            </button>
-          </form>
+<body>
+    <header class="header">
+        <a href="homepage.html" class="logo">TalentHub</a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="searching.html" class="nav-link">Find Talent</a>
+            <a href="" class="nav-link">Become a Seller</a>
+            <a href="myprofile.html" class="nav-link">My profile</a>
+            <a href="login.html" class="nav-link login-btn">Log in</a>
+        </nav>
+    </header>
 
-          <div class="container-6">
-            <div class="already-have-an">Already have an account?</div>
-            <a href="login.html"><div class="link"><div class="text-wrapper-9">Log in</div></div></a>
-          </div>
+    <main class="main-content">
+        <div class="register-container">
+            <div class="heading">
+                <h1>Join TalentHub</h1>
+                <p>Create your account and start connecting with talent</p>
+            </div>
+
+            <form class="form" method="POST" action="register.php">
+                <div class="input-group">
+                    <input 
+                        class="form-input" 
+                        name="fullName" 
+                        placeholder="First Name" 
+                        type="text" 
+                        required 
+                        autocomplete="given-name"
+                    />
+                </div>
+                
+                <div class="input-group">
+                    <input 
+                        class="form-input" 
+                        name="username" 
+                        placeholder="Username" 
+                        type="text" 
+                        required 
+                        autocomplete="username"
+                    />
+                </div>
+                
+                <div class="input-group">
+                    <input 
+                        class="form-input" 
+                        name="email" 
+                        placeholder="Email" 
+                        type="email" 
+                        required 
+                        autocomplete="email"
+                    />
+                </div>
+                
+                <div class="input-group">
+                    <input 
+                        class="form-input" 
+                        name="password" 
+                        placeholder="Password" 
+                        type="password" 
+                        required 
+                        autocomplete="new-password"
+                    />
+                </div>
+                
+                <div class="input-group">
+                    <input 
+                        class="form-input" 
+                        name="confirmPassword" 
+                        placeholder="Confirm password" 
+                        type="password" 
+                        required 
+                        autocomplete="new-password"
+                    />
+                </div>
+
+                <button class="submit-btn" type="submit">
+                    Register
+                </button>
+            </form>
+
+            <div class="login-link">
+                <p>Already have an account?</p>
+                <a href="login.html">Log in</a>
+            </div>
         </div>
-      </div>
-    </div>
-  </body>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!navLinks.contains(event.target) && !mobileBtn.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when window is resized to desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+        });
+
+        // Form validation
+        document.querySelector('.form').addEventListener('submit', function(e) {
+            const password = document.querySelector('input[name="password"]').value;
+            const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match. Please try again.');
+                return false;
+            }
+        });
+
+        // Add smooth focus animations
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
 </html>
