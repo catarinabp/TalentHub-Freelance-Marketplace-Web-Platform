@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-
+// Redirect to login if user is not authenticated
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.html');
     exit;
@@ -25,8 +25,7 @@ try {
         exit;
     }
 
-    // Get user roles
-    $roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
+    // Fetch user roles with prepared statements to avoid SQL injection    $roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
     $roleStmt->execute([$user_id]);
     $roleResult = $roleStmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -35,6 +34,7 @@ try {
         $roles[] = $row['role'];
     }
     
+    // Determine user role string to display
     $hasClient = in_array('client', $roles);
     $hasFreelancer = in_array('freelancer', $roles);
     
