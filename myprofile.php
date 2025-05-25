@@ -1,63 +1,64 @@
 <?php
 session_start();
 
+
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.html');
     exit;
 }
 
-$db = new SQLite3('database.db');
-$stmt = $db->prepare("SELECT * FROM users WHERE user_id = :user_id");
-$stmt->bindValue(':user_id', $_SESSION['user_id'], SQLITE3_INTEGER);
-$result = $stmt->execute();
-$user = $result->fetchArray(SQLITE3_ASSOC);
-?>
-// Redirect to login if not logged in
- // if (!isset($_SESSION['user_id'])) {
-    // header('Location: login.html');
-   // exit;
-// }
+$user_id = $_SESSION['user_id'];
+$current_username = $_SESSION['username'];
 
-$user_id = 1;
+try {
+    // Use PDO to match your login.php database connection
+    $db = new PDO('sqlite:database.db');
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-$db = new SQLite3('database.db');
+    // Get user information
+    $userStmt = $db->prepare("SELECT username, full_name, email FROM users WHERE user_id = ?");
+    $userStmt->execute([$user_id]);
+    $user = $userStmt->fetch(PDO::FETCH_ASSOC);
 
-$userStmt = $db->prepare("SELECT username, full_name, email FROM users WHERE user_id = ?");
-$userStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
-$userResult = $userStmt->execute();
-$user = $userResult->fetchArray(SQLITE3_ASSOC);
+    if (!$user) {
+        echo "User not found.";
+        exit;
+    }
 
-if (!$user) {
-    echo "User not found.";
+    // Get user roles
+    $roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
+    $roleStmt->execute([$user_id]);
+    $roleResult = $roleStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $roles = [];
+    foreach ($roleResult as $row) {
+        $roles[] = $row['role'];
+    }
+    
+    // Check if user is a freelancer
+    $roleStr = 'Client';
+    if (in_array('freelancer', $roles)) {
+        $roleStr = 'Freelancer';
+    }
+
+    // Get purchased services/orders
+    $ordersStmt = $db->prepare("
+        SELECT o.order_id, o.status, o.created_at,
+               s.service_id, s.title, s.price, s.delivery_time_days,
+               u.full_name AS freelancer_name
+        FROM orders o
+        JOIN services s ON o.service_id = s.service_id
+        JOIN users u ON s.freelancer_id = u.user_id
+        WHERE o.client_id = ?
+        ORDER BY o.created_at DESC
+    ");
+    $ordersStmt->execute([$user_id]);
+    $purchasedServices = $ordersStmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+    error_log('Database error: ' . $e->getMessage());
+    echo "Database error occurred. Please try again later.";
     exit;
-}
-
-$roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
-$roleStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
-$roleResult = $roleStmt->execute();
-
-$roles = [];
-while ($row = $roleResult->fetchArray(SQLITE3_ASSOC)) {
-    $roles[] = $row['role'];
-}
-$roleStr = !empty($roles) ? implode(', ', $roles) : 'Client';
-
-$ordersStmt = $db->prepare("
-    SELECT o.order_id, o.status, o.created_at,
-           s.service_id, s.title, s.price, s.delivery_time_days,
-           u.full_name AS freelancer_name
-    FROM orders o
-    JOIN services s ON o.service_id = s.service_id
-    JOIN users u ON s.freelancer_id = u.user_id
-    WHERE o.client_id = ?
-    ORDER BY o.created_at DESC
-");
-$ordersStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
-$ordersResult = $ordersStmt->execute();
-
-$purchasedServices = [];
-while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
-    $purchasedServices[] = $order;
 }
 ?>
 
@@ -85,7 +86,7 @@ while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
 
     <div class="profile-container">
       <div class="profile">
-        <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name']) ?></div>
+        <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name'] ?? 'No name set') ?></div>
         <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
         <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
         <div class="imagem"></div>
@@ -104,7 +105,7 @@ while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
         
         <div class="button-container">
           <a href="CreateS.html" class="create-service-btn">Create a Service</a>
-          <div class="div-wrapper"><div class="text-wrapper-18">Log out</div></div>
+          <a href="logout.php" class="div-wrapper"><div class="text-wrapper-18">Log out</div></a>
         </div>
 
         <div class="overlap-group">
