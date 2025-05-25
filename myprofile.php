@@ -117,7 +117,9 @@ while ($order = $ordersResult->fetchArray(SQLITE3_ASSOC)) {
             <div>Delivery Time: <?= (int)$service['delivery_time_days'] ?> days</div>
             <div>Order Status: <?= htmlspecialchars($service['status']) ?></div>
             <div>Ordered on: <?= htmlspecialchars($service['created_at']) ?></div>
-            <div><a href="service_details.php?service_id=<?= $service['service_id'] ?>">View Service</a></div>
+            <div><a href="service.php?id=<?= $service['service_id'] ?>">
+              <button>View Details</button>
+            </a></div>
           </li>
         <?php endforeach; ?>
         </ul>
