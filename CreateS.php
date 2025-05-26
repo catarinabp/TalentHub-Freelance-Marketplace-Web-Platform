@@ -1,6 +1,6 @@
 <?php
 session_start();
-$db = new SQLite3('talenthub.db');
+$db = new SQLite3('database.db');
 
 // Making sure the user is logged in before allowing them to create a service
 if (!isset($_SESSION['user_id'])) {
@@ -10,14 +10,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = $_SESSION['user_id'];
 
-// Only freelancers should be able to post services
-$roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
-$roleStmt->bindValue(1, $user_id, SQLITE3_INTEGER);
-$roleResult = $roleStmt->execute()->fetchArray(SQLITE3_ASSOC);
-if (!$roleResult || $roleResult['role'] !== 'freelancer') {
-    echo "Only freelancers can create services.";
-    exit;
-}
+
 
 // Grabing form inputs — fallback to empty/default values just in case
 $title = $_POST['title'] ?? '';
