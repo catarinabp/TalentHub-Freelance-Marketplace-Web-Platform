@@ -12,6 +12,8 @@ if (isset($_POST['service_id'])) {
 } else {
     die("Service ID not specified.");
 }
+
+// SQL query to fetch service details, freelancer info, and category
 $stmt = $db->prepare("
     SELECT s.*, u.username, c.name AS category_name
     FROM services s
@@ -19,6 +21,7 @@ $stmt = $db->prepare("
     JOIN categories c ON s.category_id = c.category_id
     WHERE s.service_id = ?
 ");
+
 $stmt->bindValue(1, $serviceId, SQLITE3_INTEGER);
 $service = $stmt->execute()->fetchArray();
 
@@ -29,6 +32,7 @@ if (!$service) {
 $subtotal = $service['price'];
 $serviceFee = round($subtotal * 0.05, 2); 
 $total = $subtotal + $serviceFee;
+
 ?>
 <!DOCTYPE html>
 <html lang="en">

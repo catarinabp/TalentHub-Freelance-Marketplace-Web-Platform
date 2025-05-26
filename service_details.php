@@ -8,6 +8,8 @@ $db = new SQLite3('database.db');
 $serviceTitle = isset($_GET['title']) ? $_GET['title'] : '';
 $ratingFilter = isset($_GET['rating']) ? $_GET['rating'] : '';
 $priceFilter = isset($_GET['price']) ? $_GET['price'] : '';
+
+// Base da query SQL (AVG + COUNT para rating)
 $sql = "
     SELECT DISTINCT s.*, u.username, 
            COALESCE(AVG(r.rating), 0) as avg_rating,
@@ -39,18 +41,20 @@ if ($ratingFilter !== '') {
 
 $sql .= " ORDER BY avg_rating DESC, s.title ASC";
 
+// Prepara e associa os parâmetros de forma a evitar SQL injection
 $stmt = $db->prepare($sql);
-
 foreach ($params as $key => $value) {
     $stmt->bindValue($key, $value);
 }
 
+// Executa a consulta e busca os resultados
 $result = $stmt->execute();
 $services = [];
 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
     $services[] = $row;
 }
 
+// Define título e flag de resultados com base no retorno da query
 if (empty($services)) {
     $pageTitle = "No Services Found";
     $hasResults = false;
@@ -58,6 +62,7 @@ if (empty($services)) {
     $pageTitle = htmlspecialchars($serviceTitle) . " Services";
     $hasResults = true;
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">

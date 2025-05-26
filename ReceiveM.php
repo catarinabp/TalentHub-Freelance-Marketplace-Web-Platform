@@ -16,6 +16,8 @@ try {
 }
 
 $current_user_id = $_SESSION['user_id'];
+
+// Sanitize and validate the user_id from GET request
 $other_user_id = filter_input(INPUT_GET, 'user_id', FILTER_VALIDATE_INT);
 
 if (!$other_user_id) {
@@ -24,6 +26,8 @@ if (!$other_user_id) {
 }
 
 try {
+    // Fetch all messages between the two users (in both directions), sorted by time
+    // Using prepared statements prevents SQL injection
     $stmt = $pdo->prepare("
         SELECT m.*, 
                u.username as sender_username,
@@ -41,6 +45,7 @@ try {
     $stmt->execute([$other_user_id]);
     $other_user = $stmt->fetch(PDO::FETCH_ASSOC);
     
+    // Return full response as JSON
     echo json_encode([
         'success' => true, 
         'messages' => $messages,

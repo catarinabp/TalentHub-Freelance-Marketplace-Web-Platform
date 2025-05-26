@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- HEAD CONTENT REMAINS UNCHANGED -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TalentHub - Search for Talent</title>
@@ -109,7 +108,8 @@
         const ratingSelect = document.getElementById('ratingSelect');
         const priceSelect = document.getElementById('priceSelect');
         
-        function setupDropdown(selectElement, dropdownElement) {//a parte do dropdown
+        // Configuração do dropdown
+        function setupDropdown(selectElement, dropdownElement) { 
             selectElement.addEventListener('click', function(e) {
                 e.stopPropagation();
                 document.querySelectorAll('.dropdown-content').forEach(dropdown => {
@@ -132,13 +132,15 @@
         setupDropdown(ratingSelect, document.getElementById('ratingDropdown'));
         setupDropdown(priceSelect, document.getElementById('priceDropdown'));
         
-        document.addEventListener('click', function() {//fech dorpdown
+        // Fetch dropdown 
+        document.addEventListener('click', function() {
             document.querySelectorAll('.dropdown-content').forEach(dropdown => {
                 dropdown.style.display = 'none';
             });
         });
         
-        function fetchLiveResults() {//live search
+        // Função da live search
+        function fetchLiveResults() {
             const term = input.value;
             if (term.trim() === '') {
                 results.innerHTML = '';
@@ -200,7 +202,8 @@
                 });
         }
         
-        function fetchFilteredResults() {//usar filtros com a live search
+        // Função para buscar resultados filtrados da live search
+        function fetchFilteredResults() {
             const term = input.value;
             const rating = ratingSelect.getAttribute('data-value');
             const price = priceSelect.getAttribute('data-value');
@@ -242,7 +245,9 @@
                 }
             }
         });
-        document.addEventListener('click', (e) => {//esconde os resultados da live search
+
+        //esconde os resultados da live search quando clicar fora do input ou dos resultados
+        document.addEventListener('click', (e) => {
             if (!e.target.closest('.search-results') && !e.target.closest('.dropdown-content')) {
                 results.style.display = 'none';
             }

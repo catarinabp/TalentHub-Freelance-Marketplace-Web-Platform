@@ -52,9 +52,9 @@ try {
     header('Location: searching.html');
     exit;
     
-} catch (PDOException $e) {
-    error_log('Database error: ' . $e->getMessage());
-    header('Location: register.html?error=database');
-    exit;
-}
+    } catch (PDOException $e) {
+        error_log('Database error: ' . $e->getMessage());
+        header('Location: register.html?error=database');
+        exit;
+    }
 ?>

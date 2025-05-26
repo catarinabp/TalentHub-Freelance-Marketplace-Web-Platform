@@ -11,6 +11,7 @@ try {
 $search = isset($_GET['term']) ? $_GET['term'] : '';
 $price = isset($_GET['price']) ? $_GET['price'] : '';
 
+// Build SQL query using parameter binding to prevent SQL injection
 $sql = 'SELECT s.title FROM services s WHERE 1=1';
 $params = [];
 
@@ -42,6 +43,7 @@ try {
         ];
     }
     
+    // Return JSON-encoded result
     echo json_encode($results);
     
 } catch (Exception $e) {

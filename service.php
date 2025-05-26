@@ -6,6 +6,8 @@ if (!isset($_GET['id'])) {
     die("Service ID not specified.");
 }
 $serviceId = $_GET['id'];
+
+// Query para obter os detalhes do serviço, freelancer e categoria
 $stmt = $db->prepare("
   SELECT s.*, u.username, c.name as category_name
   FROM services s
@@ -13,13 +15,19 @@ $stmt = $db->prepare("
   JOIN categories c ON s.category_id = c.category_id
   WHERE s.service_id = ?
 ");
+
 $stmt->bindValue(1, $serviceId, SQLITE3_INTEGER);
+
+// Executa a query
 $service = $stmt->execute()->fetchArray();
+
 if (!$service) {
     die("Service not found.");
 }
+
 $current_user_logged_in = isset($_SESSION['user_id']);
 $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['freelancer_id'];
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
