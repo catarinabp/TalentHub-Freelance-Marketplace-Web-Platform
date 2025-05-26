@@ -52,11 +52,7 @@ $total = $subtotal + $serviceFee;
             
                 <div class="form-section">
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="deadline">Preferred Deadline</label>
-                            <input type="date" name="deadline" id="deadline" 
-                                   min="<?= date('Y-m-d', strtotime('+' . $service['delivery_time_days'] . ' days')) ?>">
-                        </div>
+                        
                         <div class="form-group">
                             <label for="priority">Priority Level</label>
                             <select name="priority" id="priority">
@@ -176,17 +172,7 @@ $total = $subtotal + $serviceFee;
                 </div>
             </div>
             
-            <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 4px; font-size: 14px;">
-                <strong>💡 What happens next?</strong><br>
-                1. Complete your order<br>
-                2. Freelancer gets notified<br>
-                3. Work begins on your project<br>
-                4. Receive your completed work
-            </div>
-            
-            <div style="margin-top: 15px; font-size: 12px; color: #6c757d;">
-                <strong>Need help?</strong> <a href="support.php">Contact Support</a>
-            </div>
+    
         </div>
     </div>
     
