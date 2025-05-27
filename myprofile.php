@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.html');
     exit;
@@ -11,12 +10,33 @@ $user_id = $_SESSION['user_id'];
 $current_username = $_SESSION['username'];
 
 try {
-    // Use PDO to match your login.php database connection
     $db = new PDO('sqlite:database.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Get user information
-    $userStmt = $db->prepare("SELECT username, full_name, email FROM users WHERE user_id = ?");
+    // Handle image upload
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['profile_image'])) {
+        $uploadDir = 'uploads/';
+        if (!file_exists($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
+        $fileTmpPath = $_FILES['profile_image']['tmp_name'];
+        $fileName = basename($_FILES['profile_image']['name']);
+        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+
+        if (in_array($fileExtension, $allowedExtensions)) {
+            $newFileName = $uploadDir . 'user_' . $user_id . '.' . $fileExtension;
+
+            if (move_uploaded_file($fileTmpPath, $newFileName)) {
+                $stmt = $db->prepare("UPDATE users SET profile_image = ? WHERE user_id = ?");
+                $stmt->execute([$newFileName, $user_id]);
+            }
+        }
+    }
+
+    // Get user info
+    $userStmt = $db->prepare("SELECT username, full_name, email, profile_image FROM users WHERE user_id = ?");
     $userStmt->execute([$user_id]);
     $user = $userStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -34,14 +54,16 @@ try {
     foreach ($roleResult as $row) {
         $roles[] = $row['role'];
     }
-    
+
     $hasClient = in_array('client', $roles);
     $hasFreelancer = in_array('freelancer', $roles);
-    
+
     if ($hasFreelancer) {
         $roleStr = 'Freelancer';
     } elseif ($hasClient) {
         $roleStr = 'Client';
+    } else {
+        $roleStr = 'User';
     }
 
     // Get purchased services/orders
@@ -92,24 +114,36 @@ try {
         <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name'] ?? 'No name set') ?></div>
         <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
         <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
-        <div class="imagem"></div>
+
+        <div class="imagem" title="Profile Image">
+          <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
+            <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
+          <?php else: ?>
+            <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;">No image</span>
+          <?php endif; ?>
+        </div>
+
+        <!-- Hidden form for profile image upload -->
+        <form id="profileImageForm" method="POST" enctype="multipart/form-data">
+          <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
+        </form>
       </div>
 
       <div class="profile-2">
         <div class="text-wrapper-10">Changed your mind?</div>
-        
+
         <div class="edit-links">
             <a href="#" class="editable-link">Edit my first name</a>
             <a href="#" class="editable-link">Edit my last name</a>
             <a href="#" class="editable-link">Change my email</a>
             <a href="#" class="editable-link">Change my password</a>
-            <a href="#" class="editable-link">Change my profile image</a>
+            <a href="#" class="editable-link" id="changeProfileImageLink">Change my profile image</a>
         </div>
-        
+
         <div class="button-container">
           <a href="Convos.html" class="create-service-btn">
             My Messages
-            <?php if ($messageCount['conversation_count'] > 0): ?>
+            <?php if (isset($messageCount) && $messageCount['conversation_count'] > 0): ?>
               <span class="message-count"><?= $messageCount['conversation_count'] ?></span>
             <?php endif; ?>
           </a>
@@ -148,5 +182,14 @@ try {
     </div>
 
   </div>
+
+  <script>
+    // When clicking "Change my profile image", open file picker
+    document.getElementById('changeProfileImageLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('imageUpload').click();
+    });
+  </script>
+
 </body>
 </html>
