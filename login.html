@@ -9,20 +9,24 @@
       @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
     </style>
     <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/header.css" />
   </head>
   <body>
+    <!-- Header Section -->
     <header class="header">
-  <div class="container">
-    <div class="header-content">
-      <a href="homepage.html" class="logo">TalentHub</a>
-      <nav class="nav-links">
-        <a href="searching.html">Find Talent</a>
-        <a href="freelancer.php">Become a Seller</a>
-        <a href="myprofile.php">My profile</a>
-      </nav>
-    </div>
-  </div>
-</header>
+        <div class="container">
+            <div class="header-content">
+                <a href="homepage.html" class="logo">TalentHub</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="searching.html" class="nav-link">Find Talent</a>
+                    <a href="" class="nav-link">Become a Seller</a>
+                    <a href="myprofile.php" class="nav-link">My profile</a>
+                    <a href="login.html" class="nav-link login-btn">Log in</a>
+                </nav>
+            </div>
+        </div>
+    </header>
   <div class="log-in">
     <div class="form-container">
       <div class="heading">

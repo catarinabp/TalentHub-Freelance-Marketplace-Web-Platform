@@ -1,3 +1,4 @@
+/* ===== GLOBAL STYLES ===== */
 * {
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
@@ -20,61 +21,13 @@ a {
   color: inherit;
 }
 
-.header {
-  background-color: #ffffff;
-  padding: 20px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
 .container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.logo {
-  font-family: 'Newsreader', serif;
-  font-size: 32px;
-  font-weight: 500;
-  color: #8a7a7a;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.logo:hover {
-  color: #6b5b5b;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #000;
-  font-size: 16px;
-  font-weight: 400;
-  transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-  color: #8a7a7a;
-}
-
+/* ===== LOGIN PAGE STYLES ===== */
 .log-in {
   min-height: 100vh;
   background: linear-gradient(135deg, #fafaf5 0%, #f5f5f0 100%);
@@ -241,20 +194,8 @@ a {
   transform: translateY(0);
 }
 
+/* ===== RESPONSIVE STYLES ===== */
 @media (max-width: 768px) {
-  .header {
-    padding: 0 1rem;
-    height: 70px;
-  }
-
-  .nav-links {
-    gap: 1rem;
-  }
-
-  .nav-link {
-    font-size: 14px;
-  }
-
   .log-in {
     padding: 100px 1rem 1rem;
   }
@@ -270,18 +211,6 @@ a {
 }
 
 @media (max-width: 480px) {
-  .header {
-    padding: 0 0.75rem;
-  }
-
-  .nav-links {
-    gap: 0.75rem;
-  }
-
-  .nav-link {
-    font-size: 13px;
-  }
-
   .form-container {
     padding: 1.5rem 1rem;
     border-radius: 16px;

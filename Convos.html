@@ -5,16 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Conversations - TalentHub</title>
     <link rel="stylesheet" href="css/Convos.css"/>
+    <link rel="stylesheet" href="css/header.css"/>
 </head>
 <body>
+    <!-- Header Section -->
     <header class="header">
-        <a href="homepage.html" class="logo">TalentHub</a>
-        <nav>
-            <a href="searching.html">Find Talent</a>
-            <a href="freelancer.php">Become a Seller</a>
-            <a href="myprofile.php">My Profile</a>
-            <a href="logout.php">Log out</a>
-        </nav>
+        <div class="container">
+            <div class="header-content">
+                <a href="homepage.html" class="logo">TalentHub</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="searching.html" class="nav-link">Find Talent</a>
+                    <a href="" class="nav-link">Become a Seller</a>
+                    <a href="myprofile.php" class="nav-link">My profile</a>
+                    <a href="login.html" class="nav-link login-btn">Log in</a>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <div class="container">

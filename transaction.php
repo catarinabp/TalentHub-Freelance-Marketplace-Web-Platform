@@ -86,6 +86,7 @@ $subtotal = $service['price'];
 $serviceFee = round($subtotal * 0.05, 2); 
 $total = $subtotal + $serviceFee;
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
