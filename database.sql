@@ -4,7 +4,7 @@ CREATE TABLE users(
     email TEXT UNIQUE NOT NULL,
     password_ TEXT NOT NULL,
     full_name TEXT NOT NULL,
-    profile_image TEXT
+    profile_photo TEXT
 );
 CREATE TABLE user_roles(
     user_id INTEGER,
@@ -28,6 +28,7 @@ CREATE TABLE services(
     category_id INTEGER,
     price REAL NOT NULL,
     delivery_time_days INTEGER NOT NULL,
+    service_image TEXT,
     FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
     FOREIGN KEY (category_id) REFERENCES categories(category_id)
 );
@@ -42,7 +43,7 @@ CREATE TABLE messages (
     FOREIGN KEY (receiver_id) REFERENCES users(user_id)
 );
 
-CREATE TABLE IF NOT EXISTS orders (
+CREATE TABLE orders (
         order_id INTEGER PRIMARY KEY AUTOINCREMENT,
         client_id INTEGER NOT NULL,
         freelancer_id INTEGER NOT NULL,
