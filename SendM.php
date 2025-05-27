@@ -2,13 +2,11 @@
 session_start();
 header('Content-Type: application/json');
 
-// Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
     echo json_encode(['success' => false, 'error' => 'Not logged in']);
     exit;
 }
 
-// Connect to the database using PDO
 try {
     $pdo = new PDO('sqlite:database.db');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -19,8 +17,6 @@ try {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sender_id = $_SESSION['user_id'];
-
-    // Sanitize and validate input: : o receiver_id deve ser um inteiro e o conteúdo não deve estar vazio
     $receiver_id = filter_input(INPUT_POST, 'receiver_id', FILTER_VALIDATE_INT);
     $content = trim($_POST['content'] ?? '');
     
@@ -29,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     
-    // Verifica se o utilizador de destino existe (para evitar envio fantasma)
+    // Check if the receiver user exists
     $stmt = $pdo->prepare("SELECT user_id FROM users WHERE user_id = ?");
     $stmt->execute([$receiver_id]);
     if (!$stmt->fetch()) {
@@ -50,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode(['success' => false, 'error' => 'Failed to send message']);
     }
 
-    } else {
-        echo json_encode(['success' => false, 'error' => 'Invalid request method']);
-    }
+} else {
+    echo json_encode(['success' => false, 'error' => 'Invalid request method']);
+}
 ?>
