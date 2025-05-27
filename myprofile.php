@@ -289,98 +289,8 @@ if (isset($_POST['update_password'])) {
     <title>My Profile - TalentHub</title>
     <link rel="stylesheet" href="css/myprofile.css" />
     <link rel="stylesheet" href="css/header.css" />
-    <style>
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-        }
-        
-        .modal-content {
-            background-color: #fefefe;
-            margin: 10% auto;
-            padding: 20px;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 500px;
-            position: relative;
-        }
-        
-        .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-            position: absolute;
-            right: 15px;
-            top: 10px;
-        }
-        
-        .close:hover {
-            color: #000;
-        }
-        
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        
-        .btn-submit {
-            background-color: #007bff;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-        }
-        
-        .btn-submit:hover {
-            background-color: #0056b3;
-        }
-        
-        .message {
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 4px;
-        }
-        
-        .message.success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .message.error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .password-group {
-            margin-bottom: 15px;
-        }
-    </style>
-    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/notific.css" />
+
 </head>
 <body>
     <!-- Header Section -->
@@ -400,9 +310,9 @@ if (isset($_POST['update_password'])) {
     </header>
     
     <div class="my-profile">
-    <div class="page-heading">
-      <div class="text-wrapper">My profile</div>
-    </div>
+      <div class="page-heading">
+        <div class="text-wrapper">My profile</div>
+      </div>
 
     <?php if ($message): ?>
         <div class="message success"><?= htmlspecialchars($message) ?></div>
