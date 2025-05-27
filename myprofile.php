@@ -55,8 +55,10 @@ try {
         $roles[] = $row['role'];
     }
 
+    // Verify the user's role
     $hasClient = in_array('client', $roles);
     $hasFreelancer = in_array('freelancer', $roles);
+    $hasAdmin = in_array('admin', $roles);
 
     if ($hasFreelancer) {
         $roleStr = 'Freelancer';
@@ -148,6 +150,12 @@ try {
             <?php endif; ?>
           </a>
           <a href="CreateS.html" class="create-service-btn">Create a Service</a>
+
+          <!-- Condição de admin -->
+          <?php if ($hasAdmin): ?>
+            <a href="admin.html" class="create-service-btn">Admin Panel</a>
+          <?php endif; ?>
+          
           <a href="logout.php" class="div-wrapper"><div class="text-wrapper-18">Log out</div></a>
         </div>
 
