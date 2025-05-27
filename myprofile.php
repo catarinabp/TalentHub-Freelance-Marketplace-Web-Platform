@@ -424,7 +424,7 @@ if (isset($_POST['update_password'])) {
                 <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
                 <nav class="nav-links" id="navLinks">
                     <a href="searching.html" class="nav-link">Find Talent</a>
-                    <a href="" class="nav-link">Become a Seller</a>
+                    <a href="freelancer.php">Become a Seller</a>
                     <a href="myprofile.php" class="nav-link">My profile</a>
                     <a href="login.html" class="nav-link login-btn">Log in</a>
                 </nav>
