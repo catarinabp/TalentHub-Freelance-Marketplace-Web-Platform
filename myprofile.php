@@ -289,6 +289,7 @@ if (isset($_POST['update_password'])) {
     <title>My Profile - TalentHub</title>
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/notific.css" />
+    <link rel="stylesheet" href="css/myprofile.css" />
 
 </head>
 <body>
