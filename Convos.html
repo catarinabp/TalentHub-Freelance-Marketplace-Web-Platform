@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Conversations - TalentHub</title>
+    <link rel="stylesheet" href="Convos.css"/>
+</head>
+<body>
+    <header class="header">
+        <a href="homepage.html" class="logo">TalentHub</a>
+        <nav>
+            <a href="searching.html">Find Talent</a>
+            <a href="freelancer.php">Become a Seller</a>
+            <a href="myprofile.php">My Profile</a>
+            <a href="logout.php">Log out</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="myprofile.php" class="back-btn">← Back to Profile</a>
+        <h1 class="page-title">My Conversations</h1>
+        
+        <div class="conversations-container">
+            <div id="conversations-list" class="loading">
+                Loading conversations...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) {
+                return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            } else if (diffDays <= 7) {
+                return date.toLocaleDateString([], {weekday: 'short'});
+            } else {
+                return date.toLocaleDateString([], {month: 'short', day: 'numeric'});
+            }
+        }
+
+        function getInitials(name) {
+            return name.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function loadConversations() {
+            fetch('GetConvo.php')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('conversations-list');
+                    
+                    if (!data.success) {
+                        container.innerHTML = `<div class="error">Error loading conversations: ${data.error}</div>`;
+                        return;
+                    }
+                    
+                    if (data.conversations.length === 0) {
+                        container.innerHTML = `
+                            <div class="no-conversations">
+                                <h3>No conversations yet</h3>
+                                <p>Start a conversation by messaging someone from a service page!</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    container.innerHTML = data.conversations.map(conv => `
+                        <div class="conversation-item" onclick="openConversation(${conv.other_user_id})">
+                            <div class="avatar">
+                                ${getInitials(conv.other_name || conv.other_username)}
+                            </div>
+                            <div class="conversation-details">
+                                <div class="conversation-name">${conv.other_name || conv.other_username}</div>
+                                <div class="conversation-username">@${conv.other_username}</div>
+                                <div class="last-message">${conv.last_message}</div>
+                            </div>
+                            <div class="message-time">
+                                ${formatTime(conv.last_message_time)}
+                            </div>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('conversations-list').innerHTML = 
+                        '<div class="error">Error loading conversations. Please try again later.</div>';
+                });
+        }
+
+        function openConversation(userId) {
+            window.location.href = `message.html?user_id=${userId}`;
+        }
+
+        // Load conversations when page loads
+        document.addEventListener('DOMContentLoaded', loadConversations);
+    </script>
+</body>
+</html>

@@ -78,7 +78,7 @@ try {
     <header class="header">
       <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
       <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
-      <a href="CreateS.html"><div class="text-wrapper-4">Become a Seller</div></a>
+      <a href="freelancer.php"><div class="text-wrapper-4">Become a Seller</div></a>
       <div class="text-wrapper-5">My profile</div>
       <a href="logout.php"><div class="cart-button"><div class="text-wrapper-6">Log out</div></div></a>
     </header>
@@ -107,6 +107,12 @@ try {
         </div>
         
         <div class="button-container">
+          <a href="Convos.html" class="create-service-btn">
+            My Messages
+            <?php if ($messageCount['conversation_count'] > 0): ?>
+              <span class="message-count"><?= $messageCount['conversation_count'] ?></span>
+            <?php endif; ?>
+          </a>
           <a href="CreateS.html" class="create-service-btn">Create a Service</a>
           <a href="logout.php" class="div-wrapper"><div class="text-wrapper-18">Log out</div></a>
         </div>
