@@ -104,85 +104,7 @@ try {
                 $error = "Please enter a valid email address.";
             }
         }
-
-        // Handle password update
-        if (isset($_POST['update_password'])) {
-    $current_password = $_POST['current_password'];
-    $new_password = $_POST['new_password'];
-    $confirm_password = $_POST['confirm_password'];
-    
-    // Debug: Log the attempt
-    error_log("Password update attempt for user_id: " . $user_id);
-    
-    if (!empty($current_password) && !empty($new_password) && !empty($confirm_password)) {
-        // Verify current password - CHANGED to password_
-        $stmt = $db->prepare("SELECT password_ FROM users WHERE user_id = ?");
-        $stmt->execute([$user_id]);
-        $user_data = $stmt->fetch(PDO::FETCH_ASSOC);
-        
-        if ($user_data) {
-            error_log("User found in database");
-            
-            // CHANGED to use password_ column
-            if (password_verify($current_password, $user_data['password_'])) {
-                error_log("Current password verified successfully");
-                
-                if ($new_password === $confirm_password) {
-                    error_log("New passwords match");
-                    
-                    if (strlen($new_password) >= 6) {
-                        error_log("Password length validation passed");
-                        
-                        $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                        
-                        // Add transaction for safety
-                        $db->beginTransaction();
-                        try {
-                            // CHANGED to update password_ column
-                            $stmt = $db->prepare("UPDATE users SET password_ = ? WHERE user_id = ?");
-                            $result = $stmt->execute([$hashed_password, $user_id]);
-                            
-                            if ($result && $stmt->rowCount() > 0) {
-                                $db->commit();
-                                $message = "Password updated successfully!";
-                                error_log("Password updated successfully for user_id: " . $user_id);
-                            } else {
-                                $db->rollback();
-                                $error = "Failed to update password in database.";
-                                error_log("Database update failed - no rows affected");
-                            }
-                        } catch (Exception $e) {
-                            $db->rollback();
-                            $error = "Database error occurred.";
-                            error_log("Database transaction failed: " . $e->getMessage());
-                        }
-                    } else {
-                        $error = "New password must be at least 6 characters long.";
-                        error_log("Password too short");
-                    }
-                } else {
-                    $error = "New passwords do not match.";
-                    error_log("New passwords don't match");
-                }
-            } else {
-                $error = "Current password is incorrect.";
-                error_log("Current password verification failed");
-                // Debug: Check if password hash looks valid
-                error_log("Stored hash length: " . strlen($user_data['password_']));
-            }
-        } else {
-            $error = "User not found.";
-            error_log("User not found in database for user_id: " . $user_id);
-        }
-    } else {
-        $error = "All password fields are required.";
-        error_log("Empty password fields detected");
-    }
-}
-    }
-    // Add this debugging version to your password update section
-// Replace the existing password update block with this enhanced version
-
+        // Handle password update - ENHANCED DEBUG VERSION
 if (isset($_POST['update_password'])) {
     $current_password = $_POST['current_password'];
     $new_password = $_POST['new_password'];
@@ -192,68 +114,113 @@ if (isset($_POST['update_password'])) {
     error_log("Password update attempt for user_id: " . $user_id);
     
     if (!empty($current_password) && !empty($new_password) && !empty($confirm_password)) {
-        // Verify current password
-        $stmt = $db->prepare("SELECT password FROM users WHERE user_id = ?");
-        $stmt->execute([$user_id]);
-        $user_data = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($user_data) {
-            error_log("User found in database");
+        // First, let's check the database structure to find the correct password column
+        try {
+            $stmt = $db->prepare("PRAGMA table_info(users)");
+            $stmt->execute();
+            $columns = $stmt->fetchAll(PDO::FETCH_ASSOC);
             
-            if (password_verify($current_password, $user_data['password'])) {
-                error_log("Current password verified successfully");
+            $passwordColumn = null;
+            foreach ($columns as $column) {
+                if ($column['name'] === 'password') {
+                    $passwordColumn = 'password';
+                    break;
+                } elseif ($column['name'] === 'password_') {
+                    $passwordColumn = 'password_';
+                    break;
+                }
+            }
+            
+            if (!$passwordColumn) {
+                $error = "Password column not found in database structure.";
+                error_log("Available columns: " . print_r(array_column($columns, 'name'), true));
+            } else {
+                error_log("Using password column: " . $passwordColumn);
                 
-                if ($new_password === $confirm_password) {
-                    error_log("New passwords match");
+                // Get current password hash
+                $stmt = $db->prepare("SELECT {$passwordColumn} FROM users WHERE user_id = ?");
+                $stmt->execute([$user_id]);
+                $user_data = $stmt->fetch(PDO::FETCH_ASSOC);
+                
+                if (!$user_data) {
+                    $error = "User not found in database.";
+                    error_log("User not found for user_id: " . $user_id);
+                } else {
+                    error_log("User found, checking password...");
                     
-                    if (strlen($new_password) >= 6) {
-                        error_log("Password length validation passed");
+                    // Verify current password
+                    if (password_verify($current_password, $user_data[$passwordColumn])) {
+                        error_log("Current password verified successfully");
                         
-                        $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                        
-                        // Add transaction for safety
-                        $db->beginTransaction();
-                        try {
-                            $stmt = $db->prepare("UPDATE users SET password = ? WHERE user_id = ?");
-                            $result = $stmt->execute([$hashed_password, $user_id]);
+                        // Check if new passwords match
+                        if ($new_password === $confirm_password) {
+                            error_log("New passwords match");
                             
-                            if ($result && $stmt->rowCount() > 0) {
-                                $db->commit();
-                                $message = "Password updated successfully!";
-                                error_log("Password updated successfully for user_id: " . $user_id);
+                            // Check password length
+                            if (strlen($new_password) >= 6) {
+                                error_log("Password length validation passed");
+                                
+                                // Hash new password
+                                $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+                                error_log("New password hashed successfully");
+                                
+                                // Update password with transaction
+                                $db->beginTransaction();
+                                try {
+                                    $stmt = $db->prepare("UPDATE users SET {$passwordColumn} = ? WHERE user_id = ?");
+                                    $result = $stmt->execute([$hashed_password, $user_id]);
+                                    
+                                    if ($result) {
+                                        $affectedRows = $stmt->rowCount();
+                                        error_log("Update executed, affected rows: " . $affectedRows);
+                                        
+                                        if ($affectedRows > 0) {
+                                            $db->commit();
+                                            $message = "Password updated successfully!";
+                                            error_log("Password update completed successfully");
+                                        } else {
+                                            $db->rollback();
+                                            $error = "No rows were updated. User ID might not exist.";
+                                            error_log("No rows affected during update");
+                                        }
+                                    } else {
+                                        $db->rollback();
+                                        $error = "Failed to execute update query.";
+                                        error_log("Update query execution failed");
+                                    }
+                                } catch (Exception $e) {
+                                    $db->rollback();
+                                    $error = "Database update failed: " . $e->getMessage();
+                                    error_log("Database transaction failed: " . $e->getMessage());
+                                }
                             } else {
-                                $db->rollback();
-                                $error = "Failed to update password in database.";
-                                error_log("Database update failed - no rows affected");
+                                $error = "New password must be at least 6 characters long.";
+                                error_log("Password too short: " . strlen($new_password) . " characters");
                             }
-                        } catch (Exception $e) {
-                            $db->rollback();
-                            $error = "Database error occurred.";
-                            error_log("Database transaction failed: " . $e->getMessage());
+                        } else {
+                            $error = "New passwords do not match.";
+                            error_log("Password confirmation mismatch");
                         }
                     } else {
-                        $error = "New password must be at least 6 characters long.";
-                        error_log("Password too short");
+                        $error = "Current password is incorrect.";
+                        error_log("Current password verification failed");
+                        error_log("Hash in database: " . substr($user_data[$passwordColumn], 0, 20) . "...");
                     }
-                } else {
-                    $error = "New passwords do not match.";
-                    error_log("New passwords don't match");
                 }
-            } else {
-                $error = "Current password is incorrect.";
-                error_log("Current password verification failed");
-                // Debug: Check if password hash looks valid
-                error_log("Stored hash length: " . strlen($user_data['password']));
             }
-        } else {
-            $error = "User not found.";
-            error_log("User not found in database for user_id: " . $user_id);
+        } catch (Exception $e) {
+            $error = "Database structure check failed: " . $e->getMessage();
+            error_log("PRAGMA table_info failed: " . $e->getMessage());
         }
     } else {
         $error = "All password fields are required.";
-        error_log("Empty password fields detected");
+        error_log("Missing required fields - Current: " . (!empty($current_password) ? "OK" : "EMPTY") . 
+                  ", New: " . (!empty($new_password) ? "OK" : "EMPTY") . 
+                  ", Confirm: " . (!empty($confirm_password) ? "OK" : "EMPTY"));
     }
-}
+  }
+}       
 
     // Get user info
     $userStmt = $db->prepare("SELECT username, full_name, email, profile_image FROM users WHERE user_id = ?");
@@ -424,7 +391,7 @@ if (isset($_POST['update_password'])) {
                 <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
                 <nav class="nav-links" id="navLinks">
                     <a href="searching.html" class="nav-link">Find Talent</a>
-                    <a href="freelancer.php">Become a Seller</a>
+                    <a href="" class="nav-link">Become a Seller</a>
                     <a href="myprofile.php" class="nav-link">My profile</a>
                     <a href="login.html" class="nav-link login-btn">Log in</a>
                 </nav>
