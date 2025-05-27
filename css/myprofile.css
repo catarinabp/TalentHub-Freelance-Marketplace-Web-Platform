@@ -30,6 +30,30 @@ a {
   padding-bottom: 50px;
 }
 
+/* Page Heading */
+.my-profile .page-heading {
+  width: 100%;
+  max-width: 1440px;
+  height: 149px;
+  margin-top: 112px;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.my-profile .text-wrapper {
+  height: 77px;
+  top: 55px;
+  left: 96px;
+  font-family: "Newsreader", Helvetica;
+  font-size: 64px;
+  letter-spacing: -1.28px;
+  line-height: 76.8px;
+  position: absolute;
+  font-weight: 400;
+  color: #000000;
+  white-space: nowrap;
+}
+
 /* Profile Container */
 .profile-container {
   width: 100%;

@@ -415,6 +415,7 @@ if (isset($_POST['update_password'])) {
     <link rel="stylesheet" href="css/header.css" />
 </head>
 <body>
+  <div class="my-profile">
     <!-- Header Section -->
     <header class="header">
         <div class="container">
@@ -431,7 +432,6 @@ if (isset($_POST['update_password'])) {
         </div>
     </header>
 
-    <div class="my-profile">
     <div class="page-heading">
       <div class="text-wrapper">My profile</div>
     </div>
