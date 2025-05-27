@@ -39,7 +39,7 @@ $services = $stmt->execute();
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title><?= htmlspecialchars($categoryName) ?> Services – TalentHub</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="category.css"/>
+  <link rel="stylesheet" href="css/category.css"/>
 </head>
 <body>
     <div class="page-wrapper">
