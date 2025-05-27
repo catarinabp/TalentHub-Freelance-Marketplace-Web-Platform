@@ -1,3 +1,4 @@
+/* ===== GLOBAL STYLES ===== */
 * {
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
@@ -18,6 +19,7 @@ a {
   text-decoration: none;
 }
 
+/* ===== PROFILE PAGE STYLES ===== */
 .my-profile {
     background-color: #ffffff;
     display: flex;
@@ -48,101 +50,6 @@ a {
     position: absolute;
     font-weight: 400;
     color: #000000;
-    white-space: nowrap;
-}
-
-.my-profile .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 112px;
-    background-color: #ffffff;
-    z-index: 1000;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.my-profile .text-wrapper-2 {
-    position: absolute;
-    top: 40px;
-    left: 96px;
-    font-family: "Newsreader", Helvetica;
-    font-weight: 500;
-    color: #8a7a7a;
-    font-size: 32px;
-    letter-spacing: -0.32px;
-    line-height: 32px;
-    white-space: nowrap;
-}
-
-.my-profile .text-wrapper-3 {
-    position: absolute;
-    height: 21px;
-    top: 45px;
-    left: 820px;
-    font-family: "Inter", Helvetica;
-    font-weight: 400;
-    color: #000000;
-    font-size: 16px;
-    text-align: center;
-    letter-spacing: 0;
-    line-height: 20.8px;
-    white-space: nowrap;
-}
-
-.my-profile .text-wrapper-4 {
-    position: absolute;
-    height: 21px;
-    top: 45px;
-    left: 943px;
-    font-family: "Inter", Helvetica;
-    font-weight: 400;
-    color: #000000;
-    font-size: 16px;
-    text-align: center;
-    letter-spacing: 0;
-    line-height: 20.8px;
-    white-space: nowrap;
-}
-
-.my-profile .text-wrapper-5 {
-    height: 21px;
-    top: 45px;
-    left: 1093px;
-    font-family: "Inter", Helvetica;
-    font-size: 16px;
-    text-align: center;
-    letter-spacing: 0;
-    line-height: 20.8px;
-    position: absolute;
-    font-weight: 400;
-    color: #000000;
-    white-space: nowrap;
-}
-
-.my-profile .cart-button {
-    position: absolute;
-    width: 126px;
-    height: 48px;
-    top: 32px;
-    right: 96px;
-    background-color: #8a7a7a;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.my-profile .text-wrapper-6 {
-    left: 40px;
-    position: absolute;
-    height: 21px;
-    top: 12px;
-    font-family: "Inter", Helvetica;
-    font-weight: 600;
-    color: #ffffff;
-    font-size: 16px;
-    text-align: center;
-    letter-spacing: 0;
-    line-height: 20.8px;
     white-space: nowrap;
 }
 
@@ -205,20 +112,22 @@ a {
     line-height: 24px;
     white-space: nowrap;
 }
+
 .imagem {
   width: 100%;
     max-width: 1440px; 
   height: 150px;
   overflow: hidden;
   height: 80%;
-
 }
+
 .imagem img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 #imageUpload {
   display: none;
 }

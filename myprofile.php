@@ -96,15 +96,24 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Profile - TalentHub</title>
     <link rel="stylesheet" href="css/myprofile.css" />
+    <link rel="stylesheet" href="css/header.css" />
 </head>
 <body>
   <div class="my-profile">
+    <!-- Header Section -->
     <header class="header">
-      <a href="homepage.html"><div class="text-wrapper-2">TalentHub</div></a>
-      <a href="searching.html"><div class="text-wrapper-3">Find Talent</div></a>
-      <a href="freelancer.php"><div class="text-wrapper-4">Become a Seller</div></a>
-      <div class="text-wrapper-5">My profile</div>
-      <a href="logout.php"><div class="cart-button"><div class="text-wrapper-6">Log out</div></div></a>
+        <div class="container">
+            <div class="header-content">
+                <a href="homepage.html" class="logo">TalentHub</a>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="searching.html" class="nav-link">Find Talent</a>
+                    <a href="" class="nav-link">Become a Seller</a>
+                    <a href="myprofile.php" class="nav-link">My profile</a>
+                    <a href="login.html" class="nav-link login-btn">Log in</a>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <div class="page-heading">
