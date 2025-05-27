@@ -33,7 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['service_id'])) {
     
     if ($result) {
         $freelancerId = $result['freelancer_id'];
-     
+        
+        $clientId = $_SESSION['user_id'];
+
         $stmt = $db->prepare("
             INSERT INTO orders (client_id, freelancer_id, service_id)
             VALUES (?, ?, ?)
@@ -44,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['service_id'])) {
         
         if ($stmt->execute()) {
             echo "✅ Purchase confirmed! You can now track your order.";
-            echo '<br><a href="searching.php">Go back to the searching</a>';
+            echo '<br><a href="searching.html">Go back to the searching</a>';
         } else {
             echo "❌ Error creating order.";
         }

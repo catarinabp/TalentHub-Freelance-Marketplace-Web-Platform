@@ -5,6 +5,59 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+// Handle form submission to create an order
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['service_id'])) {
+    if (!isset($_SESSION['user_id'])) {
+        die("❌ You must be logged in to complete a purchase.");
+    }
+
+    $clientId = $_SESSION['user_id'];
+    $serviceId = intval($_POST['service_id']);
+
+    // Fetch freelancer ID
+    $stmt = $db->prepare("SELECT freelancer_id FROM services WHERE service_id = ?");
+    $stmt->bindValue(1, $serviceId, SQLITE3_INTEGER);
+    $result = $stmt->execute()->fetchArray();
+
+    if ($result) {
+        $freelancerId = $result['freelancer_id'];
+
+        // Create orders table if not exists
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS orders (
+                order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                client_id INTEGER NOT NULL,
+                freelancer_id INTEGER NOT NULL,
+                service_id INTEGER NOT NULL,
+                status TEXT DEFAULT 'pending',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (client_id) REFERENCES users(user_id),
+                FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
+                FOREIGN KEY (service_id) REFERENCES services(service_id)
+            )
+        ");
+
+        // Insert order
+        $stmt = $db->prepare("
+            INSERT INTO orders (client_id, freelancer_id, service_id)
+            VALUES (?, ?, ?)
+        ");
+        $stmt->bindValue(1, $clientId, SQLITE3_INTEGER);
+        $stmt->bindValue(2, $freelancerId, SQLITE3_INTEGER);
+        $stmt->bindValue(3, $serviceId, SQLITE3_INTEGER);
+
+        if ($stmt->execute()) {
+            header("Location: homepage.html");
+            exit;
+        } else {
+            die("❌ Error creating order.");
+        }
+    } else {
+        die("❌ Service not found.");
+    }
+}
+
+// Continue as usual
 if (isset($_POST['service_id'])) {
     $serviceId = intval($_POST['service_id']);
 } elseif (isset($_GET['service_id'])) {
@@ -32,7 +85,6 @@ if (!$service) {
 $subtotal = $service['price'];
 $serviceFee = round($subtotal * 0.05, 2); 
 $total = $subtotal + $serviceFee;
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -46,13 +98,10 @@ $total = $subtotal + $serviceFee;
     <div class="checkout-container">
         <div class="checkout-form">
             <h2>Complete Your Order</h2>
-            
-            <form action="order.php" method="POST" id="checkoutForm">
+            <form action="transaction.php" method="POST" id="checkoutForm">
                 <input type="hidden" name="service_id" value="<?= $service['service_id'] ?>">
-            
                 <div class="form-section">
                     <div class="form-row">
-                        
                         <div class="form-group">
                             <label for="priority">Priority Level</label>
                             <select name="priority" id="priority">
@@ -127,13 +176,11 @@ $total = $subtotal + $serviceFee;
                                 💡 Your order will be activated automatically once payment is confirmed (usually within 15 minutes)
                             </p>
                         </div>
-                        
                     </div>
                     <div class="security-notice">
                         🔒 Your payment information is secure and encrypted. We never store your payment details.
                     </div>
                 </div>
-                
                 <button type="submit" class="submit-btn">
                     🛒 Complete Purchase - $<?= number_format($total, 2) ?>
                 </button>
@@ -141,18 +188,14 @@ $total = $subtotal + $serviceFee;
         </div>
         <div class="order-summary">
             <h3>Order Summary</h3>
-            
             <div class="service-card">
-                <div class="service-image">
-                    📄 Service
-                </div>
+                <div class="service-image">📄 Service</div>
                 <div class="service-details">
                     <h4><?= htmlspecialchars($service['title']) ?></h4>
                     <p>by <?= htmlspecialchars($service['username']) ?></p>
                     <p>⏱️ <?= $service['delivery_time_days'] ?> days delivery</p>
                 </div>
             </div>
-            
             <div class="price-breakdown">
                 <div class="price-row">
                     <span>Service Price:</span>
@@ -171,11 +214,8 @@ $total = $subtotal + $serviceFee;
                     <span id="sidebar-total">$<?= number_format($total, 2) ?></span>
                 </div>
             </div>
-            
-    
         </div>
     </div>
-    
     <script>
         document.querySelectorAll('.payment-method').forEach(method => {
             method.addEventListener('click', function() {
@@ -205,13 +245,11 @@ $total = $subtotal + $serviceFee;
         document.getElementById('card_number').addEventListener('input', function() {
             formatCardNumber(this);
         });
-        
         document.getElementById('expiry').addEventListener('input', function() {
             formatExpiry(this);
         });
         document.getElementById('priority').addEventListener('change', function() {
             const basePrice = <?= $subtotal ?>;
-            const serviceFee = <?= $serviceFee ?>;
             let extraCost = 0;
             let priorityLabel = '';
             if (this.value === 'high') {
@@ -221,17 +259,14 @@ $total = $subtotal + $serviceFee;
                 extraCost = 25;
                 priorityLabel = 'Urgent Priority Fee:';
             }
-            
             const newServiceFee = Math.round((basePrice + extraCost) * 0.05 * 100) / 100;
             const newTotal = basePrice + extraCost + newServiceFee;
-        
             document.querySelector('.submit-btn').textContent = `🛒 Complete Purchase - $${newTotal.toFixed(2)}`;
             const priorityFeeRow = document.getElementById('priority-fee-row');
             const priorityFeeLabel = document.getElementById('priority-fee-label');
             const priorityFeeAmount = document.getElementById('priority-fee-amount');
             const sidebarServiceFee = document.getElementById('sidebar-service-fee');
             const sidebarTotal = document.getElementById('sidebar-total');
-            
             if (extraCost > 0) {
                 priorityFeeRow.style.display = 'flex';
                 priorityFeeLabel.textContent = priorityLabel;
@@ -239,7 +274,6 @@ $total = $subtotal + $serviceFee;
             } else {
                 priorityFeeRow.style.display = 'none';
             }
-            
             sidebarServiceFee.textContent = `$${newServiceFee.toFixed(2)}`;
             sidebarTotal.textContent = `$${newTotal.toFixed(2)}`;
             const atmTotal = document.getElementById('atm-total');
