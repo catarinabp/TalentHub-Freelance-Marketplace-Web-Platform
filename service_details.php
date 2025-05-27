@@ -71,7 +71,7 @@ if (empty($services)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= $pageTitle ?> – TalentHub</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="service_details.css"/>
+    <link rel="stylesheet" href="css/service_details.css"/>
 </head>
 <body>
     <div class="page-wrapper">

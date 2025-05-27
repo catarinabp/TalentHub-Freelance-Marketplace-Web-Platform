@@ -36,7 +36,7 @@ $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['f
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars($service['title']) ?> – TalentHub</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="service.css"/>
+  <link rel="stylesheet" href="css/service.css"/>
 </head>
 <body>
   <div class="page-wrapper">

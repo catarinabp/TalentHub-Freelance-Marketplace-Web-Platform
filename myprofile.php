@@ -71,7 +71,7 @@ try {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Profile - TalentHub</title>
-    <link rel="stylesheet" href="myprofile.css" />
+    <link rel="stylesheet" href="css/myprofile.css" />
 </head>
 <body>
   <div class="my-profile">
