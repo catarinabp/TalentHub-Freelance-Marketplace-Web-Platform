@@ -1,3 +1,4 @@
+/* ===== GLOBAL STYLES ===== */
 * {
     -webkit-font-smoothing: antialiased;
     box-sizing: border-box;
@@ -31,77 +32,7 @@ body {
     padding: 0 20px;
 }
 
-.header {
-    background-color: #ffffff;
-    padding: 20px 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.logo {
-    font-family: 'Newsreader', serif;
-    font-size: 32px;
-    font-weight: 500;
-    color: #8a7a7a;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.logo:hover {
-    color: #6b5b5b;
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #000;
-    font-size: 16px;
-    font-weight: 400;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: #8a7a7a;
-}
-
-.login-btn {
-    background-color: #8a7a7a;
-    color: white !important;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-}
-
-.login-btn:hover {
-    background-color: #6b5b5b;
-}
-
-.mobile-menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: #333;
-}
-
+/* ===== PAGE CONTENT STYLES ===== */
 .page-heading {
     position: relative;
     width: 100%;
@@ -204,39 +135,10 @@ body {
     background-color: #594a4a;
 }
 
+/* ===== RESPONSIVE STYLES ===== */
 @media (max-width: 768px) {
     .container {
         padding: 0 15px;
-    }
-
-    .header-content {
-        flex-direction: column;
-        text-align: center;
-        position: relative;
-    }
-
-    .mobile-menu-toggle {
-        display: block;
-        position: absolute;
-        top: 50%;
-        right: 20px;
-        transform: translateY(-50%);
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: white;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        flex-direction: column;
-        padding: 20px;
-    }
-
-    .nav-links.active {
-        display: flex;
     }
 
     .text-wrapper {

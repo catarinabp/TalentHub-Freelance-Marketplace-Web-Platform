@@ -14,44 +14,7 @@ body {
     margin: 0 auto;
     padding: 0 20px;
 }
-.header {
-    background-color: #ffffff;
-    padding: 20px 0;
-    border-bottom: 1px solid #eee;
-}
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-.logo {
-    font-family: 'Newsreader', serif;
-    font-size: 32px;
-    font-weight: 500;
-    color: #8a7a7a;
-    text-decoration: none;
-}
-.nav-links {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.nav-links a {
-    text-decoration: none;
-    color: #000;
-    font-size: 16px;
-    font-weight: 400;
-}
-.login-btn {
-    background-color: #8a7a7a;
-    color: white !important;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 600;
-}
+
 .page-heading {
     text-align: center;
     padding: 40px 0;
@@ -286,14 +249,6 @@ body {
     .container {
         padding: 0 15px;
     }
-    .header-content {
-        flex-direction: column;
-        text-align: center;
-    }
-    .nav-links {
-        flex-direction: column;
-        gap: 15px;
-    }
     .search-bar {
         flex-direction: column;
         align-items: stretch;
@@ -314,9 +269,6 @@ body {
     }
 }
 @media (max-width: 480px) {
-    .logo {
-        font-size: 24px;
-    }
     .page-heading h1 {
         font-size: 28px;
     }
@@ -328,31 +280,5 @@ body {
     }
     .service-content {
         padding: 20px;
-    }
-}
-.mobile-menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-}
-@media (max-width: 768px) {
-    .mobile-menu-toggle {
-        display: block;
-    }
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: white;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        flex-direction: column;
-        padding: 20px;
-    }
-    .nav-links.active {
-        display: flex;
     }
 }
