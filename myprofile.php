@@ -288,6 +288,7 @@ if (isset($_POST['update_password'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Profile - TalentHub</title>
     <link rel="stylesheet" href="css/myprofile.css" />
+    <link rel="stylesheet" href="css/header.css" />
     <style>
         .modal {
             display: none;
@@ -382,7 +383,6 @@ if (isset($_POST['update_password'])) {
     <link rel="stylesheet" href="css/header.css" />
 </head>
 <body>
-  <div class="my-profile">
     <!-- Header Section -->
     <header class="header">
         <div class="container">
@@ -391,14 +391,15 @@ if (isset($_POST['update_password'])) {
                 <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
                 <nav class="nav-links" id="navLinks">
                     <a href="searching.html" class="nav-link">Find Talent</a>
-                    <a href="" class="nav-link">Become a Seller</a>
+                    <a href="freelancer.php">Become a Seller</a>
                     <a href="myprofile.php" class="nav-link">My profile</a>
                     <a href="login.html" class="nav-link login-btn">Log in</a>
                 </nav>
             </div>
         </div>
     </header>
-
+    
+    <div class="my-profile">
     <div class="page-heading">
       <div class="text-wrapper">My profile</div>
     </div>
