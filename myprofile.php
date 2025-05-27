@@ -290,7 +290,6 @@ if (isset($_POST['update_password'])) {
     <link rel="stylesheet" href="css/myprofile.css" />
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/notific.css" />
-    <link rel="stylesheet" href="css/myprofile.css" />
 
 </head>
 <body>
