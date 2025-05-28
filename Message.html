@@ -1,49 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Messages</title>
- <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>Messages</title>
+    <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-<a href="#" id="purchase-link">Purchase</a>
- <div class="message-container">
- <div class="message-header">
- <h2 id="conversation-title">Loading...</h2>
- <div class="user-info" id="user-info"></div>
- </div>
- <div id="message-list">
- <div class="loading">Loading messages...</div>
- </div>
- <div class="message-form-container">
- <form id="message-form">
- <input type="hidden" name="receiver_id" id="receiver-id" />
- <textarea name="content" placeholder="Write a message..." required rows="1"></textarea>
- <button type="submit">Send</button>
- </form>
- </div>
- </div>
-
-<script>
-function getUrlParameter(name) {
-    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
-    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
-    var results = regex.exec(location.search);
-    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
-}
-document.addEventListener('DOMContentLoaded', function() {
-    const serviceId = getUrlParameter('service_id');
-    const purchaseLink = document.getElementById('purchase-link');
+    <!-- Purchase link that will be modified by JavaScript -->
+    <a href="#" id="purchase-link">Purchase</a>
     
-    if (serviceId) {
-        purchaseLink.href = `transaction.php?service_id=${serviceId}`;
-    } else {
-        purchaseLink.style.display = 'none';
-        console.warn('No service_id found in URL');
-    }
-});
-</script>
-<script src="scripts.js"></script>
+    <!-- Main message container -->
+    <div class="message-container">
+        <div class="message-header">
+            <h2 id="conversation-title">Loading...</h2>
+            <div class="user-info" id="user-info"></div>
+        </div>
+        
+        <!-- Container where messages will be loaded -->
+        <div id="message-list">
+            <div class="loading">Loading messages...</div>
+        </div>
+        
+        <!-- Form for sending new messages -->
+        <div class="message-form-container">
+            <form id="message-form">
+                <input type="hidden" name="receiver_id" id="receiver-id" />
+                <textarea name="content" placeholder="Write a message..." required rows="1"></textarea>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript for handling URL parameters and purchase link -->
+    <script>
+        // Function to get URL parameters by name
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+        
+        // When DOM is loaded, check for service_id parameter and update purchase link
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceId = getUrlParameter('service_id');
+            const purchaseLink = document.getElementById('purchase-link');
+            
+            if (serviceId) {
+                // Update purchase link with service_id if found in URL
+                purchaseLink.href = `transaction.php?service_id=${serviceId}`;
+            } else {
+                // Hide purchase link if no service_id found
+                purchaseLink.style.display = 'none';
+                console.warn('No service_id found in URL');
+            }
+        });
+    </script>
+    
+    <script src="scripts.js"></script>
 </body>
 </html>
