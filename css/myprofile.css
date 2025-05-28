@@ -56,6 +56,16 @@ a {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+my-profile .profile::before {
+    content: '';
+    position: absolute;
+    bottom: 130px; /* Adjust based on your content height */
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background-color: #5a8188; /* Same color as account type */
+    opacity: 0.3;
+}
 .my-profile .text-wrapper-2 {
     position: absolute;
     top: 40px;
@@ -71,14 +81,13 @@ a {
 
 .my-profile .text-wrapper-3 {
     position: absolute;
-    height: 21px;
-    top: 45px;
-    left: 820px;
+    top: 548px;
+    left: 24px;
     font-family: "Inter", Helvetica;
     font-weight: 400;
-    color: #000000;
+    color: #6d6d6d;
     font-size: 16px;
-    text-align: center;
+    text-align: left;
     letter-spacing: 0;
     line-height: 20.8px;
     white-space: nowrap;
@@ -176,7 +185,7 @@ a {
 
 .my-profile .text-wrapper-8 {
     position: absolute;
-    top: 522px;
+    top: 574px;
     left: 24px;
     font-family: "Inter", Helvetica;
     font-weight: 600;
@@ -189,7 +198,7 @@ a {
 
 .my-profile .text-wrapper-9 {
     position: absolute;
-    top: 564px;
+    top: 522px;
     left: 24px;
     font-family: "Inter", Helvetica;
     font-weight: 400;
