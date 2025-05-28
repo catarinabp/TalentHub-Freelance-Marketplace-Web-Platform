@@ -56,7 +56,7 @@ a {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-my-profile .profile::before {
+.my-profile .profile::before {
     content: '';
     position: absolute;
     bottom: 130px; /* Adjust based on your content height */

@@ -467,6 +467,13 @@ try {
 
   <script>
 
+    //Mobile menu toggle function
+
+    function toggleMobileMenu(){
+        const navLinks = document.getElementById('navLinks'); // Fixed: getElementById instead of getElementbyId
+        navLinks.classList.toggle('active');
+    }
+    
     document.getElementById('changeProfileImageLink').addEventListener('click', function(e) {
       e.preventDefault();
       document.getElementById('imageUpload').click();
