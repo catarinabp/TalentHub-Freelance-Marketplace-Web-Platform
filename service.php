@@ -84,6 +84,12 @@ $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['f
           <p>Please <a href="login.php" style="color:rgb(255, 255, 255); text-decoration: underline;">log in</a> to contact this freelancer.</p>
         <?php elseif ($is_own_service): ?>
           <p>This is your own service listing.</p>
+<form method="POST" action="delete_service.php" onsubmit="return confirm('Are you sure you want to delete this service? This action cannot be undone.');">
+  <input type="hidden" name="service_id" value="<?= $service['service_id'] ?>">
+  <button type="submit" style="background-color: red; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer;">
+    🗑️ Delete Service
+  </button>
+</form>
         <?php else: ?>
           <a href="Message.html?user_id=<?= $service['freelancer_id'] ?>&service_id=<?= $service['service_id'] ?>">💬 Start Conversation</a>
         <?php endif; ?>

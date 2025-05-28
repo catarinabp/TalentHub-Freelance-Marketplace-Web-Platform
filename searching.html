@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <p id="delete-message" style="color: green; display: none;">Service successfully deleted.</p>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TalentHub - Search for Talent</title>
@@ -98,6 +100,12 @@
     </footer>
     
     <script>
+        
+        const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('deleted') === '1') {
+    document.getElementById('delete-message').style.display = 'block';
+  }
+  
         function toggleMobileMenu() {
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('active');
