@@ -1,10 +1,12 @@
 /* ===== GLOBAL STYLES ===== */
+/* Reset all margins and padding, set border-box sizing */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Base body styles */
 body {
     font-family: 'Inter', sans-serif;
     background-color: #ffffff;
@@ -13,17 +15,20 @@ body {
     overflow-x: hidden;
 }
 
+/* Main container for content */
 .container {
     max-width: 1440px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
+/* Smooth scrolling behavior */
 html {
     scroll-behavior: smooth;
 }
 
-/* ===== SLOGAN SECTION ===== */
+/* ===== HERO/SLOGAN SECTION ===== */
+/* Hero section with gradient background */
 .hero {
     padding: 80px 0;
     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
@@ -32,6 +37,7 @@ html {
     overflow: hidden;
 }
 
+/* Decorative background overlay */
 .hero::before {
     content: '';
     position: absolute;
@@ -43,14 +49,16 @@ html {
     opacity: 0.5;
 }
 
+/* Hero content container */
 .hero-content {
     position: relative;
     z-index: 2;
 }
 
+/* Main hero heading */
 .hero h1 {
     font-family: 'Newsreader', serif;
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive font sizing */
     font-weight: 400;
     color: #000;
     letter-spacing: -1.28px;
@@ -61,11 +69,13 @@ html {
     margin-right: auto;
 }
 
+/* Highlight text within hero */
 .hero h1 .highlight {
     font-style: italic;
     color: #8a7a7a;
 }
 
+/* Hero subtitle */
 .hero-subtitle {
     font-size: clamp(1.2rem, 2.5vw, 1.5rem);
     color: #000;
@@ -73,6 +83,7 @@ html {
     font-weight: 400;
 }
 
+/* Call-to-action button */
 .cta-button {
     display: inline-block;
     background-color: #8a7a7a;
@@ -93,10 +104,12 @@ html {
 }
 
 /* ===== CONTENT SECTIONS ===== */
+/* Generic content section styling */
 .content-section {
     padding: 100px 0;
 }
 
+/* Grid layout for content sections */
 .content-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -105,14 +118,17 @@ html {
     margin-bottom: 100px;
 }
 
+/* Content text block */
 .content-text {
     order: 1;
 }
 
+/* Content image block */
 .content-image {
     order: 2;
 }
 
+/* Alternate grid ordering for even-numbered sections */
 .content-grid:nth-child(even) .content-text {
     order: 2;
 }
@@ -121,6 +137,7 @@ html {
     order: 1;
 }
 
+/* Content image styling */
 .content-image img {
     width: 100%;
     height: 400px;
@@ -134,6 +151,7 @@ html {
     transform: scale(1.02);
 }
 
+/* Tagline text styling */
 .tagline {
     font-size: clamp(1rem, 1.5vw, 1.2rem);
     color: #666;
@@ -148,17 +166,20 @@ html {
 }
 
 /* ===== ABOUT SECTION ===== */
+/* About section with light background */
 .about-section {
     background-color: #f8f9fa;
     padding: 100px 0;
 }
 
+/* About section grid layout */
 .about-grid {
     display: grid;
     grid-template-columns: 300px 1fr;
     gap: 60px;
 }
 
+/* Sticky navigation for about section */
 .about-nav {
     position: sticky;
     top: 140px;
@@ -173,6 +194,7 @@ html {
     margin-bottom: 30px;
 }
 
+/* About navigation links */
 .about-nav a {
     text-decoration: none;
     color: #666;
@@ -185,6 +207,7 @@ html {
     padding-left: 20px;
 }
 
+/* Navigation indicator */
 .about-nav a::before {
     content: '';
     position: absolute;
@@ -197,6 +220,7 @@ html {
     transition: height 0.3s ease;
 }
 
+/* Active/hover states for nav */
 .about-nav a:hover,
 .about-nav a.active {
     color: #333;
@@ -207,10 +231,12 @@ html {
     height: 20px;
 }
 
+/* About content container */
 .about-content {
     max-width: 800px;
 }
 
+/* About content sections with fade-in effect */
 .about-section-content {
     margin-bottom: 60px;
     opacity: 0;
@@ -223,6 +249,7 @@ html {
     transform: translateY(0);
 }
 
+/* About section headings */
 .about-section-content h2 {
     font-size: 28px;
     font-weight: 600;
@@ -230,6 +257,7 @@ html {
     margin-bottom: 30px;
 }
 
+/* About section paragraphs */
 .about-section-content p {
     font-size: 18px;
     line-height: 1.8;
@@ -242,6 +270,7 @@ html {
     color: #333;
 }
 
+/* Values list grid */
 .values-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -249,6 +278,7 @@ html {
     margin-top: 40px;
 }
 
+/* Individual value cards */
 .value-item {
     background: white;
     padding: 30px;
@@ -289,6 +319,7 @@ html {
 }
 
 /* ===== ANIMATIONS ===== */
+/* Fade-in animation class */
 .fade-in {
     opacity: 0;
     transform: translateY(30px);
@@ -301,6 +332,7 @@ html {
 }
 
 /* ===== RESPONSIVE ADJUSTMENTS ===== */
+/* Tablet landscape breakpoint */
 @media (max-width: 1024px) {
     .about-grid {
         grid-template-columns: 1fr;
@@ -327,6 +359,7 @@ html {
     }
 }
 
+/* Tablet portrait breakpoint */
 @media (max-width: 768px) {
     .container {
         padding: 0 15px;
@@ -342,6 +375,7 @@ html {
         text-align: center;
     }
 
+    /* Reset grid ordering for mobile */
     .content-grid:nth-child(even) .content-text,
     .content-text {
         order: 2;
@@ -362,6 +396,7 @@ html {
     }
 }
 
+/* Mobile breakpoint */
 @media (max-width: 480px) {
     .hero {
         padding: 40px 0;

@@ -1,23 +1,28 @@
 /* ===== GLOBAL STYLES ===== */
+/* Base reset and typography enhancements */
 * {
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: antialiased; /* Improves font rendering on WebKit */
     box-sizing: border-box;
 }
 
+/* Full-height document setup */
 html, body {
     margin: 0px;
     height: 100%;
 }
 
+/* Accessibility focus styles */
 button:focus-visible {
     outline: 2px solid #4a90e2 !important;
     outline: -webkit-focus-ring-color auto 5px !important;
 }
 
+/* Link styling reset */
 a {
     text-decoration: none;
 }
 
+/* Base body styles */
 body {
     font-family: 'Inter', sans-serif;
     background-color: #ffffff;
@@ -26,6 +31,7 @@ body {
     overflow-x: hidden;
 }
 
+/* Main container layout */
 .container {
     max-width: 1440px;
     margin: 0 auto;
@@ -33,6 +39,7 @@ body {
 }
 
 /* ===== PAGE CONTENT STYLES ===== */
+/* Full-viewport heading section */
 .page-heading {
     position: relative;
     width: 100%;
@@ -40,9 +47,10 @@ body {
     height: auto;
     top: 0;
     background-color: #ffffff;
-    padding-top: 55px;
+    padding-top: 55px; /* Account for fixed header */
 }
 
+/* Hero text styling */
 .text-wrapper {
     height: 77px;
     text-align: center;
@@ -57,6 +65,7 @@ body {
     padding: 0 20px;
 }
 
+/* Section divider */
 .divider {
     width: calc(100% - 184px);
     height: 2px;
@@ -65,6 +74,7 @@ body {
     background-color: #ccc; 
 }
 
+/* User information section */
 .user-info {
     text-align: center;
     margin: 40px auto;
@@ -78,6 +88,8 @@ body {
     font-size: 16px;
 }
 
+/* ===== FORM STYLES ===== */
+/* Seller form container */
 .seller-form {
     margin: 60px auto 0;
     max-width: 600px;
@@ -88,17 +100,20 @@ body {
     padding: 0 20px;
 }
 
+/* Form field groups */
 .form-group {
     display: flex;
     flex-direction: column;
 }
 
+/* Form labels */
 .seller-form label {
     font-size: 16px;
     font-weight: 500;
     margin-bottom: 6px;
 }
 
+/* Input field styling */
 .seller-form input[type="text"],
 .seller-form input[type="email"],
 .seller-form textarea {
@@ -109,17 +124,20 @@ body {
     box-sizing: border-box;
 }
 
+/* Textarea specific styles */
 .seller-form textarea {
     resize: vertical;
     min-height: 80px;
 }
 
+/* Checkbox group layout */
 .checkbox-group {
     flex-direction: row;
     align-items: center;
     gap: 8px;
 }
 
+/* Form button styling */
 .seller-form button {
     padding: 12px 24px;
     background-color: #705d5d;
@@ -136,6 +154,7 @@ body {
 }
 
 /* ===== RESPONSIVE STYLES ===== */
+/* Tablet breakpoint */
 @media (max-width: 768px) {
     .container {
         padding: 0 15px;
@@ -159,6 +178,7 @@ body {
     }
 }
 
+/* Mobile breakpoint */
 @media (max-width: 480px) {
     .text-wrapper {
         font-size: 36px;

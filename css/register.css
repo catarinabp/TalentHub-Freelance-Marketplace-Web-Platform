@@ -1,3 +1,5 @@
+/* ===== GLOBAL RESET & BASE STYLES ===== */
+/* Reset all margins/padding and enable border-box sizing */
 * {
     margin: 0;
     padding: 0;
@@ -5,6 +7,7 @@
     -webkit-font-smoothing: antialiased;
 }
 
+/* Base body styles with flex layout */
 body {
     font-family: 'Inter', sans-serif;
     background-color: #ffffff;
@@ -13,11 +16,14 @@ body {
     flex-direction: column;
 }
 
+/* Link styling reset */
 a {
     text-decoration: none;
     color: inherit;
 }
 
+/* ===== MAIN CONTENT AREA ===== */
+/* Centered content container with gradient background */
 .main-content {
     flex: 1;
     display: flex;
@@ -27,6 +33,8 @@ a {
     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 }
 
+/* ===== REGISTRATION FORM CONTAINER ===== */
+/* Card-style container for registration form */
 .register-container {
     background-color: #ffffff;
     border-radius: 16px;
@@ -38,6 +46,7 @@ a {
     overflow: hidden;
 }
 
+/* Decorative top border */
 .register-container::before {
     content: '';
     position: absolute;
@@ -48,6 +57,8 @@ a {
     background: linear-gradient(90deg, #8a7a7a, #f2bac9);
 }
 
+/* ===== FORM HEADING ===== */
+/* Title and subtitle styling */
 .heading {
     text-align: center;
     margin-bottom: 2rem;
@@ -66,16 +77,20 @@ a {
     font-size: 1rem;
 }
 
+/* ===== FORM ELEMENTS ===== */
+/* Form layout */
 .form {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
+/* Input group container */
 .input-group {
     position: relative;
 }
 
+/* Input field styling */
 .form-input {
     width: 100%;
     padding: 1rem 1.25rem;
@@ -89,6 +104,7 @@ a {
     outline: none;
 }
 
+/* Input focus state */
 .form-input:focus {
     border-color: #8a7a7a;
     background-color: #ffffff;
@@ -96,11 +112,14 @@ a {
     box-shadow: 0 8px 25px rgba(138, 122, 122, 0.15);
 }
 
+/* Placeholder text */
 .form-input::placeholder {
     color: #757575;
     font-weight: 400;
 }
 
+/* ===== SUBMIT BUTTON ===== */
+/* Primary action button */
 .submit-btn {
     background: linear-gradient(135deg, #685756 0%, #8a7a7a 100%);
     color: #ffffff;
@@ -117,6 +136,7 @@ a {
     overflow: hidden;
 }
 
+/* Button shine effect */
 .submit-btn::before {
     content: '';
     position: absolute;
@@ -128,6 +148,7 @@ a {
     transition: left 0.5s;
 }
 
+/* Button hover state */
 .submit-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 35px rgba(104, 87, 86, 0.3);
@@ -137,10 +158,13 @@ a {
     left: 100%;
 }
 
+/* Button active state */
 .submit-btn:active {
     transform: translateY(0);
 }
 
+/* ===== LOGIN LINK SECTION ===== */
+/* Secondary action link */
 .login-link {
     text-align: center;
     margin-top: 2rem;
@@ -154,6 +178,7 @@ a {
     margin-bottom: 0.5rem;
 }
 
+/* Login link styling */
 .login-link a {
     color: #f2bac9;
     font-weight: 600;
@@ -166,6 +191,47 @@ a {
     text-decoration-color: #f2bac9;
 }
 
+/* ===== ACCESSIBILITY ===== */
+/* Focus states for interactive elements */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+/* ===== ANIMATIONS ===== */
+/* Entry animation for form */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply animations */
+.register-container {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.input-group {
+    animation: slideInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+/* Staggered animation delays */
+.input-group:nth-child(1) { animation-delay: 0.1s; }
+.input-group:nth-child(2) { animation-delay: 0.2s; }
+.input-group:nth-child(3) { animation-delay: 0.3s; }
+.input-group:nth-child(4) { animation-delay: 0.4s; }
+.input-group:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+/* Tablet breakpoint */
 @media (max-width: 768px) {
     .main-content {
         padding: 1rem;
@@ -189,6 +255,7 @@ a {
     }
 }
 
+/* Mobile breakpoint */
 @media (max-width: 480px) {
     .register-container {
         padding: 1.5rem 1rem;
@@ -208,36 +275,3 @@ a {
         padding: 0.875rem 1.5rem;
     }
 }
-
-button:focus-visible,
-input:focus-visible,
-a:focus-visible {
-    outline: 2px solid #4a90e2;
-    outline-offset: 2px;
-}
-
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.register-container {
-    animation: slideInUp 0.6s ease-out;
-}
-
-.input-group {
-    animation: slideInUp 0.6s ease-out;
-    animation-fill-mode: both;
-}
-
-.input-group:nth-child(1) { animation-delay: 0.1s; }
-.input-group:nth-child(2) { animation-delay: 0.2s; }
-.input-group:nth-child(3) { animation-delay: 0.3s; }
-.input-group:nth-child(4) { animation-delay: 0.4s; }
-.input-group:nth-child(5) { animation-delay: 0.5s; }

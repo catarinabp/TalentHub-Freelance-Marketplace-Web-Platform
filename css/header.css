@@ -1,9 +1,12 @@
+/* ===== GLOBAL RESET & BASE STYLES ===== */
+/* Reset all margins and padding, set border-box sizing */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Base body styles */
 body {
     font-family: 'Inter', sans-serif;
     background-color: #f8f9fa;
@@ -12,17 +15,20 @@ body {
     overflow-x: hidden;
 }
 
+/* Main container for content */
 .container {
     max-width: 1440px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
+/* Smooth scrolling behavior */
 html {
     scroll-behavior: smooth;
 }
 
 /* ===== HEADER STYLES ===== */
+/* Main header container */
 .header {
     background-color: #ffffff;
     padding: 15px 0;
@@ -32,6 +38,7 @@ html {
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
+/* Header content layout */
 .header-content {
     display: flex;
     justify-content: space-between;
@@ -39,6 +46,7 @@ html {
     position: relative;
 }
 
+/* Logo styling */
 .logo {
     font-family: 'Newsreader', serif;
     font-size: 32px;
@@ -52,6 +60,7 @@ html {
     color: #6b5b5b;
 }
 
+/* Navigation links */
 .nav-links {
     display: flex;
     gap: 25px;
@@ -70,6 +79,7 @@ html {
     color: #8a7a7a;
 }
 
+/* Login button specific styles */
 .login-btn {
     background-color: #8a7a7a;
     color: white !important;
@@ -84,6 +94,7 @@ html {
 }
 
 /* ===== MOBILE MENU TOGGLE ===== */
+/* Mobile menu toggle button (hidden by default) */
 .mobile-menu-toggle {
     display: none;
     background: none;
@@ -97,13 +108,16 @@ html {
     transform: translateY(-50%);
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
+/* ===== RESPONSIVE STYLES ===== */
+/* Tablet and mobile breakpoint */
 @media (max-width: 768px) {
+    /* Stack header content vertically */
     .header-content {
         flex-direction: column;
         text-align: center;
     }
     
+    /* Mobile navigation styles */
     .nav-links {
         display: none;
         position: absolute;
@@ -117,10 +131,12 @@ html {
         gap: 15px;
     }
     
+    /* Active state for mobile menu */
     .nav-links.active {
         display: flex;
     }
     
+    /* Show mobile menu toggle */
     .mobile-menu-toggle {
         display: block;
     }

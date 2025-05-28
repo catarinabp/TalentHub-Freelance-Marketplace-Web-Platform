@@ -1,7 +1,9 @@
+/* Global box sizing reset */
 * {
   box-sizing: border-box;
 }
 
+/* Base body styles with gradient background */
 body {
   font-family: 'Inter', sans-serif;
   background: linear-gradient(135deg, #8b7355 0%, #a68b5b 50%, #7d6240 100%);
@@ -10,6 +12,7 @@ body {
   min-height: 100vh;
 }
 
+/* Main page wrapper with centering and decorative background */
 .page-wrapper {
   padding: 20px;
   min-height: 100vh;
@@ -19,6 +22,7 @@ body {
   position: relative;
 }
 
+/* Decorative radial gradient overlay */
 .page-wrapper::before {
   content: '';
   position: absolute;
@@ -31,6 +35,7 @@ body {
   pointer-events: none;
 }
 
+/* Form container with glassmorphism effect */
 .form-container {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -43,6 +48,7 @@ body {
     0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
+/* Main heading style with decorative underline */
 h1 {
   text-align: center;
   color: #6b4423;
@@ -53,6 +59,7 @@ h1 {
   position: relative;
 }
 
+/* Heading underline decoration */
 h1::after {
   content: '';
   position: absolute;
@@ -65,12 +72,14 @@ h1::after {
   border-radius: 2px;
 }
 
+/* Services grid layout */
 .service-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
 
+/* Individual service card styling */
 .service-card {
   background-color: #fefcfa;
   border: 2px solid #e8ddd4;
@@ -82,6 +91,7 @@ h1::after {
   justify-content: space-between;
 }
 
+/* Service card title */
 .service-card h3 {
   font-size: 20px;
   font-weight: 600;
@@ -89,6 +99,7 @@ h1::after {
   margin-bottom: 12px;
 }
 
+/* Service description text */
 .service-card .description {
   font-size: 15px;
   line-height: 1.6;
@@ -96,18 +107,21 @@ h1::after {
   margin-bottom: 12px;
 }
 
+/* Meta information text */
 .service-card .meta {
   font-size: 14px;
   color: #7c6348;
   margin-bottom: 6px;
 }
 
+/* Price display */
 .service-card .price {
   font-weight: 600;
   color: #8b7355;
   margin-bottom: 16px;
 }
 
+/* Service card button */
 .service-card button {
   background: linear-gradient(135deg, #8b7355 0%, #a68b5b 100%);
   color: white;
@@ -120,10 +134,12 @@ h1::after {
   transition: background 0.3s ease;
 }
 
+/* Button hover state */
 .service-card button:hover {
   background: linear-gradient(135deg, #7a6349 0%, #967c4a 100%);
 }
 
+/* Mobile responsiveness */
 @media (max-width: 600px) {
   .form-container {
     padding: 32px 20px;

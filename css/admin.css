@@ -1,3 +1,4 @@
+/* Base body styles */
 body {
   font-family: "Segoe UI", sans-serif;
   background-color: #f4f4f4;
@@ -5,6 +6,7 @@ body {
   padding: 0;
 }
 
+/* Main container styling */
 .container {
   max-width: 900px;
   margin: 30px auto;
@@ -14,6 +16,7 @@ body {
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
+/* Header section styles */
 .header {
   position: relative;
   display: flex;
@@ -28,6 +31,7 @@ body {
   margin: 0;
 }
 
+/* Back button styling */
 .back-button {
   position: absolute;
   left: 0;
@@ -48,6 +52,7 @@ body {
   background-color: #e8e8e8;
 }
 
+/* Content section styling */
 .section {
   border-left: 4px solid #8A7A7A;
   padding: 20px;
@@ -56,16 +61,19 @@ body {
   border-radius: 8px;
 }
 
+/* Heading level 2 styles */
 h2 {
   color: #8A7A7A;
   margin-top: 0;
 }
 
+/* Form label styling */
 label {
   display: block;
   margin: 10px 0 5px;
 }
 
+/* Input and button styling */
 input, button {
   width: 100%;
   padding: 10px;
@@ -74,6 +82,7 @@ input, button {
   border: 1px solid #ccc;
 }
 
+/* Button specific styles */
 button {
   background-color: #8A7A7A;
   color: white;

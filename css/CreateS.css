@@ -1,7 +1,10 @@
+/* ===== BASE STYLES ===== */
+/* Global box sizing reset */
 * {
-      box-sizing: border-box;
+  box-sizing: border-box;
 }
 
+/* Body styles with gradient background */
 body {
   font-family: 'Inter', sans-serif;
   background: linear-gradient(135deg, #8b7355 0%, #a68b5b 50%, #7d6240 100%);
@@ -10,6 +13,8 @@ body {
   min-height: 100vh;
 }
 
+/* ===== LAYOUT STRUCTURE ===== */
+/* Main page wrapper with centering */
 .page-wrapper {
   padding: 20px;
   min-height: 100vh;
@@ -19,6 +24,7 @@ body {
   position: relative;
 }
 
+/* Decorative background overlay */
 .page-wrapper::before {
   content: '';
   position: absolute;
@@ -31,6 +37,8 @@ body {
   pointer-events: none;
 }
 
+/* ===== FORM CONTAINER ===== */
+/* Glassmorphism form container */
 .form-container {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -43,6 +51,8 @@ body {
     0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
+/* ===== TYPOGRAPHY ===== */
+/* Main heading style */
 h1 {
   text-align: center;
   color: #6b4423;
@@ -53,6 +63,7 @@ h1 {
   position: relative;
 }
 
+/* Heading underline decoration */
 h1::after {
   content: '';
   position: absolute;
@@ -65,16 +76,20 @@ h1::after {
   border-radius: 2px;
 }
 
+/* ===== FORM ELEMENTS ===== */
+/* Form layout */
 form {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
+/* Form group container */
 .form-group {
   position: relative;
 }
 
+/* Label styling */
 label {
   font-weight: 600;
   margin-bottom: 8px;
@@ -84,6 +99,7 @@ label {
   letter-spacing: 0.3px;
 }
 
+/* Input fields base styling */
 input, textarea, select {
   width: 100%;
   padding: 16px 20px;
@@ -95,6 +111,7 @@ input, textarea, select {
   color: #4a3728;
 }
 
+/* Focus states */
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: #a68b5b;
@@ -102,12 +119,14 @@ input:focus, textarea:focus, select:focus {
   box-shadow: 0 0 0 4px rgba(166, 139, 91, 0.1);
 }
 
+/* Textarea specific styles */
 textarea {
   resize: vertical;
   min-height: 120px;
   line-height: 1.6;
 }
 
+/* Custom select dropdown */
 select {
   cursor: pointer;
   appearance: none;
@@ -118,6 +137,8 @@ select {
   padding-right: 50px;
 }
 
+/* ===== SPECIAL INPUT STYLES ===== */
+/* Price input with currency symbol */
 .price-input-wrapper {
   position: relative;
 }
@@ -138,6 +159,7 @@ select {
   padding-left: 45px;
 }
 
+/* Days input with unit label */
 .days-input-wrapper {
   position: relative;
 }
@@ -158,6 +180,8 @@ select {
   padding-right: 60px;
 }
 
+/* ===== BUTTON STYLES ===== */
+/* Primary button */
 button {
   background: linear-gradient(135deg, #8b7355 0%, #a68b5b 100%);
   color: white;
@@ -171,6 +195,8 @@ button {
   letter-spacing: 0.5px;
 }
 
+/* ===== RESPONSIVE STYLES ===== */
+/* Tablet breakpoint */
 @media (max-width: 768px) {
   .form-container {
     padding: 32px 24px;
@@ -208,6 +234,7 @@ button {
   }
 }
 
+/* Mobile breakpoint */
 @media (max-width: 480px) {
   .page-wrapper {
     padding: 10px;
