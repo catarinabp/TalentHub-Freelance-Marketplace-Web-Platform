@@ -1,13 +1,9 @@
-/* ===== GLOBAL STYLES ===== */
-* {
-  -webkit-font-smoothing: antialiased;
-  box-sizing: border-box;
-}
-
-html,
 body {
-  margin: 0px;
-  min-height: 100%;
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
 button:focus-visible {
@@ -19,490 +15,494 @@ a {
   text-decoration: none;
 }
 
-/* ===== PROFILE PAGE STYLES ===== */
+
 .my-profile {
-  background-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  min-height: 100vh;
-  padding-bottom: 50px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 50px;
 }
 
-/* Profile Container */
+.my-profile .page-heading {
+    width: 100%;
+    max-width: 1440px;
+    height: 149px;
+    margin-top: 112px;
+    background-color: #ffffff;
+    position: relative;
+}
+
+.my-profile .text-wrapper {
+    height: 77px;
+    top: 55px;
+    left: 96px;
+    font-family: "Newsreader", Helvetica;
+    font-size: 64px;
+    letter-spacing: -1.28px;
+    line-height: 76.8px;
+    position: absolute;
+    font-weight: 400;
+    color: #000000;
+    white-space: nowrap;
+}
+
+.my-profile .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 112px;
+    background-color: #ffffff;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.my-profile .profile::before {
+    content: '';
+    position: absolute;
+    bottom: 130px; /* Adjust based on your content height */
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background-color: #5a8188; /* Same color as account type */
+    opacity: 0.3;
+}
+.my-profile .text-wrapper-2 {
+    position: absolute;
+    top: 40px;
+    left: 96px;
+    font-family: "Newsreader", Helvetica;
+    font-weight: 500;
+    color: #8a7a7a;
+    font-size: 32px;
+    letter-spacing: -0.32px;
+    line-height: 32px;
+    white-space: nowrap;
+}
+
+.my-profile .text-wrapper-3 {
+    position: absolute;
+    top: 548px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #6d6d6d;
+    font-size: 16px;
+    text-align: left;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+}
+
+.my-profile .text-wrapper-4 {
+    position: absolute;
+    height: 21px;
+    top: 45px;
+    left: 943px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+}
+
+.my-profile .text-wrapper-5 {
+    height: 21px;
+    top: 45px;
+    left: 1093px;
+    font-family: "Inter", Helvetica;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    position: absolute;
+    font-weight: 400;
+    color: #000000;
+    white-space: nowrap;
+}
+
+.my-profile .cart-button {
+    position: absolute;
+    width: 126px;
+    height: 48px;
+    top: 32px;
+    right: 96px;
+    background-color: #8a7a7a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.my-profile .text-wrapper-6 {
+    left: 40px;
+    position: absolute;
+    height: 21px;
+    top: 12px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
+}
+
+/* Profile section container */
 .profile-container {
-  width: 100%;
-  max-width: 1440px;
-  display: flex;
-  gap: 24px;
-  margin-top: 40px;
-  padding: 0 96px;
+    width: 100%;
+    max-width: 1440px;
+    display: flex;
+    gap: 24px;
+    margin-top: 40px;
+    padding: 0 96px;
 }
 
-/* Left Profile Card */
 .my-profile .profile {
-  width: 395px;
-  height: 618px;
-  background-color: #fafaf5;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 2px solid #e6e6e6;
-  position: relative;
-  flex-shrink: 0;
+    width: 395px;
+    height: 618px;
+    background-color: #fafaf5;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid #e6e6e6;
+    position: relative;
+    flex-shrink: 0;
 }
 
 .my-profile .text-wrapper-7 {
-  position: absolute;
-  top: 492px;
-  left: 24px;
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #000000;
-  font-size: 20px;
-  letter-spacing: 0;
-  line-height: 26.0px;
-  white-space: nowrap;
+    position: absolute;
+    top: 492px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
 }
 
 .my-profile .text-wrapper-8 {
-  position: absolute;
-  top: 522px;
-  left: 24px;
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #5a8188;
-  font-size: 20px;
-  letter-spacing: 0;
-  line-height: 26.0px;
-  white-space: nowrap;
+    position: absolute;
+    top: 574px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #5a8188;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+    white-space: nowrap;
 }
 
 .my-profile .text-wrapper-9 {
-  position: absolute;
-  top: 564px;
-  left: 24px;
-  font-family: "Inter", Helvetica;
-  font-weight: 400;
-  color: #6d6d6d;
-  font-size: 16px;
-  letter-spacing: 0;
-  line-height: 24px;
-  white-space: nowrap;
+    position: absolute;
+    top: 522px;
+    left: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #6d6d6d;
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: 24px;
+    white-space: nowrap;
 }
-
-/* Profile Image */
 .imagem {
   width: 100%;
-  height: 80%;
+    max-width: 1440px; 
+  height: 150px;
   overflow: hidden;
-}
+  height: 80%;
 
+}
 .imagem img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-
 #imageUpload {
   display: none;
 }
 
-/* Right Profile Card */
 .my-profile .profile-2 {
-  flex: 1;
-  min-height: 618px;
-  background-color: #fafaf5;
-  border-radius: 24px;
-  border: 2px solid #e6e6e6;
-  position: relative;
-  padding: 46px 24px 24px 24px;
+    flex: 1;
+    min-height: 618px;
+    background-color: #fafaf5;
+    border-radius: 24px;
+    border: 2px solid #e6e6e6;
+    position: relative;
+    padding: 46px 24px 24px 24px;
 }
 
 .my-profile .text-wrapper-10 {
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #000000;
-  font-size: 25px;
-  letter-spacing: 0;
-  line-height: 32.5px;
-  text-align: center;
-  margin-bottom: 30px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 25px;
+    letter-spacing: 0;
+    line-height: 32.5px;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-/* Edit Links */
-.edit-links {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-bottom: 40px;
-}
-
-.editable-link {
-  font-family: "Inter", Helvetica;
-  font-weight: 400;
-  color: #000000;
-  font-size: 20px;
-  letter-spacing: 0;
-  line-height: 26px;
-  white-space: nowrap;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.editable-link:hover {
-  color: #5a8188;
-}
-
-/* Buttons */
-.button-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 30px;
-  flex-wrap: wrap;
-}
-
-.create-service-btn {
-  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
-  position: relative;
-}
-
-.create-service-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
-}
-
-.message-count {
-  background-color: #ff4444;
-  color: white;
-  border-radius: 50%;
-  padding: 2px 6px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-left: 8px;
-  min-width: 18px;
-  text-align: center;
-}
-
-.my-profile .div-wrapper {
-  width: 126px;
-  height: 48px;
-  background-color: #b53232;
-  border-radius: 8px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.my-profile .div-wrapper:hover {
-  background-color: #a02828;
-  transform: translateY(-1px);
-}
-
-.my-profile .text-wrapper-18 {
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 16px;
-  text-align: center;
-  letter-spacing: 0;
-  line-height: 20.8px;
-  white-space: nowrap;
-}
-
-/* Bottom Contact Section */
 .my-profile .overlap-group {
-  position: absolute;
-  bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
 }
 
 .my-profile .text-wrapper-11 {
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #000000;
-  font-size: 25px;
-  letter-spacing: 0;
-  line-height: 32.5px;
-  margin-bottom: 8px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 25px;
+    letter-spacing: 0;
+    line-height: 32.5px;
+    margin-bottom: 8px;
 }
 
 .my-profile .text-wrapper-12 {
-  font-family: "Inter", Helvetica;
-  font-weight: 400;
-  color: #000000;
-  font-size: 20px;
-  letter-spacing: 0;
-  line-height: 26.0px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26.0px;
+}
+
+.edit-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.editable-link {
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 26px;
+    white-space: nowrap;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.editable-link:hover {
+    color: #5a8188;
+}
+
+.create-service-btn {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+    margin-right: 12px;
+}
+
+.create-service-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+.button-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.my-profile .div-wrapper {
+    width: 126px;
+    height: 48px;
+    background-color: #b53232;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.my-profile .text-wrapper-18 {
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 20.8px;
+    white-space: nowrap;
 }
 
 /* Purchased Services Section */
 .purchased-services-section {
-  width: 100%;
-  max-width: 1440px;
-  padding: 0 96px;
-  margin-top: 40px;
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 96px;
+    margin-top: 40px;
 }
 
 .purchased-services-section h2 {
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #000000;
-  font-size: 32px;
-  letter-spacing: 0;
-  line-height: 38px;
-  margin-bottom: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 600;
+    color: #000000;
+    font-size: 32px;
+    letter-spacing: 0;
+    line-height: 38px;
+    margin-bottom: 24px;
 }
 
 .purchased-services-section p {
-  font-family: "Inter", Helvetica;
-  font-weight: 400;
-  color: #6d6d6d;
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: 24px;
+    font-family: "Inter", Helvetica;
+    font-weight: 400;
+    color: #6d6d6d;
+    font-size: 18px;
+    letter-spacing: 0;
+    line-height: 24px;
 }
 
 .purchased-services-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .purchased-services-list li {
-  background-color: #fafaf5;
-  border: 2px solid #e6e6e6;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  padding: 24px;
-  font-family: "Inter", Helvetica;
-  transition: all 0.3s ease;
-}
-
-.purchased-services-list li:hover {
-  border-color: #5a8188;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #fafaf5;
+    border: 2px solid #e6e6e6;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 24px;
+    font-family: "Inter", Helvetica;
 }
 
 .purchased-services-list li strong {
-  font-size: 20px;
-  font-weight: 600;
-  color: #000000;
-  display: block;
-  margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000000;
+    display: block;
+    margin-bottom: 12px;
 }
 
-.purchased-services-list li div {
-  margin-bottom: 8px;
-  font-size: 16px;
-  color: #333333;
-  line-height: 1.4;
-}
-
-.purchased-services-list li div:last-child {
-  margin-bottom: 0;
-  margin-top: 16px;
-}
-
-.purchased-services-list li button {
-  background: linear-gradient(135deg, #5a8188 0%, #6b9ca4 100%);
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: "Inter", Helvetica;
-  font-weight: 500;
-  font-size: 14px;
-  transition: all 0.3s ease;
-}
-
-.purchased-services-list li button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(90, 129, 136, 0.3);
+.purchased-services-list li br + * {
+    margin-top: 8px;
 }
 
 .purchased-services-list li a {
-  color: inherit;
-  text-decoration: none;
+    color: #5a8188;
+    text-decoration: underline;
+    font-weight: 500;
 }
 
-/* Message Alerts */
-.message {
-  width: 100%;
-  max-width: 1440px;
-  padding: 12px 24px;
-  margin: 20px 0;
-  border-radius: 8px;
-  font-family: "Inter", Helvetica;
-  font-weight: 500;
-  text-align: center;
+.purchased-services-list li a:hover {
+    color: #8B4513;
 }
-
-.message.success {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
-}
-
-.message.error {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-
-/* Modal Styles */
 .modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-.modal-content {
-  background-color: #fafaf5;
-  margin: 15% auto;
-  padding: 32px;
-  border: 2px solid #e6e6e6;
-  border-radius: 16px;
-  width: 90%;
-  max-width: 500px;
-  position: relative;
-}
-
-.close {
-  color: #aaa;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-  position: absolute;
-  right: 20px;
-  top: 15px;
-  cursor: pointer;
-}
-
-.close:hover,
-.close:focus {
-  color: #000;
-  text-decoration: none;
-}
-
-.modal h2 {
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  color: #000000;
-  font-size: 24px;
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.form-group,
-.password-group {
-  margin-bottom: 20px;
-}
-
-.form-group label,
-.password-group label {
-  display: block;
-  font-family: "Inter", Helvetica;
-  font-weight: 500;
-  color: #000000;
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.form-group input,
-.password-group input {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #e6e6e6;
-  border-radius: 8px;
-  font-family: "Inter", Helvetica;
-  font-size: 16px;
-  background-color: #ffffff;
-}
-
-.form-group input:focus,
-.password-group input:focus {
-  outline: none;
-  border-color: #5a8188;
-  box-shadow: 0 0 0 3px rgba(90, 129, 136, 0.1);
-}
-
-.btn-submit {
-  width: 100%;
-  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
-  color: white;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: "Inter", Helvetica;
-  font-weight: 600;
-  font-size: 16px;
-  transition: all 0.3s ease;
-  margin-top: 12px;
-}
-
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .my-profile .text-wrapper {
-    font-size: 40px;
-    line-height: 48px;
-    left: 24px;
-  }
-  
-  .profile-container {
-    flex-direction: column;
-    padding: 0 24px;
-  }
-  
-  .my-profile .profile {
-    width: 100%;
-  }
-  
-  .purchased-services-section {
-    padding: 0 24px;
-  }
-  
-  .button-container {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  
-  .create-service-btn {
-    margin-right: 0;
-    margin-bottom: 12px;
-  }
-}
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .password-group {
+            margin-bottom: 15px;
+        }

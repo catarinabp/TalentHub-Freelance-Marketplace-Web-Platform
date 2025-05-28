@@ -43,45 +43,42 @@ try {
             }
         }
 
-        // Handle first name update
-        if (isset($_POST['update_first_name']) && !empty($_POST['first_name'])) {
-            $first_name = trim($_POST['first_name']);
-            if (strlen($first_name) >= 2 && strlen($first_name) <= 50) {
-                // Get current full name and split it
-                $userStmt = $db->prepare("SELECT full_name FROM users WHERE user_id = ?");
-                $userStmt->execute([$user_id]);
-                $currentUser = $userStmt->fetch(PDO::FETCH_ASSOC);
-                
-                $nameParts = explode(' ', $currentUser['full_name'], 2);
-                $last_name = isset($nameParts[1]) ? $nameParts[1] : '';
-                $new_full_name = $first_name . ($last_name ? ' ' . $last_name : '');
-                
+        // Handle full name update
+        if (isset($_POST['update_full_name']) && !empty($_POST['full_name'])) {
+            $full_name = trim($_POST['full_name']);
+            if (strlen($full_name) >= 2 && strlen($full_name) <= 100) {
                 $stmt = $db->prepare("UPDATE users SET full_name = ? WHERE user_id = ?");
-                $stmt->execute([$new_full_name, $user_id]);
-                $message = "First name updated successfully!";
+                $stmt->execute([$full_name, $user_id]);
+                $message = "Full name updated successfully!";
             } else {
-                $error = "First name must be between 2 and 50 characters.";
+                $error = "Full name must be between 2 and 100 characters.";
             }
         }
 
-        // Handle last name update
-        if (isset($_POST['update_last_name'])) {
-            $last_name = trim($_POST['last_name']);
-            if (strlen($last_name) >= 2 && strlen($last_name) <= 50) {
-                // Get current full name and split it
-                $userStmt = $db->prepare("SELECT full_name FROM users WHERE user_id = ?");
-                $userStmt->execute([$user_id]);
-                $currentUser = $userStmt->fetch(PDO::FETCH_ASSOC);
+        // Handle username update
+        if (isset($_POST['update_username']) && !empty($_POST['username'])) {
+            $new_username = trim($_POST['username']);
+            if (strlen($new_username) >= 3 && strlen($new_username) <= 30) {
+                // Check if username already exists
+                $checkStmt = $db->prepare("SELECT user_id FROM users WHERE username = ? AND user_id != ?");
+                $checkStmt->execute([$new_username, $user_id]);
                 
-                $nameParts = explode(' ', $currentUser['full_name'], 2);
-                $first_name = $nameParts[0];
-                $new_full_name = $first_name . ' ' . $last_name;
-                
-                $stmt = $db->prepare("UPDATE users SET full_name = ? WHERE user_id = ?");
-                $stmt->execute([$new_full_name, $user_id]);
-                $message = "Last name updated successfully!";
+                if ($checkStmt->rowCount() == 0) {
+                    // Check if username contains only allowed characters (letters, numbers, underscores, hyphens)
+                    if (preg_match('/^[a-zA-Z0-9_-]+$/', $new_username)) {
+                        $stmt = $db->prepare("UPDATE users SET username = ? WHERE user_id = ?");
+                        $stmt->execute([$new_username, $user_id]);
+                        $_SESSION['username'] = $new_username; // Update session
+                        $current_username = $new_username;
+                        $message = "Username updated successfully!";
+                    } else {
+                        $error = "Username can only contain letters, numbers, underscores, and hyphens.";
+                    }
+                } else {
+                    $error = "This username is already taken.";
+                }
             } else {
-                $error = "Last name must be between 2 and 50 characters.";
+                $error = "Username must be between 3 and 30 characters.";
             }
         }
 
@@ -104,123 +101,124 @@ try {
                 $error = "Please enter a valid email address.";
             }
         }
+
         // Handle password update - ENHANCED DEBUG VERSION
-if (isset($_POST['update_password'])) {
-    $current_password = $_POST['current_password'];
-    $new_password = $_POST['new_password'];
-    $confirm_password = $_POST['confirm_password'];
-    
-    // Debug: Log the attempt
-    error_log("Password update attempt for user_id: " . $user_id);
-    
-    if (!empty($current_password) && !empty($new_password) && !empty($confirm_password)) {
-        
-        // First, let's check the database structure to find the correct password column
-        try {
-            $stmt = $db->prepare("PRAGMA table_info(users)");
-            $stmt->execute();
-            $columns = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if (isset($_POST['update_password'])) {
+            $current_password = $_POST['current_password'];
+            $new_password = $_POST['new_password'];
+            $confirm_password = $_POST['confirm_password'];
             
-            $passwordColumn = null;
-            foreach ($columns as $column) {
-                if ($column['name'] === 'password') {
-                    $passwordColumn = 'password';
-                    break;
-                } elseif ($column['name'] === 'password_') {
-                    $passwordColumn = 'password_';
-                    break;
-                }
-            }
+            // Debug: Log the attempt
+            error_log("Password update attempt for user_id: " . $user_id);
             
-            if (!$passwordColumn) {
-                $error = "Password column not found in database structure.";
-                error_log("Available columns: " . print_r(array_column($columns, 'name'), true));
-            } else {
-                error_log("Using password column: " . $passwordColumn);
+            if (!empty($current_password) && !empty($new_password) && !empty($confirm_password)) {
                 
-                // Get current password hash
-                $stmt = $db->prepare("SELECT {$passwordColumn} FROM users WHERE user_id = ?");
-                $stmt->execute([$user_id]);
-                $user_data = $stmt->fetch(PDO::FETCH_ASSOC);
-                
-                if (!$user_data) {
-                    $error = "User not found in database.";
-                    error_log("User not found for user_id: " . $user_id);
-                } else {
-                    error_log("User found, checking password...");
+                // First, let's check the database structure to find the correct password column
+                try {
+                    $stmt = $db->prepare("PRAGMA table_info(users)");
+                    $stmt->execute();
+                    $columns = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     
-                    // Verify current password
-                    if (password_verify($current_password, $user_data[$passwordColumn])) {
-                        error_log("Current password verified successfully");
+                    $passwordColumn = null;
+                    foreach ($columns as $column) {
+                        if ($column['name'] === 'password') {
+                            $passwordColumn = 'password';
+                            break;
+                        } elseif ($column['name'] === 'password_') {
+                            $passwordColumn = 'password_';
+                            break;
+                        }
+                    }
+                    
+                    if (!$passwordColumn) {
+                        $error = "Password column not found in database structure.";
+                        error_log("Available columns: " . print_r(array_column($columns, 'name'), true));
+                    } else {
+                        error_log("Using password column: " . $passwordColumn);
                         
-                        // Check if new passwords match
-                        if ($new_password === $confirm_password) {
-                            error_log("New passwords match");
+                        // Get current password hash
+                        $stmt = $db->prepare("SELECT {$passwordColumn} FROM users WHERE user_id = ?");
+                        $stmt->execute([$user_id]);
+                        $user_data = $stmt->fetch(PDO::FETCH_ASSOC);
+                        
+                        if (!$user_data) {
+                            $error = "User not found in database.";
+                            error_log("User not found for user_id: " . $user_id);
+                        } else {
+                            error_log("User found, checking password...");
                             
-                            // Check password length
-                            if (strlen($new_password) >= 6) {
-                                error_log("Password length validation passed");
+                            // Verify current password
+                            if (password_verify($current_password, $user_data[$passwordColumn])) {
+                                error_log("Current password verified successfully");
                                 
-                                // Hash new password
-                                $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                                error_log("New password hashed successfully");
-                                
-                                // Update password with transaction
-                                $db->beginTransaction();
-                                try {
-                                    $stmt = $db->prepare("UPDATE users SET {$passwordColumn} = ? WHERE user_id = ?");
-                                    $result = $stmt->execute([$hashed_password, $user_id]);
+                                // Check if new passwords match
+                                if ($new_password === $confirm_password) {
+                                    error_log("New passwords match");
                                     
-                                    if ($result) {
-                                        $affectedRows = $stmt->rowCount();
-                                        error_log("Update executed, affected rows: " . $affectedRows);
+                                    // Check password length
+                                    if (strlen($new_password) >= 6) {
+                                        error_log("Password length validation passed");
                                         
-                                        if ($affectedRows > 0) {
-                                            $db->commit();
-                                            $message = "Password updated successfully!";
-                                            error_log("Password update completed successfully");
-                                        } else {
+                                        // Hash new password
+                                        $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+                                        error_log("New password hashed successfully");
+                                        
+                                        // Update password with transaction
+                                        $db->beginTransaction();
+                                        try {
+                                            $stmt = $db->prepare("UPDATE users SET {$passwordColumn} = ? WHERE user_id = ?");
+                                            $result = $stmt->execute([$hashed_password, $user_id]);
+                                            
+                                            if ($result) {
+                                                $affectedRows = $stmt->rowCount();
+                                                error_log("Update executed, affected rows: " . $affectedRows);
+                                                
+                                                if ($affectedRows > 0) {
+                                                    $db->commit();
+                                                    $message = "Password updated successfully!";
+                                                    error_log("Password update completed successfully");
+                                                } else {
+                                                    $db->rollback();
+                                                    $error = "No rows were updated. User ID might not exist.";
+                                                    error_log("No rows affected during update");
+                                                }
+                                            } else {
+                                                $db->rollback();
+                                                $error = "Failed to execute update query.";
+                                                error_log("Update query execution failed");
+                                            }
+                                        } catch (Exception $e) {
                                             $db->rollback();
-                                            $error = "No rows were updated. User ID might not exist.";
-                                            error_log("No rows affected during update");
+                                            $error = "Database update failed: " . $e->getMessage();
+                                            error_log("Database transaction failed: " . $e->getMessage());
                                         }
                                     } else {
-                                        $db->rollback();
-                                        $error = "Failed to execute update query.";
-                                        error_log("Update query execution failed");
+                                        $error = "New password must be at least 6 characters long.";
+                                        error_log("Password too short: " . strlen($new_password) . " characters");
                                     }
-                                } catch (Exception $e) {
-                                    $db->rollback();
-                                    $error = "Database update failed: " . $e->getMessage();
-                                    error_log("Database transaction failed: " . $e->getMessage());
+                                } else {
+                                    $error = "New passwords do not match.";
+                                    error_log("Password confirmation mismatch");
                                 }
                             } else {
-                                $error = "New password must be at least 6 characters long.";
-                                error_log("Password too short: " . strlen($new_password) . " characters");
+                                $error = "Current password is incorrect.";
+                                error_log("Current password verification failed");
+                                error_log("Hash in database: " . substr($user_data[$passwordColumn], 0, 20) . "...");
                             }
-                        } else {
-                            $error = "New passwords do not match.";
-                            error_log("Password confirmation mismatch");
                         }
-                    } else {
-                        $error = "Current password is incorrect.";
-                        error_log("Current password verification failed");
-                        error_log("Hash in database: " . substr($user_data[$passwordColumn], 0, 20) . "...");
                     }
+                } catch (Exception $e) {
+                    $error = "Database structure check failed: " . $e->getMessage();
+                    error_log("PRAGMA table_info failed: " . $e->getMessage());
                 }
+            } else {
+                $error = "All password fields are required.";
+                error_log("Missing required fields - Current: " . (!empty($current_password) ? "OK" : "EMPTY") . 
+                          ", New: " . (!empty($new_password) ? "OK" : "EMPTY") . 
+                          ", Confirm: " . (!empty($confirm_password) ? "OK" : "EMPTY"));
             }
-        } catch (Exception $e) {
-            $error = "Database structure check failed: " . $e->getMessage();
-            error_log("PRAGMA table_info failed: " . $e->getMessage());
         }
-    } else {
-        $error = "All password fields are required.";
-        error_log("Missing required fields - Current: " . (!empty($current_password) ? "OK" : "EMPTY") . 
-                  ", New: " . (!empty($new_password) ? "OK" : "EMPTY") . 
-                  ", Confirm: " . (!empty($confirm_password) ? "OK" : "EMPTY"));
-    }
-  }
-}       
+    }       
 
     // Get user info
     $userStmt = $db->prepare("SELECT username, full_name, email, profile_image FROM users WHERE user_id = ?");
@@ -231,11 +229,6 @@ if (isset($_POST['update_password'])) {
         echo "User not found.";
         exit;
     }
-
-    // Split full name for editing
-    $nameParts = explode(' ', $user['full_name'], 2);
-    $first_name = $nameParts[0];
-    $last_name = isset($nameParts[1]) ? $nameParts[1] : '';
 
     // Get user roles
     $roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
@@ -284,17 +277,17 @@ if (isset($_POST['update_password'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Profile - TalentHub</title>
-    <link rel="stylesheet" href="css/myprofile.css" />
-    <link rel="stylesheet" href="css/header.css" />
-    <link rel="stylesheet" href="css/notific.css" />
-    <link rel="stylesheet" href="css/myprofile.css" />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentHub - Header Consistency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/myprofile.css">
 </head>
 <body>
-    <!-- Header Section -->
+    <!-- Consistent Header -->
     <header class="header">
         <div class="container">
             <div class="header-content">
@@ -309,6 +302,7 @@ if (isset($_POST['update_password'])) {
             </div>
         </div>
     </header>
+
     
     <div class="my-profile">
       <div class="page-heading">
@@ -324,31 +318,32 @@ if (isset($_POST['update_password'])) {
     <?php endif; ?>
 
     <div class="profile-container">
-      <div class="profile">
-        <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name'] ?? 'No name set') ?></div>
-        <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
-        <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
+  <div class="profile">
+    <div class="text-wrapper-7"><?= htmlspecialchars($user['full_name'] ?? 'No name set') ?></div>
+    <div class="text-wrapper-9"><?= htmlspecialchars($user['email']) ?></div>
+    <div class="text-wrapper-3">@<?= htmlspecialchars($user['username']) ?></div>
+    <div class="text-wrapper-8" id="account-type"><?= htmlspecialchars(ucfirst($roleStr)) ?> Profile</div>
 
-        <div class="imagem" title="Profile Image">
-          <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
-            <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
-          <?php else: ?>
-            <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;">No image</span>
-          <?php endif; ?>
-        </div>
-
-        <!-- Hidden form for profile image upload -->
-        <form id="profileImageForm" method="POST" enctype="multipart/form-data">
-          <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
-        </form>
-      </div>
+    <div class="imagem" title="Profile Image">
+      <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
+        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
+      <?php else: ?>
+        <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;"></span>
+      <?php endif; ?>
+    </div>
+    
+    <!-- Hidden form for profile image upload -->
+    <form id="profileImageForm" method="POST" enctype="multipart/form-data">
+      <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
+    </form>
+  </div>
 
       <div class="profile-2">
         <div class="text-wrapper-10">Changed your mind?</div>
 
         <div class="edit-links">
-            <a href="#" class="editable-link" onclick="openModal('firstNameModal')">Edit my first name</a>
-            <a href="#" class="editable-link" onclick="openModal('lastNameModal')">Edit my last name</a>
+            <a href="#" class="editable-link" onclick="openModal('fullNameModal')">Change my name</a>
+            <a href="#" class="editable-link" onclick="openModal('usernameModal')">Change my username</a>
             <a href="#" class="editable-link" onclick="openModal('emailModal')">Change my email</a>
             <a href="#" class="editable-link" onclick="openModal('passwordModal')">Change my password</a>
             <a href="#" class="editable-link" id="changeProfileImageLink">Change my profile image</a>
@@ -378,32 +373,33 @@ if (isset($_POST['update_password'])) {
       </div>
     </div>
 
-    <!-- First Name Modal -->
-    <div id="firstNameModal" class="modal">
+    <!-- Full Name Modal -->
+    <div id="fullNameModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('firstNameModal')">&times;</span>
-            <h2>Edit First Name</h2>
+            <span class="close" onclick="closeModal('fullNameModal')">&times;</span>
+            <h2>Change Name</h2>
             <form method="POST">
                 <div class="form-group">
-                    <label for="first_name">First Name:</label>
-                    <input type="text" id="first_name" name="first_name" value="<?= htmlspecialchars($first_name) ?>" required>
+                    <label for="full_name">Full Name:</label>
+                    <input type="text" id="full_name" name="full_name" value="<?= htmlspecialchars($user['full_name']) ?>" required>
                 </div>
-                <button type="submit" name="update_first_name" class="btn-submit">Update First Name</button>
+                <button type="submit" name="update_full_name" class="btn-submit">Update Name</button>
             </form>
         </div>
     </div>
 
-    <!-- Last Name Modal -->
-    <div id="lastNameModal" class="modal">
+    <!-- Username Modal -->
+    <div id="usernameModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('lastNameModal')">&times;</span>
-            <h2>Edit Last Name</h2>
+            <span class="close" onclick="closeModal('usernameModal')">&times;</span>
+            <h2>Change Username</h2>
             <form method="POST">
                 <div class="form-group">
-                    <label for="last_name">Last Name:</label>
-                    <input type="text" id="last_name" name="last_name" value="<?= htmlspecialchars($last_name) ?>" required>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($user['username']) ?>" required>
+                    <small style="color: #666; font-size: 12px;">Username can only contain letters, numbers, underscores, and hyphens (3-30 characters)</small>
                 </div>
-                <button type="submit" name="update_last_name" class="btn-submit">Update Last Name</button>
+                <button type="submit" name="update_username" class="btn-submit">Update Username</button>
             </form>
         </div>
     </div>
@@ -473,6 +469,13 @@ if (isset($_POST['update_password'])) {
 
   <script>
 
+    //Mobile menu toggle function
+
+    function toggleMobileMenu(){
+        const navLinks = document.getElementById('navLinks'); // Fixed: getElementById instead of getElementbyId
+        navLinks.classList.toggle('active');
+    }
+    
     document.getElementById('changeProfileImageLink').addEventListener('click', function(e) {
       e.preventDefault();
       document.getElementById('imageUpload').click();
@@ -487,7 +490,7 @@ if (isset($_POST['update_password'])) {
     }
 
     window.onclick = function(event) {
-        const modals = ['firstNameModal', 'lastNameModal', 'emailModal', 'passwordModal'];
+        const modals = ['fullNameModal', 'usernameModal', 'emailModal', 'passwordModal'];
         modals.forEach(function(modalId) {
             const modal = document.getElementById(modalId);
             if (event.target == modal) {
@@ -502,6 +505,22 @@ if (isset($_POST['update_password'])) {
         
         if (newPassword !== confirmPassword) {
             this.setCustomValidity('Passwords do not match');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    // Username validation
+    document.getElementById('username').addEventListener('input', function() {
+        const username = this.value;
+        const regex = /^[a-zA-Z0-9_-]+$/;
+        
+        if (!regex.test(username) && username.length > 0) {
+            this.setCustomValidity('Username can only contain letters, numbers, underscores, and hyphens');
+        } else if (username.length < 3) {
+            this.setCustomValidity('Username must be at least 3 characters long');
+        } else if (username.length > 30) {
+            this.setCustomValidity('Username cannot exceed 30 characters');
         } else {
             this.setCustomValidity('');
         }

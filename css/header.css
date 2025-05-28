@@ -1,3 +1,27 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 /* ===== HEADER STYLES ===== */
 .header {
     background-color: #ffffff;
@@ -59,9 +83,9 @@
     background-color: #6b5b5b;
 }
 
-/* ===== BOTÃO HAMBÚRGUER (sempre escondido inicialmente) ===== */
+/* ===== MOBILE MENU TOGGLE ===== */
 .mobile-menu-toggle {
-    display: none; /* Hidden by default */
+    display: none;
     background: none;
     border: none;
     font-size: 24px;
@@ -73,15 +97,15 @@
     transform: translateY(-50%);
 }
 
-/* ===== MOBILE RESPONSIVE - QUANDO OS LINKS NÃO CABEM MAIS ===== */
+/* ===== MOBILE RESPONSIVE ===== */
 @media (max-width: 768px) {
     .header-content {
         flex-direction: column;
         text-align: center;
     }
-
+    
     .nav-links {
-        display: none; /* Hide normal navigation */
+        display: none;
         position: absolute;
         top: 100%;
         left: 0;
@@ -92,12 +116,12 @@
         flex-direction: column;
         gap: 15px;
     }
-
+    
     .nav-links.active {
-        display: flex; /* Show when active */
+        display: flex;
     }
-
+    
     .mobile-menu-toggle {
-    display: block; /* Show toggle button */
+        display: block;
     }
 }
