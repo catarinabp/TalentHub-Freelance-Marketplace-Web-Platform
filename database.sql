@@ -71,3 +71,10 @@ CREATE TABLE ratings (
     FOREIGN KEY (client_id) REFERENCES users(user_id),
     FOREIGN KEY (freelancer_id) REFERENCES users(user_id)
 );
+
+CREATE TABLE freelancer_profile (
+    user_id INTEGER, PRIMARY KEY,
+    bio TEXT,
+    skills TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
