@@ -1,15 +1,34 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+declare(strict_types=1);
+
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
-$db = new SQLite3('database.db');
+try {
+    $pdo = new PDO('sqlite:database.db');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    die('Database connection failed: ' . $e->getMessage());
+}
 
-$serviceTitle = isset($_GET['title']) ? $_GET['title'] : '';
+// Sanitize and validate input parameters
+$serviceTitle = isset($_GET['title']) ? trim($_GET['title']) : '';
 $ratingFilter = isset($_GET['rating']) ? $_GET['rating'] : '';
 $priceFilter = isset($_GET['price']) ? $_GET['price'] : '';
 
-// Base da query SQL (AVG + COUNT para rating)
+// Validate rating is numeric and within valid range (0-5)
+if ($ratingFilter !== '' && (!is_numeric($ratingFilter) || $ratingFilter < 0 || $ratingFilter > 5)) {
+    $ratingFilter = '';
+}
+
+// Validate price is numeric and positive
+if ($priceFilter !== '' && (!is_numeric($priceFilter) || $priceFilter < 0)) {
+    $priceFilter = '';
+}
+
+// Build SQL query with proper parameter binding
 $sql = "
     SELECT DISTINCT s.*, u.username, 
            COALESCE(AVG(r.rating), 0) as avg_rating,
@@ -22,105 +41,104 @@ $sql = "
 
 $params = [];
 
-if ($serviceTitle !== '') {
+if (!empty($serviceTitle)) {
     $sql .= " AND s.title = :title";
-    $params[':title'] = $serviceTitle;
+    $params['title'] = $serviceTitle;
 }
 
 if ($priceFilter !== '') {
     $sql .= " AND s.price <= :price";
-    $params[':price'] = $priceFilter;
+    $params['price'] = $priceFilter;
 }
 
 $sql .= " GROUP BY s.service_id, s.title, s.description, s.price, s.delivery_time_days, s.freelancer_id, u.username";
 
 if ($ratingFilter !== '') {
     $sql .= " HAVING avg_rating >= :rating";
-    $params[':rating'] = $ratingFilter;
+    $params['rating'] = $ratingFilter;
 }
 
 $sql .= " ORDER BY avg_rating DESC, s.title ASC";
 
-// Prepara e associa os parâmetros de forma a evitar SQL injection
-$stmt = $db->prepare($sql);
-foreach ($params as $key => $value) {
-    $stmt->bindValue($key, $value);
+try {
+    // Prepare and execute query
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $services = $stmt->fetchAll();
+} catch (PDOException $e) {
+    die('Query execution failed: ' . $e->getMessage());
 }
 
-// Executa a consulta e busca os resultados
-$result = $stmt->execute();
-$services = [];
-while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
-    $services[] = $row;
-}
-
-// Define título e flag de resultados com base no retorno da query
-if (empty($services)) {
-    $pageTitle = "No Services Found";
-    $hasResults = false;
-} else {
-    $pageTitle = htmlspecialchars($serviceTitle) . " Services";
-    $hasResults = true;
-}
+// Determine page title and result status
+$pageTitle = !empty($services) 
+    ? htmlspecialchars($serviceTitle, ENT_QUOTES, 'UTF-8') . ' Services'
+    : 'No Services Found';
+$hasResults = !empty($services);
 
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?= $pageTitle ?> – TalentHub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> – TalentHub</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/service_details.css"/>
+    <link rel="stylesheet" href="css/service_details.css">
 </head>
 <body>
     <div class="page-wrapper">
-        <h1><?= $pageTitle ?></h1>
+        <h1><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
         
         <?php if ($ratingFilter !== '' || $priceFilter !== ''): ?>
         <div class="filter-info">
             <strong>Active Filters:</strong>
             <?php if ($ratingFilter !== ''): ?>
-                <span>Rating: <?= $ratingFilter ?>+ Stars</span>
+                <span>Rating: <?= htmlspecialchars($ratingFilter, ENT_QUOTES, 'UTF-8') ?>+ Stars</span>
             <?php endif; ?>
             <?php if ($priceFilter !== ''): ?>
-                <span><?= ($ratingFilter !== '' ? ' | ' : '') ?>Price: Under $<?= $priceFilter ?></span>
+                <span><?= ($ratingFilter !== '' ? ' | ' : '') ?>Price: Under $<?= htmlspecialchars(number_format((float)$priceFilter, 2), ENT_QUOTES, 'UTF-8') ?></span>
             <?php endif; ?>
+        </div>
         <?php endif; ?>
         
         <section class="service-list">
             <?php if (!$hasResults): ?>
-                <div style="text-align: center; padding: 40px; color: #6c757d;">
+                <div class="no-results">
                     <h3>No services found</h3>
+                    <p>Try adjusting your search criteria or browse all services.</p>
                 </div>
             <?php else: ?>
                 <?php foreach ($services as $service): ?>
-                    <div class="service-card">
-                        <h2><?= htmlspecialchars($service['title']) ?></h2>
-                        <p class="description"><?= htmlspecialchars($service['description']) ?></p>
+                    <article class="service-card">
+                        <h2><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?></h2>
+                        <p class="description"><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8') ?></p>
                         <div class="service-meta">
-                            <p><strong>By:</strong> <?= htmlspecialchars($service['username']) ?></p>
-                            <p><strong>Price:</strong> $<?= number_format($service['price'], 2) ?></p>
-                            <p><strong>Delivery:</strong> <?= $service['delivery_time_days'] ?> days</p>
+                            <p><strong>By:</strong> <?= htmlspecialchars($service['username'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><strong>Price:</strong> $<?= htmlspecialchars(number_format((float)$service['price'], 2), ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><strong>Delivery:</strong> <?= htmlspecialchars((string)$service['delivery_time_days'], ENT_QUOTES, 'UTF-8') ?> days</p>
                             <p><strong>Rating:</strong> 
-                                <?php if ($service['rating_count'] > 0): ?>
-                                    <span class="rating-display">
-                                        <?= str_repeat('★', floor($service['avg_rating'])) ?>
-                                        <?= str_repeat('☆', 5 - floor($service['avg_rating'])) ?>
-                                        <?= number_format($service['avg_rating'], 1) ?>
+                                <?php 
+                                $ratingCount = (int)$service['rating_count'];
+                                $avgRating = (float)$service['avg_rating'];
+                                ?>
+                                <?php if ($ratingCount > 0): ?>
+                                    <span class="rating-display" aria-label="Rating: <?= number_format($avgRating, 1) ?> out of 5 stars">
+                                        <?= str_repeat('★', (int)floor($avgRating)) ?>
+                                        <?= str_repeat('☆', 5 - (int)floor($avgRating)) ?>
+                                        <span class="rating-number"><?= number_format($avgRating, 1) ?></span>
                                     </span>
-                                    <span style="color: #6c757d;">(<?= $service['rating_count'] ?> reviews)</span>
+                                    <span class="review-count">(<?= $ratingCount ?> review<?= $ratingCount !== 1 ? 's' : '' ?>)</span>
                                 <?php else: ?>
                                     <span class="no-rating">No ratings yet</span>
                                 <?php endif; ?>
                             </p>
                         </div>
                         <div class="service-actions">
-                            <a href="service.php?id=<?= $service['service_id'] ?>">
-                                <button>View Details</button>
+                            <a href="service.php?id=<?= htmlspecialchars((string)$service['service_id'], ENT_QUOTES, 'UTF-8') ?>" class="view-details-btn">
+                                View Details
                             </a>
                         </div>
-                    </div>
+                    </article>
                 <?php endforeach; ?>
             <?php endif; ?>
         </section>

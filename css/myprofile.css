@@ -221,7 +221,7 @@
 /* Bottom aligned content */
 .my-profile .overlap-group {
     position: absolute;
-    bottom: 60px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -232,7 +232,7 @@
     font-family: "Inter", Helvetica;
     font-weight: 600;
     color: #000000;
-    font-size: 25px;
+    font-size: 16px;
     letter-spacing: 0;
     line-height: 32.5px;
     margin-bottom: 8px;
@@ -242,7 +242,7 @@
     font-family: "Inter", Helvetica;
     font-weight: 400;
     color: #000000;
-    font-size: 20px;
+    font-size: 14px;
     letter-spacing: 0;
     line-height: 26.0px;
 }
