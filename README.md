@@ -43,7 +43,7 @@
 > Use the following test accounts to log in:
 
 - Client Profile: maria@gmail.com/maria123
-- Freelancer Profile: freelancer1@gmail.com/LTW123
+- Freelancer Profile: freelancer2@gmail.com/LTW123
 - Admin Profile: admin@gmail.com/admin
 
 
