@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="css/header.css" />
 </head>
 <body>
-    <!-- Header Section -->
     <header class="header">
         <div class="container">
             <div class="header-content">
@@ -27,7 +26,6 @@
         </div>
     </header>
 
-    <!-- Slogan Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-content fade-in">
@@ -121,48 +119,65 @@
         </div>
     </footer>
     <script>
-         function toggleMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
+    // Toggle the mobile navigation menu visibility
+    function toggleMobileMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+    }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.about-nav .nav-link').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    document.querySelectorAll('.about-nav .nav-link').forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                    document.querySelectorAll('.about-section-content').forEach(section => {
-                        section.classList.remove('visible');
-                    });
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetSection = document.getElementById(targetId);
-                    if (targetSection) {
-                        setTimeout(() => {
-                            targetSection.classList.add('visible');
-                        }, 150);
-                    }
+    // Wait until the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // Handle clicks on the About section navigation links
+        document.querySelectorAll('.about-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); 
+
+                // Remove 'active' class from all nav links
+                document.querySelectorAll('.about-nav .nav-link').forEach(l => l.classList.remove('active'));
+
+                // Add active class to the clicked nav link
+                this.classList.add('active');
+
+                // Hide all section content blocks
+                document.querySelectorAll('.about-section-content').forEach(section => {
+                    section.classList.remove('visible');
                 });
-            });
 
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
+                // Get the target section ID from the clicked link's href
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.fade-in').forEach(el => {
-                observer.observe(el);
+                // Show the corresponding section with a slight delay
+                if (targetSection) {
+                    setTimeout(() => {
+                        targetSection.classList.add('visible');
+                    }, 150); // Slight delay for smoother transition
+                }
             });
         });
-    </script>
+
+        // Intersection Observer configuration for fade-in animation
+        const observerOptions = {
+            root: null,             
+            rootMargin: '0px',      
+            threshold: 0.1          
+        };
+
+        // Observer callback to add 'visible' class when elements appear in viewport
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Apply observer to all elements with the 'fade-in' class
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
 </body>
 </html>

@@ -100,167 +100,180 @@
     </footer>
     
     <script>
-        
-        const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('deleted') === '1') {
-    document.getElementById('delete-message').style.display = 'block';
-  }
-  
-        function toggleMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
-        
-        const input = document.getElementById('searchInput');
-        const filterButton = document.getElementById('filterButton');
-        const results = document.getElementById('results');
-        const ratingSelect = document.getElementById('ratingSelect');
-        const priceSelect = document.getElementById('priceSelect');
-        
-        // Configuração do dropdown
-        function setupDropdown(selectElement, dropdownElement) { 
-            selectElement.addEventListener('click', function(e) {
-                e.stopPropagation();
-                document.querySelectorAll('.dropdown-content').forEach(dropdown => {
-                    if (dropdown !== dropdownElement) {
-                        dropdown.style.display = 'none';
-                    }
-                });
-                dropdownElement.style.display = dropdownElement.style.display === 'block' ? 'none' : 'block';
-            });
-            
-            dropdownElement.addEventListener('click', function(e) {
-                if (e.target.hasAttribute('data-value')) {
-                    selectElement.setAttribute('data-value', e.target.getAttribute('data-value'));
-                    selectElement.firstChild.textContent = e.target.textContent;
-                    dropdownElement.style.display = 'none';
+
+    // Show success message if the URL contains "?deleted=1"
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('deleted') === '1') {
+        document.getElementById('delete-message').style.display = 'block';
+    }
+
+    // Toggle the mobile navigation menu
+    function toggleMobileMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+    }
+
+    // Get key DOM elements
+    const input = document.getElementById('searchInput');
+    const filterButton = document.getElementById('filterButton');
+    const results = document.getElementById('results');
+    const ratingSelect = document.getElementById('ratingSelect');
+    const priceSelect = document.getElementById('priceSelect');
+
+     // Setup a custom dropdown menu 
+    function setupDropdown(selectElement, dropdownElement) {
+        // Toggle dropdown visibility
+        selectElement.addEventListener('click', function (e) {
+            e.stopPropagation();
+            document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                if (dropdown !== dropdownElement) {
+                    dropdown.style.display = 'none';
                 }
             });
-        }
-        
-        setupDropdown(ratingSelect, document.getElementById('ratingDropdown'));
-        setupDropdown(priceSelect, document.getElementById('priceDropdown'));
-        
-        // Fetch dropdown 
-        document.addEventListener('click', function() {
-            document.querySelectorAll('.dropdown-content').forEach(dropdown => {
-                dropdown.style.display = 'none';
-            });
+            dropdownElement.style.display = dropdownElement.style.display === 'block' ? 'none' : 'block';
         });
-        
-        // Função da live search
-        function fetchLiveResults() {
-            const term = input.value;
-            if (term.trim() === '') {
-                results.innerHTML = '';
-                results.style.display = 'none';
-                return;
-            }
-            
-            const price = priceSelect.getAttribute('data-value');
-            let url = `search.php?term=${encodeURIComponent(term)}`;
-            if (price) {
-                url += `&price=${encodeURIComponent(price)}`;
-            }
-            
-            fetch(url)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    console.log('Search results:', data); 
-                    results.innerHTML = '';
-                    
-                    if (data.error) {
-                        results.innerHTML = `<div class="search-result-item"><div style="padding: 10px;">Error: ${data.error}</div></div>`;
-                    } else if (data.length === 0) {
-                        results.innerHTML = '<div class="search-result-item"><div style="padding: 10px;">No results found</div></div>';
-                    } else {
-                        const groupedServices = data.reduce((acc, service) => {
-                            const title = service.name;
-                            if (!acc[title]) {
-                                acc[title] = [];
-                            }
-                            acc[title].push(service);
-                            return acc;
-                        }, {});
 
-                        Object.entries(groupedServices).forEach(([title, services]) => {
-                            const div = document.createElement('div');
-                            div.classList.add('search-result-item');
-                            div.innerHTML = `
-                                <a href="service_details.php?title=${encodeURIComponent(title)}" 
-                                   style="text-decoration: none; color: inherit; display: block; padding: 10px;">
-                                    <strong>${title}</strong>
-                                    <div style="color: #666; margin-top: 5px;">
-                                        ${services.length} offers available
-                                    </div>
-                                </a>`;
-                            results.appendChild(div);
-                        });
-                    }
-                    results.style.display = 'block';
-                })
-                .catch(error => {
-                    console.error('Error fetching results:', error);
-                    results.innerHTML = `<div class="search-result-item"><div style="padding: 10px;">Error loading results: ${error.message}</div></div>`;
-                    results.style.display = 'block';
-                });
+        // Handle dropdown item selection
+        dropdownElement.addEventListener('click', function (e) {
+            if (e.target.hasAttribute('data-value')) {
+                selectElement.setAttribute('data-value', e.target.getAttribute('data-value'));
+                selectElement.firstChild.textContent = e.target.textContent;
+                dropdownElement.style.display = 'none';
+            }
+        });
+    }
+
+    // Initialize dropdown behavior for rating and price
+    setupDropdown(ratingSelect, document.getElementById('ratingDropdown'));
+    setupDropdown(priceSelect, document.getElementById('priceDropdown'));
+
+    // Hide all dropdowns if user clicks elsewhere
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+            dropdown.style.display = 'none';
+        });
+    });
+
+    // Live search: fetch and show services as the user types
+    function fetchLiveResults() {
+        const term = input.value;
+        if (term.trim() === '') {
+            results.innerHTML = '';
+            results.style.display = 'none';
+            return;
         }
-        
-        // Função para buscar resultados filtrados da live search
-        function fetchFilteredResults() {
-            const term = input.value;
+
+        const price = priceSelect.getAttribute('data-value');
+        let url = `search.php?term=${encodeURIComponent(term)}`;
+        if (price) {
+            url += `&price=${encodeURIComponent(price)}`;
+        }
+
+        // Fetch matching services from server
+        fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                results.innerHTML = '';
+
+                // Error handling
+                if (data.error) {
+                    results.innerHTML = `<div class="search-result-item"><div style="padding: 10px;">Error: ${data.error}</div></div>`;
+                } else if (data.length === 0) {
+                    results.innerHTML = '<div class="search-result-item"><div style="padding: 10px;">No results found</div></div>';
+                } else {
+                    // Group services by title
+                    const groupedServices = data.reduce((acc, service) => {
+                        const title = service.name;
+                        if (!acc[title]) {
+                            acc[title] = [];
+                        }
+                        acc[title].push(service);
+                        return acc;
+                    }, {});
+
+                    // Render service groups
+                    Object.entries(groupedServices).forEach(([title, services]) => {
+                        const div = document.createElement('div');
+                        div.classList.add('search-result-item');
+                        div.innerHTML = `
+                            <a href="service_details.php?title=${encodeURIComponent(title)}" 
+                               style="text-decoration: none; color: inherit; display: block; padding: 10px;">
+                                <strong>${title}</strong>
+                                <div style="color: #666; margin-top: 5px;">
+                                    ${services.length} offers available
+                                </div>
+                            </a>`;
+                        results.appendChild(div);
+                    });
+                }
+
+                results.style.display = 'block';
+            })
+            .catch(error => {
+                console.error('Error fetching results:', error);
+                results.innerHTML = `<div class="search-result-item"><div style="padding: 10px;">Error loading results: ${error.message}</div></div>`;
+                results.style.display = 'block';
+            });
+    }
+
+    // Called when user clicks the filter button
+    function fetchFilteredResults() {
+        const term = input.value;
+        const rating = ratingSelect.getAttribute('data-value');
+        const price = priceSelect.getAttribute('data-value');
+
+        let url = 'service_details.php?';
+        const params = [];
+
+        // Append search filters
+        if (term.trim() !== '') {
+            params.push(`title=${encodeURIComponent(term)}`);
+        }
+        if (rating !== '') {
+            params.push(`rating=${encodeURIComponent(rating)}`);
+        }
+        if (price !== '') {
+            params.push(`price=${encodeURIComponent(price)}`);
+        }
+
+        if (params.length > 0) {
+            url += params.join('&');
+            window.location.href = url;
+        } else {
+            fetchLiveResults();
+        }
+    }
+
+    // Event listeners
+    input.addEventListener('input', fetchLiveResults);
+    filterButton.addEventListener('click', fetchFilteredResults);
+
+    // If user presses Enter, trigger filter or search
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
             const rating = ratingSelect.getAttribute('data-value');
             const price = priceSelect.getAttribute('data-value');
-            
-            let url = 'service_details.php?';
-            const params = [];
-            
-            if (term.trim() !== '') {
-                params.push(`title=${encodeURIComponent(term)}`);
-            }
-            if (rating !== '') {
-                params.push(`rating=${encodeURIComponent(rating)}`);
-            }
-            if (price !== '') {
-                params.push(`price=${encodeURIComponent(price)}`);
-            }
-            
-            if (params.length > 0) {
-                url += params.join('&');
-                window.location.href = url;
+
+            if (rating !== '' || price !== '') {
+                fetchFilteredResults();
             } else {
                 fetchLiveResults();
             }
         }
-        
-        input.addEventListener('input', fetchLiveResults);
-        filterButton.addEventListener('click', fetchFilteredResults);
-        
-        input.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                const rating = ratingSelect.getAttribute('data-value');
-                const price = priceSelect.getAttribute('data-value');
-                
-                if (rating !== '' || price !== '') {
-                    fetchFilteredResults();
-                } else {
-                    fetchLiveResults();
-                }
-            }
-        });
+    });
 
-        //esconde os resultados da live search quando clicar fora do input ou dos resultados
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.search-results') && !e.target.closest('.dropdown-content')) {
-                results.style.display = 'none';
-            }
-        });
-    </script>
+    // Hide search results when user clicks outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-results') && !e.target.closest('.dropdown-content')) {
+            results.style.display = 'none';
+        }
+    });
+</script>
 </body>
 </html>
