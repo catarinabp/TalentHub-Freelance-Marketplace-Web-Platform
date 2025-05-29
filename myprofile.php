@@ -40,6 +40,7 @@ try {
             } else {
                 $error = "Invalid file type. Please upload JPG, JPEG, PNG, or GIF files only.";
             }
+            // After moving the uploaded file
         }
 
         // Handle other updates with a unified approach
@@ -194,6 +195,30 @@ try {
     error_log('Database error: ' . $e->getMessage());
     $error = "Database error occurred. Please try again later.";
 }
+    // Get orders received by freelancer (their services that were purchased)
+    $receivedOrders = [];
+if ($hasFreelancer) {
+    $receivedStmt = $db->prepare("
+        SELECT o.order_id, o.status, o.created_at,
+               s.service_id, s.title, s.price, s.delivery_time_days,
+               u.full_name AS client_name
+        FROM orders o
+        JOIN services s ON o.service_id = s.service_id
+        JOIN users u ON o.client_id = u.user_id
+        WHERE s.freelancer_id = ?  -- This is the key fix - use services table
+        ORDER BY o.created_at DESC
+    ");
+    $receivedStmt->execute([$user_id]);
+    $receivedOrders = $receivedStmt->fetchAll(PDO::FETCH_ASSOC);
+}
+if (isset($_SESSION['message'])) {
+    echo '<div class="message success">'.htmlspecialchars($_SESSION['message']).'</div>';
+    unset($_SESSION['message']);
+}
+if (isset($_SESSION['error'])) {
+    echo '<div class="message error">'.htmlspecialchars($_SESSION['error']).'</div>';
+    unset($_SESSION['error']);
+}
 ?>
 
 <!DOCTYPE html>
@@ -245,20 +270,19 @@ try {
                 <div class="text-wrapper-3">@<?= htmlspecialchars($user['username']) ?></div>
                 <div class="text-wrapper-8"><?= htmlspecialchars($roleStr) ?> Profile</div>
 
-                <div class="imagem" title="Profile Image">
-                    <?php if (!empty($user['profile_photo']) && file_exists($user['profile_photo'])): ?>
-                        <img src="<?= htmlspecialchars($user['profile_photo']) ?>" alt="Profile Image" />
-                    <?php else: ?>
-                        <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;">No Image</span>
-                    <?php endif; ?>
-                </div>
-                
-                <!-- Hidden form for profile image upload -->
-                <form id="profileImageForm" method="POST" enctype="multipart/form-data" style="display: none;">
-                    <input type="file" name="profile_photo" id="imageUpload" accept="image/*" onchange="this.form.submit()" />
-                </form>
-            </div>
-
+               <div class="imagem" title="Profile Image">
+      <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
+        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
+      <?php else: ?>
+        <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;"></span>
+      <?php endif; ?>
+    </div>
+    
+    <!-- Hidden form for profile image upload -->
+    <form id="profileImageForm" method="POST" enctype="multipart/form-data">
+      <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
+    </form>
+  </div>
             <div class="profile-2">
                 <div class="text-wrapper-10">Changed your mind?</div>
 
@@ -376,6 +400,44 @@ try {
             <?php endif; ?>
         </div>
     </div>
+    
+    <!-- Updated Orders Received Section -->
+    <?php if ($hasFreelancer && count($receivedOrders) > 0): ?>
+    <div class="received-orders-section">
+        <h2>Orders Received</h2>
+        <ul class="orders-list">
+        <?php foreach ($receivedOrders as $order): ?>
+            <li class="order-item" data-order-id="<?= $order['order_id'] ?>">
+                <div class="order-header">
+                    <strong><?= htmlspecialchars($order['title']) ?></strong>
+                    <span class="order-status status-<?= strtolower(str_replace(' ', '_', $order['status'])) ?>">
+                        <?= htmlspecialchars($order['status']) ?>
+                    </span>
+                </div>
+                <div class="order-details">
+                    <div>Client: <?= htmlspecialchars($order['client_id'] ?? 'Unknown Client') ?></div>
+                    <div>Price: $<?= number_format($order['price'], 2) ?></div>
+                    <div>Ordered on: <?= htmlspecialchars($order['created_at']) ?></div>
+                </div>
+                
+                <!-- Check for different possible status values -->
+                    <?php if ($order['status'] === 'pending'): ?>
+                        <button class="complete-order-btn" 
+                                onclick="markAsCompleted(<?= $order['order_id'] ?>)"
+                                data-order-id="<?= $order['order_id'] ?>">
+                            Mark as Completed
+                        </button>
+                     <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+        </ul>
+    </div>
+<?php elseif ($hasFreelancer): ?>
+    <div class="received-orders-section">
+        <h2>Orders Received</h2>
+        <p>No orders received yet.</p>
+    </div>
+<?php endif; ?>
 
     <!-- Modals -->
     <div id="fullNameModal" class="modal">
@@ -470,4 +532,5 @@ try {
         });
     </script>
 </body>
+<script src="scripts.js"></script>
 </html>

@@ -252,3 +252,42 @@ window.addEventListener('beforeunload', () => {
     window.messageSystem.destroy();
   }
 });
+
+// Function to mark an order as completed
+function markAsCompleted(orderId) {
+    if (confirm('Are you sure you want to mark this order as completed?')) {
+        const button = document.querySelector(`button[data-order-id="${orderId}"]`);
+        button.disabled = true;
+        button.textContent = 'Processing...';
+        
+        // Simple form submission approach
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = 'update_order_status.php';
+        
+        const orderIdInput = document.createElement('input');
+        orderIdInput.type = 'hidden';
+        orderIdInput.name = 'order_id';
+        orderIdInput.value = orderId;
+        form.appendChild(orderIdInput);
+        
+        const statusInput = document.createElement('input');
+        statusInput.type = 'hidden';
+        statusInput.name = 'new_status';
+        statusInput.value = 'completed';
+        form.appendChild(statusInput);
+        
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+
+// Event delegation for dynamically loaded buttons
+document.addEventListener('DOMContentLoaded', function() {
+    document.body.addEventListener('click', function(e) {
+        if (e.target.classList.contains('complete-order-btn')) {
+            const orderId = e.target.getAttribute('data-order-id');
+            markAsCompleted(orderId);
+        }
+    });
+});

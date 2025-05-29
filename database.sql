@@ -4,7 +4,7 @@ CREATE TABLE users(
     email TEXT UNIQUE NOT NULL,
     password_ TEXT NOT NULL,
     full_name TEXT NOT NULL,
-    profile_photo TEXT
+    profile_image TEXT
 );
 
 CREATE TABLE user_roles(
@@ -52,8 +52,9 @@ CREATE TABLE orders (
         client_id INTEGER NOT NULL,
         freelancer_id INTEGER NOT NULL,
         service_id INTEGER NOT NULL,
-        status TEXT DEFAULT 'pending',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (
+        status IN ('pending', 'completed')
+    ),        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (client_id) REFERENCES users(user_id),
         FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
         FOREIGN KEY (service_id) REFERENCES services(service_id)
@@ -70,4 +71,11 @@ CREATE TABLE ratings (
     FOREIGN KEY (order_id) REFERENCES orders(order_id),
     FOREIGN KEY (client_id) REFERENCES users(user_id),
     FOREIGN KEY (freelancer_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE freelancer_profile (
+    user_id INTEGER PRIMARY KEY,
+    bio TEXT,
+    skills TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
