@@ -117,7 +117,7 @@
         const ratingSelect = document.getElementById('ratingSelect');
         const priceSelect = document.getElementById('priceSelect');
         
-        // Configuração do dropdown
+        // Dropdown setup
         function setupDropdown(selectElement, dropdownElement) { 
             selectElement.addEventListener('click', function(e) {
                 e.stopPropagation();
@@ -148,7 +148,7 @@
             });
         });
         
-        // Função da live search
+        // Live search functionality
         function fetchLiveResults() {
             const term = input.value;
             if (term.trim() === '') {
@@ -211,7 +211,7 @@
                 });
         }
         
-        // Função para buscar resultados filtrados da live search
+        // Fetch filtered results based on rating and price
         function fetchFilteredResults() {
             const term = input.value;
             const rating = ratingSelect.getAttribute('data-value');
@@ -255,7 +255,7 @@
             }
         });
 
-        //esconde os resultados da live search quando clicar fora do input ou dos resultados
+        // Hide live search results when clicking outside the input or results
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.search-results') && !e.target.closest('.dropdown-content')) {
                 results.style.display = 'none';

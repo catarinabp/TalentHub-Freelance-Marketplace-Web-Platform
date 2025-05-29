@@ -8,17 +8,14 @@
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <!-- Purchase link that will be modified by JavaScript -->
     <a href="#" id="purchase-link">Purchase</a>
     
-    <!-- Main message container -->
     <div class="message-container">
         <div class="message-header">
             <h2 id="conversation-title">Loading...</h2>
             <div class="user-info" id="user-info"></div>
         </div>
         
-        <!-- Container where messages will be loaded -->
         <div id="message-list">
             <div class="loading">Loading messages...</div>
         </div>
@@ -33,7 +30,6 @@
         </div>
     </div>
 
-    <!-- JavaScript for handling URL parameters and purchase link -->
     <script>
         // Function to get URL parameters by name
         function getUrlParameter(name) {
