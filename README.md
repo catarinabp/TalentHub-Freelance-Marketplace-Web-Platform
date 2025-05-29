@@ -68,9 +68,12 @@ TalentHub is a comprehensive freelance marketplace web platform developed as par
 - SQLite for data storage
 
 ### Design System
-- Mobile-first responsive approach
-- CSS transitions for smooth interactions
-- Adaptive component layouts (services grid, search filters)
+- Fully responsive layout (mobile/tablet/desktop)
+- Adaptive component system:
+    * Service cards grid
+    * Search filters rearrangement
+- CSS micro-interactions:
+    * Button hover states
 
 ## Features
 
