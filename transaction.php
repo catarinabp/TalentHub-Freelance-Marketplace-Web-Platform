@@ -1,6 +1,15 @@
 <?php
 session_start();
-$db = new SQLite3('database.db');
+
+// PDO connection
+try {
+    $db = new PDO('sqlite:database.db');
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
+}
+
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -16,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['service_id'])) {
 
     // Fetch freelancer ID
     $stmt = $db->prepare("SELECT freelancer_id FROM services WHERE service_id = ?");
-    $stmt->bindValue(1, $serviceId, SQLITE3_INTEGER);
-    $result = $stmt->execute()->fetchArray();
+    $stmt->execute([$serviceId]);
+    $result = $stmt->fetch();
 
     if ($result) {
         $freelancerId = $result['freelancer_id'];
@@ -42,11 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['service_id'])) {
             INSERT INTO orders (client_id, freelancer_id, service_id)
             VALUES (?, ?, ?)
         ");
-        $stmt->bindValue(1, $clientId, SQLITE3_INTEGER);
-        $stmt->bindValue(2, $freelancerId, SQLITE3_INTEGER);
-        $stmt->bindValue(3, $serviceId, SQLITE3_INTEGER);
 
-        if ($stmt->execute()) {
+        if ($stmt->execute([$clientId, $freelancerId, $serviceId])) {
             header("Location: homepage.html");
             exit;
         } else {
@@ -75,8 +81,8 @@ $stmt = $db->prepare("
     WHERE s.service_id = ?
 ");
 
-$stmt->bindValue(1, $serviceId, SQLITE3_INTEGER);
-$service = $stmt->execute()->fetchArray();
+$stmt->execute([$serviceId]);
+$service = $stmt->fetch();
 
 if (!$service) {
     die("Service not found.");
@@ -114,7 +120,7 @@ $total = $subtotal + $serviceFee;
                     </div>
                 </div>
                 <div class="form-section">
-                    <h3>📞 Contact Information</h3>
+                    <h3> Contact Information</h3>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="contact_name">Full Name *</label>
@@ -131,7 +137,7 @@ $total = $subtotal + $serviceFee;
                     </div>
                 </div>
                 <div class="form-section">
-                    <h3>💳 Payment Method</h3>
+                    <h3> Payment Method</h3>
                     <div class="payment-methods">
                         <div class="payment-method selected" data-method="stripe">
                             <strong>Credit Card</strong><br>
@@ -173,13 +179,7 @@ $total = $subtotal + $serviceFee;
                                 <li>Confirm payment amount: $<span id="atm-total"><?= number_format($total, 2) ?></span></li>
                             </ol>
                             <p style="margin-top: 15px;"><strong>⏰ Payment must be completed within 24 hours</strong></p>
-                            <p style="color: #666; font-size: 14px; margin-top: 10px;">
-                                💡 Your order will be activated automatically once payment is confirmed (usually within 15 minutes)
-                            </p>
                         </div>
-                    </div>
-                    <div class="security-notice">
-                        🔒 Your payment information is secure and encrypted. We never store your payment details.
                     </div>
                 </div>
                 <button type="submit" class="submit-btn">
@@ -190,7 +190,15 @@ $total = $subtotal + $serviceFee;
         <div class="order-summary">
             <h3>Order Summary</h3>
             <div class="service-card">
-                <div class="service-image">📄 Service</div>
+                <div class="service-image">
+                    <?php if (!empty($service['service_image'])): ?>
+                        <img src="<?= htmlspecialchars($service['service_image']) ?>" alt="<?= htmlspecialchars($service['title']) ?>" style="width: 100%; height: 80px; object-fit: cover; border-radius: 8px;">
+                    <?php else: ?>
+                        <div style="width: 100%; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                            📄
+                        </div>
+                    <?php endif; ?>
+                </div>
                 <div class="service-details">
                     <h4><?= htmlspecialchars($service['title']) ?></h4>
                     <p>by <?= htmlspecialchars($service['username']) ?></p>

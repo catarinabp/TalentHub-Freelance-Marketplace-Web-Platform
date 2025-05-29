@@ -4,7 +4,7 @@ CREATE TABLE users(
     email TEXT UNIQUE NOT NULL,
     password_ TEXT NOT NULL,
     full_name TEXT NOT NULL,
-    profile_photo TEXT
+    profile_image TEXT
 );
 
 CREATE TABLE user_roles(
