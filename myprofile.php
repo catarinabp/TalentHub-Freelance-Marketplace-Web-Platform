@@ -598,6 +598,112 @@ if ($hasFreelancer) {
             this.setCustomValidity('');
         }
     });
+
+        /**
+     * Handles marking an order as completed via AJAX
+     * @param {number} orderId - The ID of the order to mark as completed
+     */
+    function markAsCompleted(orderId) {
+        if (!confirm('Are you sure you want to mark this order as completed?')) {
+            return; // User canceled the action
+        }
+
+        // Show loading state
+        const button = document.querySelector(`button[data-order-id="${orderId}"]`);
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'Processing...';
+        }
+
+        fetch('complete_order.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ order_id: orderId })
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => { 
+                    throw new Error(err.error || 'Failed to complete order');
+                });
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Success: Show feedback and refresh the orders list
+                showMessage('success', 'Order marked as completed!');
+                
+                // Option 1: Simple page reload (recommended for consistency)
+                setTimeout(() => location.reload(), 1500);
+                
+                /* Option 2: Dynamic update without reload (more advanced)
+                const orderElement = document.querySelector(`li[data-order-id="${orderId}"]`);
+                if (orderElement) {
+                    orderElement.remove();
+                    showMessage('success', 'Order completed!');
+                }*/
+            }
+        })
+        .catch(error => {
+            showMessage('error', error.message);
+            console.error('Error:', error);
+        })
+        .finally(() => {
+            if (button) {
+                button.disabled = false;
+                button.textContent = 'Mark as Completed';
+            }
+        });
+    }
+
+    /**
+     * Shows a temporary status message to the user
+     * @param {string} type - 'success' or 'error'
+     * @param {string} text - Message to display
+     */
+    function showMessage(type, text) {
+        // Remove existing messages
+        const existing = document.querySelectorAll('.status-message');
+        existing.forEach(msg => msg.remove());
+
+        // Create message element
+        const message = document.createElement('div');
+        message.className = `status-message ${type}`;
+        message.textContent = text;
+        message.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px;
+            background: ${type === 'success' ? '#4CAF50' : '#f44336'};
+            color: white;
+            border-radius: 4px;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        `;
+        
+        document.body.appendChild(message);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            message.style.animation = 'fadeOut 0.3s';
+            setTimeout(() => message.remove(), 300);
+        }, 5000);
+    }
+
+    // Add CSS animations (place in <style> tags or your CSS file)
+    <style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(20px); }
+    }
+</style>
   </script>
 
 </body>

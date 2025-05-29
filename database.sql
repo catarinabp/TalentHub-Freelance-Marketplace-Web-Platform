@@ -6,16 +6,19 @@ CREATE TABLE users(
     full_name TEXT NOT NULL,
     profile_photo TEXT
 );
+
 CREATE TABLE user_roles(
     user_id INTEGER,
     role TEXT CHECK (role IN ('client', 'freelancer', 'admin')),
     PRIMARY KEY (user_id, role),
     FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
+
 CREATE TABLE categories(
     category_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
+
 CREATE TABLE services(
     service_id INTEGER PRIMARY KEY AUTOINCREMENT,
     freelancer_id INTEGER NOT NULL,
@@ -41,6 +44,7 @@ CREATE TABLE messages (
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(user_id),
     FOREIGN KEY (receiver_id) REFERENCES users(user_id)
+    ALTER TABLE messages ADD COLUMN is_notification BOOLEAN DEFAULT FALSE; -- Optional: to track if the message is a notification
 );
 
 CREATE TABLE orders (
