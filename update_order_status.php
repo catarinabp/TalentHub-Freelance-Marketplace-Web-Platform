@@ -2,14 +2,14 @@
 session_start();
 require_once 'db.php'; // Your database connection file
 
-// Validate CSRF token
-if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-    die(json_encode(['success' => false, 'message' => 'Invalid CSRF token']));
-}
-
 // Validate user is logged in
 if (!isset($_SESSION['user_id'])) {
     die(json_encode(['success' => false, 'message' => 'Not logged in']));
+}
+
+// Validate CSRF token
+if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+    die(json_encode(['success' => false, 'message' => 'Invalid CSRF token']));
 }
 
 $orderId = (int)$_POST['order_id'];
