@@ -296,7 +296,9 @@ if (isset($_SESSION['error'])) {
 
                 <div class="button-container">
                     <a href="Convos.html" class="create-service-btn">My Messages</a>
-                    <a href="CreateS.html" class="create-service-btn">Create a Service</a>
+                    <?php if ($hasFreelancer): ?>
+                        <a href="CreateS.html" class="create-service-btn">Create a Service</a>
+                    <?php endif; ?>
                     <?php if ($hasAdmin): ?>
                         <a href="admin.html" class="create-service-btn">Admin Panel</a>
                     <?php endif; ?>
