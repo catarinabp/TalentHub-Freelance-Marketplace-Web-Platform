@@ -267,6 +267,26 @@ try {
     $ordersStmt->execute([$user_id]);
     $purchasedServices = $ordersStmt->fetchAll(PDO::FETCH_ASSOC);
 
+    $ownedServices = [];
+if ($hasFreelancer) {
+    $servicesStmt = $db->prepare("
+        SELECT s.service_id, s.title, s.description, s.price, s.delivery_time_days, 
+               s.service_image, c.name as category_name,
+               COUNT(o.order_id) AS total_orders,
+               AVG(r.rating) AS avg_rating
+        FROM services s
+        LEFT JOIN categories c ON s.category_id = c.category_id
+        LEFT JOIN orders o ON s.service_id = o.service_id
+        LEFT JOIN ratings r ON o.order_id = r.order_id
+        WHERE s.freelancer_id = ?
+        GROUP BY s.service_id
+        ORDER BY s.service_id DESC
+    ");
+    $servicesStmt->execute([$user_id]);
+    $ownedServices = $servicesStmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+
 } catch (PDOException $e) {
     error_log('Database error: ' . $e->getMessage());
     echo "Database error occurred. Please try again later.";
@@ -442,27 +462,78 @@ try {
         </div>
     </div>
 
-    <div class="purchased-services-section">
-      <h2>Purchased Services</h2>
-      <?php if (count($purchasedServices) === 0): ?>
-        <p>You have not purchased any services yet.</p>
-      <?php else: ?>
-        <ul class="purchased-services-list">
-        <?php foreach ($purchasedServices as $service): ?>
-          <li>
-            <strong><?= htmlspecialchars($service['title']) ?></strong>
-            <div>By: <?= htmlspecialchars($service['freelancer_name']) ?></div>
-            <div>Price: $<?= number_format($service['price'], 2) ?></div>
-            <div>Delivery Time: <?= (int)$service['delivery_time_days'] ?> days</div>
-            <div>Order Status: <?= htmlspecialchars($service['status']) ?></div>
-            <div>Ordered on: <?= htmlspecialchars($service['created_at']) ?></div>
-            <div><a href="service.php?id=<?= $service['service_id'] ?>">
-              <button>View Details</button>
-            </a></div>
-          </li>
-        <?php endforeach; ?>
-        </ul>
-      <?php endif; ?>
+    <!-- Services Sections - REPLACE THE EXISTING PURCHASED SERVICES SECTION -->
+    <div class="services-container">
+        <!-- Freelancer's Own Services (only shown for freelancers) -->
+        <?php if ($hasFreelancer): ?>
+        <div class="owned-services-section">
+            <h2>My Services</h2>
+            <?php if (count($ownedServices) === 0): ?>
+                <p>You haven't created any services yet.</p>
+            <?php else: ?>
+                <ul class="services-list">
+                <?php foreach ($ownedServices as $service): ?>
+                    <li class="service-item">
+                        <div class="service-header">
+                            <strong><?= htmlspecialchars($service['title']) ?></strong>
+                            <?php if ($service['category_name']): ?>
+                                <span class="service-category"><?= htmlspecialchars($service['category_name']) ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="service-description"><?= htmlspecialchars(substr($service['description'], 0, 100)) ?>...</div>
+                        <div class="service-details">
+                            <div>Price: $<?= number_format($service['price'], 2) ?></div>
+                            <div>Delivery Time: <?= (int)$service['delivery_time_days'] ?> days</div>
+                            <div>Total Orders: <?= (int)$service['total_orders'] ?></div>
+                            <?php if ($service['avg_rating']): ?>
+                                <div>Rating: <?= number_format($service['avg_rating'], 1) ?>/5</div>
+                            <?php else: ?>
+                                <div>Rating: No ratings yet</div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="service-actions">
+                            <a href="service.php?id=<?= $service['service_id'] ?>">
+                                <button class="btn-view">View Service</button>
+                            </a>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+
+        <!-- Purchased Services (shown for all users) -->
+        <div class="purchased-services-section">
+            <h2><?= $hasFreelancer ? 'Services I\'ve Purchased' : 'Purchased Services' ?></h2>
+            <?php if (count($purchasedServices) === 0): ?>
+                <p>You have not purchased any services yet.</p>
+            <?php else: ?>
+                <ul class="services-list">
+                <?php foreach ($purchasedServices as $service): ?>
+                    <li class="service-item">
+                        <div class="service-header">
+                            <strong><?= htmlspecialchars($service['title']) ?></strong>
+                            <span class="order-status status-<?= strtolower(str_replace(' ', '_', $service['status'])) ?>">
+                                <?= htmlspecialchars($service['status']) ?>
+                            </span>
+                        </div>
+                        <div class="service-details">
+                            <div>By: <?= htmlspecialchars($service['freelancer_name']) ?></div>
+                            <div>Price: $<?= number_format($service['price'], 2) ?></div>
+                            <div>Delivery Time: <?= (int)$service['delivery_time_days'] ?> days</div>
+                            <div>Ordered on: <?= htmlspecialchars($service['created_at']) ?></div>
+                        </div>
+                        <div class="service-actions">
+                            <a href="service.php?id=<?= $service['service_id'] ?>">
+                                <button class="btn-view">View Details</button>
+                            </a>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
     </div>
 
   </div>
