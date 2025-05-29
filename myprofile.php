@@ -317,7 +317,7 @@ if (isset($_SESSION['error'])) {
             <!-- My Services (for freelancers and admins) -->
             <?php if (($hasFreelancer || $hasAdmin) && !empty($ownedServices)): ?>
             <div class="services-section">
-                <h2><?= $hasAdmin ? 'Services I Manage' : 'My Services' ?></h2>
+                <h2>My Services</h2>
                 <div class="services-grid">
                 <?php foreach ($ownedServices as $service): ?>
                     <div class="service-card">
