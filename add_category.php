@@ -1,4 +1,4 @@
-<!-- This script adds a new category to the database. -->
+<!-- This page is for the admin to create add a category -->
 
 <?php
 $db = new SQLite3('database.db');
