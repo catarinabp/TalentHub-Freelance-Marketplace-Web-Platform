@@ -408,7 +408,7 @@ if ($hasFreelancer) {
                     </span>
                 </div>
                 <div class="order-details">
-                    <div>Client: <?= htmlspecialchars($order['client_name'] ?? 'Unknown Client') ?></div>
+                    <div>Client: <?= htmlspecialchars($order['client_id'] ?? 'Unknown Client') ?></div>
                     <div>Price: $<?= number_format($order['price'], 2) ?></div>
                     <div>Ordered on: <?= htmlspecialchars($order['created_at']) ?></div>
                 </div>
