@@ -211,6 +211,14 @@ if ($hasFreelancer) {
     $receivedStmt->execute([$user_id]);
     $receivedOrders = $receivedStmt->fetchAll(PDO::FETCH_ASSOC);
 }
+if (isset($_SESSION['message'])) {
+    echo '<div class="message success">'.htmlspecialchars($_SESSION['message']).'</div>';
+    unset($_SESSION['message']);
+}
+if (isset($_SESSION['error'])) {
+    echo '<div class="message error">'.htmlspecialchars($_SESSION['error']).'</div>';
+    unset($_SESSION['error']);
+}
 ?>
 
 <!DOCTYPE html>

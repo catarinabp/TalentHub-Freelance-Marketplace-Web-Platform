@@ -1,68 +1,44 @@
 <?php
-header('Content-Type: application/json');
 session_start();
 
-require_once 'db.php'; // Your database connection file
-
-// Validate user is logged in
+// Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    die(json_encode(['success' => false, 'message' => 'Not logged in']));
+    header("Location: login.html");
+    exit;
 }
 
-// Validate CSRF token
-if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-    die(json_encode(['success' => false, 'message' => 'Invalid CSRF token']));
-}
+// Simple database connection (adjust to your existing setup)
+$db = new PDO('sqlite:database.db');
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $orderId = (int)$_POST['order_id'];
-$newStatus = $_POST['new_status'] === 'completed' ? 'completed' : 'pending';
+$newStatus = 'completed'; // We only allow marking as completed
 
 try {
-    // Begin transaction
-    $db->beginTransaction();
-    
-    // Get order details and verify the current user is the freelancer for this order
+    // Verify the current user is the freelancer for this order
     $stmt = $db->prepare("
-        SELECT o.order_id, o.client_id, o.status, s.title, s.freelancer_id
+        SELECT o.order_id 
         FROM orders o
         JOIN services s ON o.service_id = s.service_id
         WHERE o.order_id = ? AND s.freelancer_id = ?
     ");
     $stmt->execute([$orderId, $_SESSION['user_id']]);
-    $order = $stmt->fetch(PDO::FETCH_ASSOC);
     
-    if (!$order) {
-        $db->rollBack();
-        die(json_encode(['success' => false, 'message' => 'Order not found or you are not the freelancer']));
-    }
-    
-    // Update order status
-    $updateStmt = $db->prepare("
-        UPDATE orders 
-        SET status = ?
-        WHERE order_id = ?
-    ");
-    $updateStmt->execute([$newStatus, $orderId]);
-    
-    // If marking as completed, send notification to client
-    if ($newStatus === 'completed' && $order['status'] !== 'completed') {
-        $messageStmt = $db->prepare("
-            INSERT INTO messages (sender_id, receiver_id, content, is_notification)
-            VALUES (?, ?, ?, TRUE)
-        ");
-        $messageContent = "Your order for '{$order['title']}' has been completed!";
-        $messageStmt->execute([$_SESSION['user_id'], $order['client_id'], $messageContent]);
-    }
-    
-    $db->commit();
-    
-    if ($updateStmt->rowCount() > 0) {
-        echo json_encode(['success' => true]);
+    if ($stmt->fetch()) {
+        // Update order status
+        $updateStmt = $db->prepare("UPDATE orders SET status = ? WHERE order_id = ?");
+        $updateStmt->execute([$newStatus, $orderId]);
+        
+        // Redirect back with success message
+        $_SESSION['message'] = "Order marked as completed successfully!";
     } else {
-        echo json_encode(['success' => false, 'message' => 'No changes made']);
+        $_SESSION['error'] = "Order not found or you are not the freelancer";
     }
     
 } catch (PDOException $e) {
-    $db->rollBack();
-    echo json_encode(['success' => false, 'message' => 'Database error']);
+    $_SESSION['error'] = "Database error occurred";
 }
+
+// Redirect back to the profile page
+header("Location: myprofile.php");
+exit;

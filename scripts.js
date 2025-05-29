@@ -253,42 +253,32 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
-// Function to mark order as completed
+// Function to mark an order as completed
 function markAsCompleted(orderId) {
     if (confirm('Are you sure you want to mark this order as completed?')) {
-        // Show loading state
         const button = document.querySelector(`button[data-order-id="${orderId}"]`);
         button.disabled = true;
         button.textContent = 'Processing...';
         
-        // Send request to server
-        fetch('update_order_status.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: `order_id=${orderId}&new_status=completed&csrf_token=${document.querySelector('meta[name="csrf-token"]').content}`
-        })
-        .then(response => {
-            if (!response.ok) throw new Error('Network response was not ok');
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                // Update the UI
-                const orderItem = button.closest('.order-item');
-                orderItem.querySelector('.order-status').textContent = 'completed';
-                orderItem.querySelector('.order-status').className = 'order-status status-completed';
-                button.remove();
-            } else {
-                throw new Error(data.message || 'Unknown error occurred');
-            }
-        })
-        .catch(error => {
-            alert('Error: ' + error.message);
-            button.disabled = false;
-            button.textContent = 'Complete Order';
-        });
+        // Simple form submission approach
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = 'update_order_status.php';
+        
+        const orderIdInput = document.createElement('input');
+        orderIdInput.type = 'hidden';
+        orderIdInput.name = 'order_id';
+        orderIdInput.value = orderId;
+        form.appendChild(orderIdInput);
+        
+        const statusInput = document.createElement('input');
+        statusInput.type = 'hidden';
+        statusInput.name = 'new_status';
+        statusInput.value = 'completed';
+        form.appendChild(statusInput);
+        
+        document.body.appendChild(form);
+        form.submit();
     }
 }
 
