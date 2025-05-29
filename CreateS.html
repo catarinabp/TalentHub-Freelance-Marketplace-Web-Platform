@@ -12,8 +12,8 @@
     <div class="form-container">
       <h1>Create a New Service</h1>
 
-      <!-- Use POST method for form submission to avoid exposing data in the URL -->
-      <form action="CreateS.php" method="POST">
+      <!-- Use POST method with multipart/form-data for file uploads -->
+      <form action="CreateS.php" method="POST" enctype="multipart/form-data">
         <div class="form-group">
           <label for="title">Service Title</label>
           <input type="text" name="title" id="title" placeholder="Enter your service title..." required />
@@ -22,6 +22,21 @@
         <div class="form-group">
           <label for="description">Service Description</label>
           <textarea name="description" id="description" rows="4" placeholder="Describe what you'll deliver and what makes your service unique..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="why_work_with_me">Why Work with Me?</label>
+          <textarea name="why_work_with_me" id="why_work_with_me" rows="4" placeholder="What makes you the right choice for this project? Highlight your experience and expertise..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="services">My Services</label>
+          <textarea name="services" id="services" rows="4" placeholder="Detail the specific services you offer within this gig..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="features">Features</label>
+          <textarea name="features" id="features" rows="4" placeholder="List the key features and deliverables included in your service..."></textarea>
         </div>
 
         <div class="form-group">
@@ -37,17 +52,23 @@
         </div>
 
         <div class="form-group">
-          <label for="price">Starting Price</label>
+          <label for="price">Starting Price (€)</label>
           <div class="price-input-wrapper">
             <input type="number" step="0.01" name="price" id="price" placeholder="0.00" min="5" required />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="delivery_time_days">Delivery Time</label>
+          <label for="delivery_time_days">Delivery Time (days)</label>
           <div class="days-input-wrapper">
             <input type="number" name="delivery_time_days" id="delivery_time_days" placeholder="7" min="1" max="365" required />
           </div>
+        </div>
+
+        <div class="form-group">
+          <label for="service_image">Service Image</label>
+          <input type="file" name="service_image" id="service_image" accept="image/*" />
+          <small>Upload an image to showcase your service (JPG, PNG, GIF - Max 5MB)</small>
         </div>
 
         <button type="submit">Publish Service</button>
