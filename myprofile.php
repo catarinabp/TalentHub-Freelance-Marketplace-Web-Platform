@@ -15,10 +15,8 @@ try {
     $db = new PDO('sqlite:database.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Handle profile updates
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
-        // Handle image upload
         if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === UPLOAD_ERR_OK) {
             $uploadDir = 'uploads/';
             if (!file_exists($uploadDir)) {
@@ -33,17 +31,15 @@ try {
             if (in_array($fileExtension, $allowedExtensions)) {
                 $newFileName = $uploadDir . 'user_' . $user_id . '.' . $fileExtension;
                 if (move_uploaded_file($fileTmpPath, $newFileName)) {
-                    $stmt = $db->prepare("UPDATE users SET profile_photo = ? WHERE user_id = ?");
+                    $stmt = $db->prepare("UPDATE users SET profile_image = ? WHERE user_id = ?");
                     $stmt->execute([$newFileName, $user_id]);
                     $message = "Profile image updated successfully!";
                 }
             } else {
                 $error = "Invalid file type. Please upload JPG, JPEG, PNG, or GIF files only.";
             }
-            // After moving the uploaded file
         }
 
-        // Handle other updates with a unified approach
         $updates = [
             'update_full_name' => ['field' => 'full_name', 'value' => $_POST['full_name'] ?? '', 'min' => 2, 'max' => 100],
             'update_username' => ['field' => 'username', 'value' => $_POST['username'] ?? '', 'min' => 3, 'max' => 30, 'pattern' => '/^[a-zA-Z0-9_-]+$/', 'unique' => true],
@@ -54,7 +50,6 @@ try {
             if (isset($_POST[$update_key]) && !empty($config['value'])) {
                 $value = trim($config['value']);
                 
-                // Validation
                 if (isset($config['min']) && strlen($value) < $config['min']) {
                     $error = ucfirst($config['field']) . " must be at least {$config['min']} characters.";
                     break;
@@ -72,7 +67,6 @@ try {
                     break;
                 }
                 
-                // Check uniqueness
                 if (isset($config['unique']) && $config['unique']) {
                     $checkStmt = $db->prepare("SELECT user_id FROM users WHERE {$config['field']} = ? AND user_id != ?");
                     $checkStmt->execute([$value, $user_id]);
@@ -82,7 +76,6 @@ try {
                     }
                 }
                 
-                // Update the field
                 $stmt = $db->prepare("UPDATE users SET {$config['field']} = ? WHERE user_id = ?");
                 $stmt->execute([$value, $user_id]);
                 
@@ -96,7 +89,6 @@ try {
             }
         }
 
-        // Handle password update (simplified)
         if (isset($_POST['update_password'])) {
             $current_password = $_POST['current_password'] ?? '';
             $new_password = $_POST['new_password'] ?? '';
@@ -109,14 +101,14 @@ try {
             } elseif (strlen($new_password) < 6) {
                 $error = "New password must be at least 6 characters long.";
             } else {
-                // Get current password
-                $stmt = $db->prepare("SELECT password FROM users WHERE user_id = ?");
+                $stmt = $db->prepare("SELECT password_ FROM users WHERE user_id = ?");
                 $stmt->execute([$user_id]);
                 $user_password = $stmt->fetchColumn();
                 
                 if (password_verify($current_password, $user_password)) {
                     $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                    $stmt = $db->prepare("UPDATE users SET password = ? WHERE user_id = ?");
+                    
+                    $stmt = $db->prepare("UPDATE users SET password_ = ? WHERE user_id = ?");
                     $stmt->execute([$hashed_password, $user_id]);
                     $message = "Password updated successfully!";
                 } else {
@@ -126,8 +118,7 @@ try {
         }
     }
 
-    // Get user info
-    $userStmt = $db->prepare("SELECT username, full_name, email, profile_photo FROM users WHERE user_id = ?");
+    $userStmt = $db->prepare("SELECT username, full_name, email, profile_image FROM users WHERE user_id = ?");
     $userStmt->execute([$user_id]);
     $user = $userStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -136,7 +127,6 @@ try {
         exit;
     }
 
-    // Get user roles (simplified)
     $roleStmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
     $roleStmt->execute([$user_id]);
     $roles = $roleStmt->fetchAll(PDO::FETCH_COLUMN);
@@ -145,7 +135,6 @@ try {
     $hasFreelancer = in_array('freelancer', $roles);
     $hasAdmin = in_array('admin', $roles);
 
-    // Determine primary role
     if ($hasAdmin) {
         $roleStr = 'Admin';
     } elseif ($hasFreelancer) {
@@ -156,7 +145,6 @@ try {
         $roleStr = 'User';
     }
 
-    // Get services created by user (for freelancers AND admins)
     $ownedServices = [];
     if ($hasFreelancer || $hasAdmin) {
         $servicesStmt = $db->prepare("
@@ -176,7 +164,6 @@ try {
         $ownedServices = $servicesStmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Get purchased services
     $purchasedServices = [];
     $ordersStmt = $db->prepare("
         SELECT o.order_id, o.status, o.created_at,
@@ -195,8 +182,8 @@ try {
     error_log('Database error: ' . $e->getMessage());
     $error = "Database error occurred. Please try again later.";
 }
-    // Get orders received by freelancer (their services that were purchased)
-    $receivedOrders = [];
+
+$receivedOrders = [];
 if ($hasFreelancer) {
     $receivedStmt = $db->prepare("
         SELECT o.order_id, o.status, o.created_at,
@@ -205,12 +192,13 @@ if ($hasFreelancer) {
         FROM orders o
         JOIN services s ON o.service_id = s.service_id
         JOIN users u ON o.client_id = u.user_id
-        WHERE s.freelancer_id = ?  -- This is the key fix - use services table
+        WHERE s.freelancer_id = ?
         ORDER BY o.created_at DESC
     ");
     $receivedStmt->execute([$user_id]);
     $receivedOrders = $receivedStmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
 if (isset($_SESSION['message'])) {
     echo '<div class="message success">'.htmlspecialchars($_SESSION['message']).'</div>';
     unset($_SESSION['message']);
@@ -234,7 +222,6 @@ if (isset($_SESSION['error'])) {
     <link rel="stylesheet" href="css/header.css" />
 </head>
 <body>
-    <!-- Header Section -->
     <header class="header">
         <div class="container">
             <div class="header-content">
@@ -248,7 +235,6 @@ if (isset($_SESSION['error'])) {
             </div>
         </div>
     </header>
-
 
     <div class="my-profile">
         <div class="page-heading">
@@ -271,14 +257,13 @@ if (isset($_SESSION['error'])) {
                 <div class="text-wrapper-8"><?= htmlspecialchars($roleStr) ?> Profile</div>
 
                <div class="imagem" title="Profile Image">
-      <?php if (!empty($user['profile_photo']) && file_exists($user['profile_photo'])): ?>
-        <img src="<?= htmlspecialchars($user['profile_photo']) ?>" alt="Profile Image" />
+      <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
+        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
       <?php else: ?>
         <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;"></span>
       <?php endif; ?>
     </div>
     
-    <!-- Hidden form for profile image upload -->
     <form id="profileImageForm" method="POST" enctype="multipart/form-data">
       <input type="file" name="profile_photo" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
     </form>
@@ -314,9 +299,7 @@ if (isset($_SESSION['error'])) {
             </div>
         </div>
 
-        <!-- Services Sections -->
         <div class="services-container">
-            <!-- My Services (for freelancers and admins) -->
             <?php if (($hasFreelancer || $hasAdmin) && !empty($ownedServices)): ?>
             <div class="services-section">
                 <h2>My Services</h2>
@@ -359,7 +342,6 @@ if (isset($_SESSION['error'])) {
             </div>
             <?php endif; ?>
 
-            <!-- Purchased Services -->
             <?php if (!empty($purchasedServices)): ?>
             <div class="services-section">
                 <h2>Purchased Services</h2>
@@ -403,7 +385,6 @@ if (isset($_SESSION['error'])) {
         </div>
     </div>
     
-    <!-- Updated Orders Received Section -->
     <?php if ($hasFreelancer && count($receivedOrders) > 0): ?>
     <div class="received-orders-section">
         <h2>Orders Received</h2>
@@ -417,19 +398,18 @@ if (isset($_SESSION['error'])) {
                     </span>
                 </div>
                 <div class="order-details">
-                    <div>Client: <?= htmlspecialchars($order['client_id'] ?? 'Unknown Client') ?></div>
+                    <div>Client: <?= htmlspecialchars($order['client_name'] ?? 'Unknown Client') ?></div>
                     <div>Price: $<?= number_format($order['price'], 2) ?></div>
                     <div>Ordered on: <?= htmlspecialchars($order['created_at']) ?></div>
                 </div>
                 
-                <!-- Check for different possible status values -->
-                    <?php if ($order['status'] === 'pending'): ?>
-                        <button class="complete-order-btn" 
-                                onclick="markAsCompleted(<?= $order['order_id'] ?>)"
-                                data-order-id="<?= $order['order_id'] ?>">
-                            Mark as Completed
-                        </button>
-                     <?php endif; ?>
+                <?php if ($order['status'] === 'pending'): ?>
+                    <button class="complete-order-btn" 
+                            onclick="markAsCompleted(<?= $order['order_id'] ?>)"
+                            data-order-id="<?= $order['order_id'] ?>">
+                        Mark as Completed
+                    </button>
+                 <?php endif; ?>
             </li>
         <?php endforeach; ?>
         </ul>
@@ -441,7 +421,6 @@ if (isset($_SESSION['error'])) {
     </div>
 <?php endif; ?>
 
-    <!-- Modals -->
     <div id="fullNameModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="hideModal('fullNameModal')">&times;</span>
@@ -449,7 +428,7 @@ if (isset($_SESSION['error'])) {
             <form method="POST">
                 <div class="form-group">
                     <label for="full_name">Full Name:</label>
-                    <input type="text" id="full_name" name="full_name" value="<?= htmlspecialchars($user['full_name']) ?>" required>
+                    <input type="text" id="full_name" name="full_name" value="<?= htmlspecialchars($user['full_name'] ?? '') ?>" required>
                 </div>
                 <button type="submit" name="update_full_name" class="btn-submit">Update Name</button>
             </form>
@@ -507,7 +486,6 @@ if (isset($_SESSION['error'])) {
     </div>
 
     <script>
-        // Modal functions
         function showModal(modalId) {
             document.getElementById(modalId).style.display = 'block';
         }
@@ -516,14 +494,12 @@ if (isset($_SESSION['error'])) {
             document.getElementById(modalId).style.display = 'none';
         }
 
-        // Close modal when clicking outside
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
                 event.target.style.display = 'none';
             }
         }
         
-        // Close modal with escape key
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 const modals = document.querySelectorAll('.modal');
