@@ -59,7 +59,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
         // Commit transaction
         $pdo->commit();
         
-        echo "User '" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "' successfully promoted to admin.";
+        // Redirect to searching.html with success message
+        $message = urlencode("User '$username' successfully promoted to admin.");
+        header("Location: searching.html?admin_promoted=1&message=" . $message);
+        exit;
         
     } catch (PDOException $e) {
         // Rollback transaction on error
