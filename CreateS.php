@@ -55,7 +55,6 @@ function handleImageUpload(array $file): ?string {
     }
 }
 
-// Function that cleans the uploaded file
 function cleanupUploadedFile(?string $filepath): void {
     if ($filepath && file_exists($filepath)) {
         unlink($filepath);

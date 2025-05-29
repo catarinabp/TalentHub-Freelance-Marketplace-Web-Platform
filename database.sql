@@ -42,9 +42,9 @@ CREATE TABLE messages (
     receiver_id INTEGER NOT NULL,
     content TEXT NOT NULL,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    is_notification BOOLEAN DEFAULT FALSE,
     FOREIGN KEY (sender_id) REFERENCES users(user_id),
     FOREIGN KEY (receiver_id) REFERENCES users(user_id)
-    ALTER TABLE messages ADD COLUMN is_notification BOOLEAN DEFAULT FALSE; -- Optional: to track if the message is a notification
 );
 
 CREATE TABLE orders (
