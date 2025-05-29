@@ -291,11 +291,6 @@ if (isset($_SESSION['error'])) {
                         <div class="text-wrapper-18">Log out</div>
                     </a>
                 </div>
-
-                <div class="overlap-group">
-                    <div class="text-wrapper-11">Something's not right?</div>
-                    <div class="text-wrapper-12">Please, contact us support@talenthub.fake</div>
-                </div>
             </div>
         </div>
 
