@@ -40,6 +40,7 @@ try {
             } else {
                 $error = "Invalid file type. Please upload JPG, JPEG, PNG, or GIF files only.";
             }
+            // After moving the uploaded file
         }
 
         // Handle other updates with a unified approach
@@ -246,20 +247,19 @@ try {
                 <div class="text-wrapper-3">@<?= htmlspecialchars($user['username']) ?></div>
                 <div class="text-wrapper-8"><?= htmlspecialchars($roleStr) ?> Profile</div>
 
-                <div class="imagem" title="Profile Image">
-                    <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
-                        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
-                    <?php else: ?>
-                        <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;">No Image</span>
-                    <?php endif; ?>
-                </div>
-                
-                <!-- Hidden form for profile image upload -->
-                <form id="profileImageForm" method="POST" enctype="multipart/form-data" style="display: none;">
-                    <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="this.form.submit()" />
-                </form>
-            </div>
-
+               <div class="imagem" title="Profile Image">
+      <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
+        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
+      <?php else: ?>
+        <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;"></span>
+      <?php endif; ?>
+    </div>
+    
+    <!-- Hidden form for profile image upload -->
+    <form id="profileImageForm" method="POST" enctype="multipart/form-data">
+      <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
+    </form>
+  </div>
             <div class="profile-2">
                 <div class="text-wrapper-10">Changed your mind?</div>
 

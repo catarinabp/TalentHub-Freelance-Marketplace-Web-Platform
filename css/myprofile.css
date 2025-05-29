@@ -172,10 +172,11 @@
             object-fit: cover;
             display: block;
         }
-
+        #imageUpload {
+  display: none;
+}
         /* Profile image placeholder */
         .imagem::before {
-            content: 'No Image';
             position: absolute;
             top: 0;
             left: 0;
