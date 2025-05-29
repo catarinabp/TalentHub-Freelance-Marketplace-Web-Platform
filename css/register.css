@@ -54,7 +54,7 @@ a {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #8a7a7a, #f2bac9);
+    background: linear-gradient(90deg, #5a8188, #6b9aa1);
 }
 
 /* ===== FORM HEADING ===== */
@@ -67,7 +67,7 @@ a {
 .heading h1 {
     font-family: "Newsreader", serif;
     font-weight: 700;
-    color: #8a7a79;
+    color: #3e5b60;
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
 }
@@ -94,9 +94,9 @@ a {
 .form-input {
     width: 100%;
     padding: 1rem 1.25rem;
-    border: 2px solid #d3a588;
+    border: 2px solid #7db0b7;
     border-radius: 12px;
-    background-color: #f9f6f0;
+    background-color: #f4f8f9;
     font-family: "Inter", sans-serif;
     font-size: 1rem;
     color: #333;
@@ -106,10 +106,10 @@ a {
 
 /* Input focus state */
 .form-input:focus {
-    border-color: #8a7a7a;
+    border-color: #5a8188;
     background-color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(138, 122, 122, 0.15);
+    box-shadow: 0 8px 25px rgba(90, 129, 136, 0.15);
 }
 
 /* Placeholder text */
@@ -121,7 +121,7 @@ a {
 /* ===== SUBMIT BUTTON ===== */
 /* Primary action button */
 .submit-btn {
-    background: linear-gradient(135deg, #685756 0%, #8a7a7a 100%);
+    background: linear-gradient(135deg, #4a6f75 0%, #5a8188 100%);
     color: #ffffff;
     border: none;
     padding: 1rem 2rem;
@@ -151,7 +151,7 @@ a {
 /* Button hover state */
 .submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(104, 87, 86, 0.3);
+    box-shadow: 0 12px 35px rgba(74, 111, 117, 0.3);
 }
 
 .submit-btn:hover::before {
@@ -173,14 +173,14 @@ a {
 }
 
 .login-link p {
-    color: #8a7a79;
+    color: #3e5b60;
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
 }
 
 /* Login link styling */
 .login-link a {
-    color: #f2bac9;
+    color: #6b9aa1;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: transparent;
@@ -188,7 +188,7 @@ a {
 }
 
 .login-link a:hover {
-    text-decoration-color: #f2bac9;
+    text-decoration-color: #6b9aa1;
 }
 
 /* ===== ACCESSIBILITY ===== */

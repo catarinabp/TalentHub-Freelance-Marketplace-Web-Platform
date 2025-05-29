@@ -278,7 +278,7 @@
 /* ===== ACTION BUTTONS ===== */
 /* Create service button */
 .create-service-btn {
-    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    background: linear-gradient(135deg, #5a8188 0%, #4a6d73 100%);
     color: white;
     padding: 12px 24px;
     border: none;
@@ -290,13 +290,13 @@
     text-decoration: none;
     display: inline-block;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+    box-shadow: 0 4px 15px rgba(90, 129, 136, 0.3);
     margin-right: 12px;
 }
 
 .create-service-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+    box-shadow: 0 6px 20px rgba(90, 129, 136, 0.4);
 }
 
 /* Button container */
@@ -370,7 +370,7 @@
     color: #333;
     margin-bottom: 20px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #8a7a7a;
+    border-bottom: 2px solid #5a8188;
 }
 
 /* Services now use list layout like orders */
@@ -453,8 +453,8 @@
 .status-active,
 .status-ongoing,
 .status-accepted {
-    background: #cce5ff;
-    color: #004085;
+    background: #e6f3f5;
+    color: #2d5a62;
 }
 
 /* Content sections - consistent styling */

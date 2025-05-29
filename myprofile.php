@@ -271,8 +271,8 @@ if (isset($_SESSION['error'])) {
                 <div class="text-wrapper-8"><?= htmlspecialchars($roleStr) ?> Profile</div>
 
                <div class="imagem" title="Profile Image">
-      <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
-        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
+      <?php if (!empty($user['profile_photo']) && file_exists($user['profile_photo'])): ?>
+        <img src="<?= htmlspecialchars($user['profile_photo']) ?>" alt="Profile Image" />
       <?php else: ?>
         <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;"></span>
       <?php endif; ?>
@@ -280,7 +280,7 @@ if (isset($_SESSION['error'])) {
     
     <!-- Hidden form for profile image upload -->
     <form id="profileImageForm" method="POST" enctype="multipart/form-data">
-      <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
+      <input type="file" name="profile_photo" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
     </form>
   </div>
             <div class="profile-2">

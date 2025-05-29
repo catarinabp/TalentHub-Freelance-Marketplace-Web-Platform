@@ -10,7 +10,7 @@
 /* ===== BASE STYLES ===== */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(135deg, #D3A588 0%, #8A7A79 100%);
+  background: linear-gradient(135deg, #5a8188 0%, #4a7078 100%);
   min-height: 100vh;
   padding: 20px;
 }
@@ -19,7 +19,7 @@ body {
 body.register-page {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background-color: #ECE2D0;
+  background-color: #b8d4d8;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -151,7 +151,7 @@ main {
 }
 
 .service-card-category {
-  background-color: #f0e5d8;
+  background-color: #d8e8ea;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
@@ -159,7 +159,7 @@ main {
 
 .service-card-category h3 {
   margin-top: 0;
-  color: #5c4b3c;
+  color: #3c4b5c;
 }
 
 .service-card-category p {
@@ -176,7 +176,7 @@ main {
 
 .category-card {
   text-decoration: none;
-  background-color: #ECE2D0;
+  background-color: #b8d4d8;
   border: none;
   border-radius: 12px;
   padding: 20px 10px;
@@ -189,7 +189,7 @@ main {
 }
 
 .category-card:hover {
-  background-color: #D3A588;
+  background-color: #5a8188;
   transform: translateY(-3px);
 }
 
@@ -211,7 +211,7 @@ main {
 }
 
 .register-container h1 {
-  color: #8A7A79;
+  color: #4a7078;
   margin-bottom: 1.5rem;
 }
 
@@ -224,21 +224,21 @@ main {
 
 .register-form input {
   padding: 0.75rem 1rem;
-  border: 1px solid #D3A588;
+  border: 1px solid #5a8188;
   border-radius: 8px;
-  background-color: #F9F6F0;
+  background-color: #f0f6f9;
   font-size: 1rem;
   width: 100%;
   box-sizing: border-box;
 }
 
 .register-form input:focus {
-  border-color: #7a6b6b;
+  border-color: #4a7078;
   outline: none;
 }
 
 .register-form button {
-  background-color: #8a7a7a;
+  background-color: #5a8188;
   color: white;
   padding: 0.75rem;
   width: 100%;
@@ -251,11 +251,11 @@ main {
 }
 
 .register-form button:hover {
-  background-color: #f9f6f0;
+  background-color: #4a7078;
 }
 
 .register-container a {
-  color: #8a7a7a;
+  color: #5a8188;
   text-decoration: none;
 }
 
@@ -269,7 +269,7 @@ main {
   margin: 0 auto;
   background: white;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(110, 97, 96, 0.3);
+  box-shadow: 0 10px 30px rgba(90, 129, 136, 0.3);
   height: calc(100vh - 40px);
   display: flex;
   flex-direction: column;
@@ -278,7 +278,7 @@ main {
 
 .message-header {
   padding: 25px 30px;
-  background: linear-gradient(135deg, #6e6160 0%, #8A7A79 100%);
+  background: linear-gradient(135deg, #4a7078 0%, #5a8188 100%);
   color: white;
   border-radius: 20px 20px 0 0;
   position: relative;
@@ -327,7 +327,7 @@ main {
 }
 
 #message-list::-webkit-scrollbar-thumb {
-  background: #D3A588;
+  background: #5a8188;
   border-radius: 10px;
 }
 
@@ -344,7 +344,7 @@ main {
 
 .message.sent {
   align-self: flex-end;
-  background: linear-gradient(135deg, #8A7A79 0%, #6e6160 100%);
+  background: linear-gradient(135deg, #5a8188 0%, #4a7078 100%);
   color: white;
   border-bottom-right-radius: 8px;
 }
@@ -356,15 +356,15 @@ main {
   right: -8px;
   width: 0;
   height: 0;
-  border-left: 8px solid #6e6160;
+  border-left: 8px solid #4a7078;
   border-bottom: 8px solid transparent;
 }
 
 .message.received {
   align-self: flex-start;
   background: white;
-  color: #6e6160;
-  border: 1px solid #D3A588;
+  color: #4a7078;
+  border: 1px solid #5a8188;
   border-bottom-left-radius: 8px;
 }
 
@@ -377,7 +377,7 @@ main {
   height: 0;
   border-right: 8px solid white;
   border-bottom: 8px solid transparent;
-  border-top: 1px solid #D3A588;
+  border-top: 1px solid #5a8188;
 }
 
 .message-content {
@@ -409,7 +409,7 @@ main {
 #message-form textarea {
   flex: 1;
   padding: 16px 20px;
-  border: 2px solid #D3A588;
+  border: 2px solid #5a8188;
   border-radius: 25px;
   resize: none;
   font-family: inherit;
@@ -417,24 +417,24 @@ main {
   max-height: 120px;
   min-height: 50px;
   background: #fafafa;
-  color: #6e6160;
+  color: #4a7078;
   transition: all 0.3s ease;
 }
 
 #message-form textarea:focus {
   outline: none;
-  border-color: #8A7A79;
+  border-color: #4a7078;
   background: white;
-  box-shadow: 0 0 0 3px rgba(138, 122, 121, 0.1);
+  box-shadow: 0 0 0 3px rgba(90, 129, 136, 0.1);
 }
 
 #message-form textarea::placeholder {
-  color: #8A7A79;
+  color: #5a8188;
   opacity: 0.7;
 }
 
 #message-form button {
-  background: linear-gradient(135deg, #8A7A79 0%, #6e6160 100%);
+  background: linear-gradient(135deg, #5a8188 0%, #4a7078 100%);
   color: white;
   border: none;
   padding: 16px 24px;
@@ -443,14 +443,14 @@ main {
   font-weight: 600;
   font-size: 15px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(110, 97, 96, 0.3);
+  box-shadow: 0 4px 12px rgba(90, 129, 136, 0.3);
   min-width: 80px;
 }
 
 #message-form button:hover {
-  background: linear-gradient(135deg, #6e6160 0%, #5a504f 100%);
+  background: linear-gradient(135deg, #4a7078 0%, #3c5a60 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(110, 97, 96, 0.4);
+  box-shadow: 0 6px 20px rgba(90, 129, 136, 0.4);
 }
 
 #message-form button:active {
@@ -458,7 +458,7 @@ main {
 }
 
 #message-form button:disabled {
-  background: #D3A588;
+  background: #5a8188;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -468,7 +468,7 @@ main {
 .loading {
   text-align: center;
   padding: 40px 20px;
-  color: #8A7A79;
+  color: #5a8188;
   font-size: 16px;
   font-weight: 500;
 }
@@ -478,9 +478,9 @@ main {
   display: inline-block;
   width: 20px;
   height: 20px;
-  border: 3px solid #D3A588;
+  border: 3px solid #b8d4d8;
   border-radius: 50%;
-  border-top-color: #8A7A79;
+  border-top-color: #5a8188;
   animation: spin 1s ease-in-out infinite;
   margin-left: 10px;
   vertical-align: middle;
@@ -499,14 +499,14 @@ main {
 
 .no-messages {
   text-align: center;
-  color: #8A7A79;
+  color: #5a8188;
   padding: 60px 40px;
   font-style: italic;
   font-size: 18px;
   background: white;
   border-radius: 15px;
   margin: 20px;
-  border: 2px dashed #D3A588;
+  border: 2px dashed #b8d4d8;
 }
 
 .no-messages::before {
