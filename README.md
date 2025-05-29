@@ -42,8 +42,9 @@
 
 > Use the following test accounts to log in:
 
-- admin/admin
-- falta aqui um username/e a password
+- Client Profile: maria@gmail.com/maria123
+- Freelancer Profile: freelancer1@gmail.com/LTW123
+- Admin Profile: admin@gmail.com/admin
 
 
 # TalentHub - Freelance Marketplace Platform
