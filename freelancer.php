@@ -104,7 +104,6 @@ try {
     <link rel="stylesheet" href="css/header.css">
 </head>
 <body>
-    <!-- Header Section -->
     <header class="header">
         <div class="container">
             <div class="header-content">
