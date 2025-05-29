@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Database connection using PDO
+// Connect to the SQLite database using PDO
 try {
     $db = new PDO('sqlite:database.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -9,12 +9,13 @@ try {
     die("Database connection failed: " . $e->getMessage());
 }
 
+// Ensure service ID is provided in the URL
 if (!isset($_GET['id'])) {
     die("Service ID not specified.");
 }
 $serviceId = $_GET['id'];
 
-// Query to retrieve service details
+// Retrieve service details (with freelancer username and category name)
 $stmt = $db->prepare("
   SELECT s.*, u.username, c.name AS category_name
   FROM services s
@@ -24,14 +25,17 @@ $stmt = $db->prepare("
 ");
 $stmt->execute([$serviceId]);
 $service = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Show error if no service was found
 if (!$service) {
     die("Service not found.");
 }
 
+// Determine if a user is logged in and if they are the service owner
 $current_user_logged_in = isset($_SESSION['user_id']);
 $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['freelancer_id'];
 
-// Average rating and review count
+// Get average rating and total reviews for the service
 $ratingStmt = $db->prepare("
   SELECT AVG(rating) AS avg_rating, COUNT(*) AS total_reviews
   FROM ratings
@@ -41,7 +45,7 @@ $ratingStmt = $db->prepare("
 $ratingStmt->execute([$serviceId]);
 $ratingData = $ratingStmt->fetch(PDO::FETCH_ASSOC);
 
-// Get all reviews for this service
+// Retrieve all user reviews for this service
 $reviewStmt = $db->prepare("
   SELECT ratings.rating, ratings.review, users.username
   FROM ratings
@@ -111,7 +115,6 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
         <p><?= $service['delivery_time_days'] ?> days</p>
       </div>
 
-      <!-- Show average rating -->
       <div class="service-section">
         <strong>Rating</strong>
         <?php if ($ratingData['total_reviews'] > 0): ?>
@@ -121,7 +124,6 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endif; ?>
       </div>
 
-      <!-- Show all reviews -->
       <?php if (!empty($reviews)): ?>
         <div class="service-section">
           <h3>User Reviews</h3>
@@ -150,9 +152,9 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endif; ?>
       </div>
 
-      <!-- Review form  -->
-      <?php
+       <?php
       if ($current_user_logged_in && !$is_own_service) {
+          // Check if user has a completed order they haven't reviewed yet
           $checkOrder = $db->prepare("
               SELECT o.order_id 
               FROM orders o 
@@ -166,6 +168,7 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
           $checkOrder->execute([$_SESSION['user_id'], $serviceId]);
           $eligibleOrder = $checkOrder->fetch(PDO::FETCH_ASSOC);
 
+          // Show review form if eligible
           if ($eligibleOrder): ?>
               <div class="service-section">
                   <h3>Leave a Review</h3>
@@ -184,10 +187,12 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
                   </form>
               </div>
           <?php else:
+              // Determine why review can't be submitted
               $checkAnyOrder = $db->prepare("SELECT * FROM orders WHERE client_id = ? AND service_id = ? ORDER BY order_id DESC LIMIT 1");
               $checkAnyOrder->execute([$_SESSION['user_id'], $serviceId]);
               $lastOrder = $checkAnyOrder->fetch(PDO::FETCH_ASSOC);
 
+              // Show appropriate message
               if ($lastOrder) {
                   if ($lastOrder['status'] !== 'completed') {
                       echo '<div class="service-section"><p>Your order is still in progress. You can review the service after it\'s completed.</p></div>';
