@@ -35,75 +35,93 @@
     </div>
 
     <script>
-        function formatTime(timestamp) {
-            const date = new Date(timestamp);
-            const now = new Date();
-            const diffTime = Math.abs(now - date);
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-            
-            if (diffDays === 1) {
-                return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-            } else if (diffDays <= 7) {
-                return date.toLocaleDateString([], {weekday: 'short'});
-            } else {
-                return date.toLocaleDateString([], {month: 'short', day: 'numeric'});
-            }
-        }
+    // Formats a timestamp based on how old the message is
+    function formatTime(timestamp) {
+        const date = new Date(timestamp);  
+        const now = new Date();
+        const diffTime = Math.abs(now - date);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-        function getInitials(name) {
-            return name.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
+        // If the message is from today, show the time
+        if (diffDays === 1) {
+            return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        } 
+        // If within the past week, show the weekday
+        else if (diffDays <= 7) {
+            return date.toLocaleDateString([], {weekday: 'short'});
+        } 
+        // Otherwise, show the month and day (e.g., May 12)
+        else {
+            return date.toLocaleDateString([], {month: 'short', day: 'numeric'});
         }
+    }
 
-        function loadConversations() {
-            fetch('GetConvo.php')
-                .then(response => response.json())
-                .then(data => {
-                    const container = document.getElementById('conversations-list');
-                    
-                    if (!data.success) {
-                        container.innerHTML = `<div class="error">Error loading conversations: ${data.error}</div>`;
-                        return;
-                    }
-                    
-                    if (data.conversations.length === 0) {
-                        container.innerHTML = `
-                            <div class="no-conversations">
-                                <h3>No conversations yet</h3>
-                                <p>Start a conversation by messaging someone from a service page!</p>
-                            </div>
-                        `;
-                        return;
-                    }
-                    
-                    container.innerHTML = data.conversations.map(conv => `
-                        <div class="conversation-item" onclick="openConversation(${conv.other_user_id})">
-                            <div class="avatar">
-                                ${getInitials(conv.other_name || conv.other_username)}
-                            </div>
-                            <div class="conversation-details">
-                                <div class="conversation-name">${conv.other_name || conv.other_username}</div>
-                                <div class="conversation-username">@${conv.other_username}</div>
-                                <div class="last-message">${conv.last_message}</div>
-                            </div>
-                            <div class="message-time">
-                                ${formatTime(conv.last_message_time)}
-                            </div>
+    // Generates a 2-letter avatar using initials from the user's name or username
+    function getInitials(name) {
+        return name
+            .split(' ')                   
+            .map(word => word[0])            
+            .join('')                        
+            .toUpperCase()                   
+            .slice(0, 2);                    
+    }
+
+    // Loads the list of recent conversations via AJAX
+    function loadConversations() {
+        fetch('GetConvo.php')           
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('conversations-list');
+                
+                // Display error if backend returned an error
+                if (!data.success) {
+                    container.innerHTML = `<div class="error">Error loading conversations: ${data.error}</div>`;
+                    return;
+                }
+
+                // Show a friendly message if there are no conversations
+                if (data.conversations.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-conversations">
+                            <h3>No conversations yet</h3>
+                            <p>Start a conversation by messaging someone from a service page!</p>
                         </div>
-                    `).join('');
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    document.getElementById('conversations-list').innerHTML = 
-                        '<div class="error">Error loading conversations. Please try again later.</div>';
-                });
-        }
+                    `;
+                    return;
+                }
 
-        function openConversation(userId) {
-            window.location.href = `message.html?user_id=${userId}`;
-        }
+                // Render conversation list dynamically
+                container.innerHTML = data.conversations.map(conv => `
+                    <div class="conversation-item" onclick="openConversation(${conv.other_user_id})">
+                        <div class="avatar">
+                            ${getInitials(conv.other_name || conv.other_username)} <!-- Avatar initials -->
+                        </div>
+                        <div class="conversation-details">
+                            <div class="conversation-name">${conv.other_name || conv.other_username}</div>
+                            <div class="conversation-username">@${conv.other_username}</div>
+                            <div class="last-message">${conv.last_message}</div>
+                        </div>
+                        <div class="message-time">
+                            ${formatTime(conv.last_message_time)}
+                        </div>
+                    </div>
+                `).join('');
+            })
+            .catch(error => {
+                // Fallback error display
+                console.error('Error:', error);
+                document.getElementById('conversations-list').innerHTML = 
+                    '<div class="error">Error loading conversations. Please try again later.</div>';
+            });
+    }
 
-        // Load conversations when page loads
-        document.addEventListener('DOMContentLoaded', loadConversations);
-    </script>
+    // Navigates to the message page for the selected user
+    function openConversation(userId) {
+        window.location.href = `message.html?user_id=${userId}`;
+    }
+
+    // Trigger conversation loading once the page has fully loaded
+    document.addEventListener('DOMContentLoaded', loadConversations);
+</script>
 </body>
 </html>
