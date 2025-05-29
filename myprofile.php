@@ -245,7 +245,9 @@ try {
     $hasFreelancer = in_array('freelancer', $roles);
     $hasAdmin = in_array('admin', $roles);
 
-    if ($hasFreelancer) {
+    if ($hasAdmin) {
+        $roleStr = 'Admin';
+    } elseif ($hasFreelancer) {
         $roleStr = 'Freelancer';
     } elseif ($hasClient) {
         $roleStr = 'Client';
