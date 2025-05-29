@@ -72,7 +72,7 @@ html {
 /* Highlight text within hero */
 .hero h1 .highlight {
     font-style: italic;
-    color: #8a7a7a;
+    color: #5a8188;
 }
 
 /* Hero subtitle */
@@ -86,7 +86,7 @@ html {
 /* Call-to-action button */
 .cta-button {
     display: inline-block;
-    background-color: #8a7a7a;
+    background-color: #5a8188;
     color: white;
     padding: 20px 40px;
     border-radius: 8px;
@@ -98,9 +98,9 @@ html {
 }
 
 .cta-button:hover {
-    background-color: #6b5b5b;
+    background-color: #4a6f76;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(138, 122, 122, 0.3);
+    box-shadow: 0 6px 20px rgba(90, 129, 136, 0.3);
 }
 
 /* ===== CONTENT SECTIONS ===== */
@@ -216,7 +216,7 @@ html {
     transform: translateY(-50%);
     width: 3px;
     height: 0;
-    background-color: #8a7a7a;
+    background-color: #5a8188;
     transition: height 0.3s ease;
 }
 
@@ -307,7 +307,7 @@ html {
 
 /* ===== FOOTER ===== */
 .footer {
-    background-color: #8a7a7a;
+    background-color: #5a8188;
     color: white;
     text-align: center;
     padding: 60px 0;

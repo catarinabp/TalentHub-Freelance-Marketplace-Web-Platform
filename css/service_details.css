@@ -7,8 +7,8 @@
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #a68b5b, #7d6240);
-  color: #3a2b1c;
+  background: linear-gradient(135deg, #5a8188, #4a6f75);
+  color: #2c4a4f;
 }
 
 /* Page Container */
@@ -22,7 +22,7 @@ body {
 h1 {
   text-align: center;
   font-size: 32px;
-  color: #5a3b22;
+  color: #ffffff;
   margin-bottom: 40px;
 }
 
@@ -51,14 +51,14 @@ h1 {
 .service-card h2 {
   margin-top: 0;
   font-size: 20px;
-  color: #6b4423;
+  color: #4a6f75;
 }
 
 /* Service Description */
 .description {
   font-size: 14px;
   margin: 12px 0;
-  color: #5b4a3c;
+  color: #5a8188;
 }
 
 /* Service Meta Information (price, duration etc) */
@@ -79,7 +79,7 @@ h1 {
 
 /* Primary Button Styles */
 .service-actions button {
-  background: linear-gradient(135deg, #8b7355, #a68b5b);
+  background: linear-gradient(135deg, #668b92, #5a8188);
   color: white;
   border: none;
   padding: 10px 20px;
@@ -92,7 +92,7 @@ h1 {
 
 /* Button Hover Effect */
 .service-actions button:hover {
-  background: linear-gradient(135deg, #a68b5b, #8b7355);
+  background: linear-gradient(135deg, #5a8188, #668b92);
 }
 
 /* Mobile Responsive Styles */

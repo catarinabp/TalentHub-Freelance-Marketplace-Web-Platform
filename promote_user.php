@@ -1,48 +1,73 @@
 <?php
-$db = new SQLite3('database.db');
-    
+declare(strict_types=1);
+
+try {
+    $pdo = new PDO('sqlite:database.db');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    die('Database connection failed: ' . $e->getMessage());
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
     $username = trim($_POST['username']);
     
+    // Validate input
     if (empty($username)) {
         echo "Username cannot be empty.";
         exit;
     }
     
-    $userStmt = $db->prepare("SELECT user_id FROM users WHERE username = ?");
-    $userStmt->bindValue(1, $username, SQLITE3_TEXT);
-    $userResult = $userStmt->execute();
-    $userData = $userResult->fetchArray(SQLITE3_ASSOC);
-    $userStmt->close();
-    
-    if (!$userData) {
-        echo "User '$username' not found.";
+    // Sanitize username to prevent basic injection attempts
+    if (!preg_match('/^[a-zA-Z0-9_-]+$/', $username)) {
+        echo "Invalid username format.";
         exit;
     }
     
-    $userId = $userData['user_id'];
-    
-    $checkAdminStmt = $db->prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role = 'admin'");
-    $checkAdminStmt->bindValue(1, $userId, SQLITE3_INTEGER);
-    $adminResult = $checkAdminStmt->execute();
-    $isAlreadyAdmin = $adminResult->fetchArray();
-    $checkAdminStmt->close();
-    
-    if ($isAlreadyAdmin) {
-        echo "User '$username' is already an admin.";
-        exit;
+    try {
+        // Start transaction for data consistency
+        $pdo->beginTransaction();
+        
+        // Check if user exists
+        $userStmt = $pdo->prepare("SELECT user_id FROM users WHERE username = :username");
+        $userStmt->execute(['username' => $username]);
+        $userData = $userStmt->fetch();
+        
+        if (!$userData) {
+            echo "User '" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "' not found.";
+            $pdo->rollBack();
+            exit;
+        }
+        
+        $userId = (int)$userData['user_id'];
+        
+        // Check if user is already an admin
+        $checkAdminStmt = $pdo->prepare("SELECT 1 FROM user_roles WHERE user_id = :user_id AND role = 'admin'");
+        $checkAdminStmt->execute(['user_id' => $userId]);
+        $isAlreadyAdmin = $checkAdminStmt->fetch();
+        
+        if ($isAlreadyAdmin) {
+            echo "User '" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "' is already an admin.";
+            $pdo->rollBack();
+            exit;
+        }
+        
+        // Insert admin role
+        $insertStmt = $pdo->prepare("INSERT INTO user_roles (user_id, role) VALUES (:user_id, 'admin')");
+        $insertStmt->execute(['user_id' => $userId]);
+        
+        // Commit transaction
+        $pdo->commit();
+        
+        echo "User '" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "' successfully promoted to admin.";
+        
+    } catch (PDOException $e) {
+        // Rollback transaction on error
+        $pdo->rollBack();
+        echo "Database error: " . $e->getMessage();
     }
-    
-    $insertStmt = $db->prepare("INSERT INTO user_roles (user_id, role) VALUES (?, 'admin')");
-    $insertStmt->bindValue(1, $userId, SQLITE3_INTEGER);
-    $insertStmt->execute();
-    $insertStmt->close();
-    
-    echo "User '$username' successfully promoted to admin.";
     
 } else {
     echo "Invalid request.";
 }
-
-$db->close();
 ?>

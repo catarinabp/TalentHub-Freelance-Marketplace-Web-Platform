@@ -7,8 +7,8 @@
 body {
   font-family: 'Inter', sans-serif;
   margin: 0;
-  background: linear-gradient(135deg, #8b7355 0%, #a68b5b 50%, #7d6240 100%);
-  color: #4a3728;
+  background: linear-gradient(135deg, #5a8188 0%, #6b9aa2 50%, #4a7078 100%);
+  color: #2d4a4f;
 }
 
 /* Page Container - Centered Layout */
@@ -36,7 +36,7 @@ h1 {
   font-size: 32px;
   font-weight: 700;
   text-align: center;
-  color: #6b4423;
+  color: #4a7078;
   margin-bottom: 16px;
 }
 
@@ -46,7 +46,7 @@ h1::after {
   display: block;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, #8b7355, #a68b5b);
+  background: linear-gradient(90deg, #5a8188, #6b9aa2);
   margin: 12px auto 32px;
   border-radius: 2px;
 }
@@ -61,7 +61,7 @@ h1::after {
   display: block;
   font-weight: 600;
   margin-bottom: 6px;
-  color: #6b4423;
+  color: #4a7078;
 }
 
 /* Contact Information Box */
@@ -69,21 +69,21 @@ h1::after {
   margin-top: 40px;
   padding: 24px;
   background: #fefcfa;
-  border: 2px solid #e8ddd4;
+  border: 2px solid #d4e8ea;
   border-radius: 16px;
 }
 
 /* Contact Box Heading */
 .contact-box h3 {
   margin-top: 0;
-  color: #6b4423;
+  color: #4a7078;
 }
 
 /* Contact Button/Link */
 .contact-box a {
   display: inline-block;
   margin-top: 10px;
-  background: linear-gradient(135deg, #8b7355 0%, #a68b5b 100%);
+  background: linear-gradient(135deg, #5a8188 0%, #6b9aa2 100%);
   color: white;
   padding: 12px 24px;
   border-radius: 10px;
@@ -95,7 +95,7 @@ h1::after {
 
 /* Contact Button Hover Effect */
 .contact-box a:hover {
-  background: linear-gradient(135deg, #a68b5b, #8b7355);
+  background: linear-gradient(135deg, #6b9aa2, #5a8188);
 }
 
 /* Paragraph Defaults */

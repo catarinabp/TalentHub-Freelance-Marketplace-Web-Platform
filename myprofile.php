@@ -19,21 +19,21 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         // Handle image upload
-        if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
+        if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === UPLOAD_ERR_OK) {
             $uploadDir = 'uploads/';
             if (!file_exists($uploadDir)) {
                 mkdir($uploadDir, 0777, true);
             }
 
-            $fileTmpPath = $_FILES['profile_image']['tmp_name'];
-            $fileName = basename($_FILES['profile_image']['name']);
+            $fileTmpPath = $_FILES['profile_photo']['tmp_name'];
+            $fileName = basename($_FILES['profile_photo']['name']);
             $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
             $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
 
             if (in_array($fileExtension, $allowedExtensions)) {
                 $newFileName = $uploadDir . 'user_' . $user_id . '.' . $fileExtension;
                 if (move_uploaded_file($fileTmpPath, $newFileName)) {
-                    $stmt = $db->prepare("UPDATE users SET profile_image = ? WHERE user_id = ?");
+                    $stmt = $db->prepare("UPDATE users SET profile_photo = ? WHERE user_id = ?");
                     $stmt->execute([$newFileName, $user_id]);
                     $message = "Profile image updated successfully!";
                 }
@@ -127,7 +127,7 @@ try {
     }
 
     // Get user info
-    $userStmt = $db->prepare("SELECT username, full_name, email, profile_image FROM users WHERE user_id = ?");
+    $userStmt = $db->prepare("SELECT username, full_name, email, profile_photo FROM users WHERE user_id = ?");
     $userStmt->execute([$user_id]);
     $user = $userStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -244,7 +244,6 @@ if (isset($_SESSION['error'])) {
                     <a href="searching.html" class="nav-link">Find Talent</a>
                     <a href="freelancer.php">Become a Seller</a>
                     <a href="myprofile.php" class="nav-link">My profile</a>
-                    <a href="login.html" class="nav-link login-btn">Log in</a>
                 </nav>
             </div>
         </div>
@@ -272,8 +271,8 @@ if (isset($_SESSION['error'])) {
                 <div class="text-wrapper-8"><?= htmlspecialchars($roleStr) ?> Profile</div>
 
                <div class="imagem" title="Profile Image">
-      <?php if (!empty($user['profile_image']) && file_exists($user['profile_image'])): ?>
-        <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile Image" />
+      <?php if (!empty($user['profile_photo']) && file_exists($user['profile_photo'])): ?>
+        <img src="<?= htmlspecialchars($user['profile_photo']) ?>" alt="Profile Image" />
       <?php else: ?>
         <span style="color: #aaa; display: flex; align-items: center; justify-content: center; height: 100%;"></span>
       <?php endif; ?>
@@ -281,7 +280,7 @@ if (isset($_SESSION['error'])) {
     
     <!-- Hidden form for profile image upload -->
     <form id="profileImageForm" method="POST" enctype="multipart/form-data">
-      <input type="file" name="profile_image" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
+      <input type="file" name="profile_photo" id="imageUpload" accept="image/*" onchange="document.getElementById('profileImageForm').submit()" />
     </form>
   </div>
             <div class="profile-2">
@@ -318,7 +317,7 @@ if (isset($_SESSION['error'])) {
             <!-- My Services (for freelancers and admins) -->
             <?php if (($hasFreelancer || $hasAdmin) && !empty($ownedServices)): ?>
             <div class="services-section">
-                <h2><?= $hasAdmin ? 'Services I Manage' : 'My Services' ?></h2>
+                <h2>My Services</h2>
                 <div class="services-grid">
                 <?php foreach ($ownedServices as $service): ?>
                     <div class="service-card">

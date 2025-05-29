@@ -39,22 +39,22 @@ body {
 
 .back-button a {
   text-decoration: none;
-  color: #8A7A7A;
+  color: #5a8188;
   font-size: 16px;
   background-color: #fff;
-  border: 1px solid #8A7A7A;
+  border: 1px solid #5a8188;
   padding: 8px 12px;
   border-radius: 6px;
   transition: background-color 0.3s;
 }
 
 .back-button a:hover {
-  background-color: #e8e8e8;
+  background-color: #e8f1f2;
 }
 
 /* Content section styling */
 .section {
-  border-left: 4px solid #8A7A7A;
+  border-left: 4px solid #5a8188;
   padding: 20px;
   margin-bottom: 30px;
   background-color: #fdfdfd;
@@ -63,7 +63,7 @@ body {
 
 /* Heading level 2 styles */
 h2 {
-  color: #8A7A7A;
+  color: #5a8188;
   margin-top: 0;
 }
 
@@ -84,12 +84,12 @@ input, button {
 
 /* Button specific styles */
 button {
-  background-color: #8A7A7A;
+  background-color: #5a8188;
   color: white;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: #6e6160;
+  background-color: #4a6f75;
 }
