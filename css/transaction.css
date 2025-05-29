@@ -1,11 +1,20 @@
+/* ===================== */
+/* CHECKOUT PAGE LAYOUT  */
+/* ===================== */
+
+/* Main checkout container with two-column layout */
 .checkout-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
     display: grid;
-    grid-template-columns: 1fr 400px;
+    grid-template-columns: 1fr 400px; /* Main content | Order summary */
     gap: 30px;
 }
+
+/* ===================== */
+/* ORDER SUMMARY SECTION */
+/* ===================== */
 
 .order-summary {
     background: #f8f9fa;
@@ -15,6 +24,7 @@
     height: fit-content;
 }
 
+/* Individual service item in summary */
 .service-card {
     display: flex;
     gap: 15px;
@@ -23,6 +33,7 @@
     border-bottom: 1px solid #dee2e6;
 }
 
+/* Service image placeholder */
 .service-image {
     width: 80px;
     height: 60px;
@@ -35,6 +46,7 @@
     color: #6c757d;
 }
 
+/* Service text details */
 .service-details h4 {
     margin: 0 0 5px 0;
     font-size: 16px;
@@ -46,22 +58,29 @@
     font-size: 14px;
 }
 
+/* Price breakdown section */
 .price-breakdown {
     margin: 20px 0;
 }
 
+/* Individual price row (subtotal, tax, etc) */
 .price-row {
     display: flex;
     justify-content: space-between;
     margin-bottom: 10px;
 }
 
+/* Total price row */
 .price-row.total {
     font-weight: bold;
     font-size: 18px;
     padding-top: 10px;
     border-top: 1px solid #dee2e6;
 }
+
+/* ===================== */
+/* CHECKOUT FORM SECTION */
+/* ===================== */
 
 .checkout-form {
     background: white;
@@ -70,6 +89,7 @@
     border: 1px solid #e9ecef;
 }
 
+/* Form sections (shipping, payment, etc) */
 .form-section {
     margin-bottom: 30px;
 }
@@ -81,6 +101,7 @@
     padding-bottom: 5px;
 }
 
+/* Form input groups */
 .form-group {
     margin-bottom: 15px;
 }
@@ -91,7 +112,10 @@
     font-weight: 500;
 }
 
-.form-group input, .form-group textarea, .form-group select {
+/* Form input fields */
+.form-group input,
+.form-group textarea,
+.form-group select {
     width: 100%;
     padding: 10px;
     border: 1px solid #ced4da;
@@ -104,11 +128,16 @@
     resize: vertical;
 }
 
+/* Two-column form rows */
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
+
+/* ===================== */
+/* PAYMENT METHODS       */
+/* ===================== */
 
 .payment-methods {
     display: grid;
@@ -117,6 +146,7 @@
     margin-bottom: 15px;
 }
 
+/* Individual payment method card */
 .payment-method {
     padding: 15px;
     border: 2px solid #e9ecef;
@@ -135,6 +165,7 @@
     background-color: #e3f2fd;
 }
 
+/* Payment details (shown when method selected) */
 .payment-details {
     display: none;
     margin-top: 15px;
@@ -147,6 +178,10 @@
 .payment-details.active {
     display: block;
 }
+
+/* ===================== */
+/* SUBMIT BUTTON         */
+/* ===================== */
 
 .submit-btn {
     width: 100%;
@@ -170,6 +205,10 @@
     cursor: not-allowed;
 }
 
+/* ===================== */
+/* SECURITY NOTICE       */
+/* ===================== */
+
 .security-notice {
     background: #d4edda;
     border: 1px solid #c3e6cb;
@@ -179,6 +218,10 @@
     margin-bottom: 20px;
     font-size: 14px;
 }
+
+/* ===================== */
+/* PROCESSING OVERLAY     */
+/* ===================== */
 
 .processing-overlay {
     display: none;
@@ -202,6 +245,7 @@
     width: 90%;
 }
 
+/* Loading spinner animation */
 .spinner {
     border: 4px solid #f3f3f3;
     border-top: 4px solid #007bff;
@@ -217,6 +261,7 @@
     100% { transform: rotate(360deg); }
 }
 
+/* Status messages */
 .success-message {
     color: #28a745;
     font-weight: bold;
@@ -227,10 +272,16 @@
     font-weight: bold;
 }
 
+/* ===================== */
+/* RESPONSIVE DESIGN     */
+/* ===================== */
+
 @media (max-width: 768px) {
+    /* Switch to single column layout on mobile */
     .checkout-container {
         grid-template-columns: 1fr;
     }
+    /* Stack form fields vertically */
     .form-row {
         grid-template-columns: 1fr;
     }

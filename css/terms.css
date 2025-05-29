@@ -1,11 +1,14 @@
+/* Global Reset and Base Styles */
 * {
     box-sizing: border-box;
 }
 
+/* Link Styles */
 a {
     text-decoration: none;
 }
 
+/* Body Styles */
 body {
     font-family: 'Inter', sans-serif;
     background-color: #ffffff;
@@ -14,11 +17,13 @@ body {
     overflow-x: hidden;
 }
 
+/* Accessibility Focus Styles for Buttons */
 button:focus-visible {
     outline: 2px solid #4a90e2 !important;
     outline: -webkit-focus-ring-color auto 5px !important;
 }
 
+/* Main Page Heading Section */
 .page-heading {
     position: relative;
     width: 100%;
@@ -29,6 +34,7 @@ button:focus-visible {
     padding-top: 55px;
 }
 
+/* Main Heading Text Styles */
 .text-wrapper {
     height: 77px;
     text-align: center;
@@ -41,6 +47,7 @@ button:focus-visible {
     white-space: nowrap;
 }
 
+/* Divider Line Styles */
 .divider {
     width: calc(100% - 184px);
     height: 2px;
@@ -48,6 +55,7 @@ button:focus-visible {
     object-fit: cover;
 }
 
+/* Terms and Conditions Container */
 .terms-container {
     margin-top: 60px;
     margin-left: 96px;
@@ -60,6 +68,7 @@ button:focus-visible {
     padding-bottom: 60px;
 }
 
+/* Terms Headings */
 .terms-container h1 {
     font-family: "Newsreader", serif;
     font-size: 48px;
@@ -67,6 +76,7 @@ button:focus-visible {
     margin-bottom: 12px;
 }
 
+/* Terms Paragraph Text */
 .terms-container p {
     font-size: 16px;
     color: #333;
@@ -74,15 +84,18 @@ button:focus-visible {
     margin-bottom: 16px;
 }
 
+/* Terms Strong/Emphasis Text */
 .terms-container strong {
     color: #8a7a7a;
 }
 
+/* Tablet and Smaller Devices */
 @media (max-width: 768px) {
     .container {
         padding: 0 15px;
     }
 
+    /* Mobile Menu Toggle Button */
     .mobile-menu-toggle {
         display: block;
         position: absolute;
@@ -91,37 +104,45 @@ button:focus-visible {
         transform: translateY(-50%);
     }
 
+    /* Responsive Text Styles */
     .text-wrapper {
         font-size: 48px;
         text-align: center;
     }
 
+    /* Responsive Divider */
     .divider {
         margin-left: 20px;
         width: calc(100% - 40px);
     }
 
+    /* Responsive Terms Container */
     .terms-container {
         margin-left: 20px;
         margin-right: 20px;
         max-width: calc(100% - 40px);
     }
 
+    /* Responsive Headings */
     .terms-container h1 {
         font-size: 36px;
     }
 }
 
+/* Mobile Devices */
 @media (max-width: 480px) {
+    /* Mobile Text Styles */
     .text-wrapper {
         font-size: 36px;
         line-height: 44px;
     }
 
+    /* Mobile Headings */
     .terms-container h1 {
         font-size: 28px;
     }
 
+    /* Mobile Paragraph Text */
     .terms-container p {
         font-size: 14px;
     }
