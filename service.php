@@ -31,7 +31,7 @@ if (!$service) {
 $current_user_logged_in = isset($_SESSION['user_id']);
 $is_own_service = $current_user_logged_in && $_SESSION['user_id'] == $service['freelancer_id'];
 
-// ✅ Average rating and review count
+// Average rating and review count
 $ratingStmt = $db->prepare("
   SELECT AVG(rating) AS avg_rating, COUNT(*) AS total_reviews
   FROM ratings
@@ -41,7 +41,7 @@ $ratingStmt = $db->prepare("
 $ratingStmt->execute([$serviceId]);
 $ratingData = $ratingStmt->fetch(PDO::FETCH_ASSOC);
 
-// ✅ Get all reviews for this service
+// Get all reviews for this service
 $reviewStmt = $db->prepare("
   SELECT ratings.rating, ratings.review, users.username
   FROM ratings
@@ -111,7 +111,7 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
         <p><?= $service['delivery_time_days'] ?> days</p>
       </div>
 
-      <!-- ✅ Show average rating -->
+      <!-- Show average rating -->
       <div class="service-section">
         <strong>Rating</strong>
         <?php if ($ratingData['total_reviews'] > 0): ?>
@@ -121,7 +121,7 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endif; ?>
       </div>
 
-      <!-- ✅ Show all reviews -->
+      <!-- Show all reviews -->
       <?php if (!empty($reviews)): ?>
         <div class="service-section">
           <h3>User Reviews</h3>
@@ -150,7 +150,7 @@ $reviews = $reviewStmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endif; ?>
       </div>
 
-      <!-- Review form (already working as you posted) -->
+      <!-- Review form  -->
       <?php
       if ($current_user_logged_in && !$is_own_service) {
           $checkOrder = $db->prepare("
