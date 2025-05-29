@@ -1,5 +1,4 @@
 <?php
-// Category Services Display Page - PDO Version
 
 // PDO connection with error handling
 try {
@@ -17,7 +16,7 @@ if (!isset($_GET['name'])) {
 
 $categoryName = $_GET['name'];
 
-// First query: Get category ID by name (prevents SQL injection with prepared statement)
+// Gets category ID by name (prevents SQL injection with prepared statement)
 $stmt = $db->prepare("SELECT category_id FROM categories WHERE name = ?");
 $stmt->execute([$categoryName]);
 $result = $stmt->fetch();
@@ -28,7 +27,7 @@ if (!$result) {
 
 $categoryId = $result['category_id'];
 
-// Second query: Get all services in this category with freelancer info
+// Gets all services in this category with freelancer info
 $stmt = $db->prepare("
     SELECT s.*, u.username
     FROM services s
@@ -38,6 +37,7 @@ $stmt = $db->prepare("
 $stmt->execute([$categoryId]);
 $services = $stmt->fetchAll(); // Fetch all results at once
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
