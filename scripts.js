@@ -253,32 +253,51 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
-// Completing orders
+// Function to mark order as completed
 function markAsCompleted(orderId) {
-    if (!confirm('Are you sure you want to mark this order as completed?')) {
-        return;
-    }
-    
-    fetch('complete_order.php', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            order_id: orderId
+    if (confirm('Are you sure you want to mark this order as completed?')) {
+        // Show loading state
+        const button = document.querySelector(`button[data-order-id="${orderId}"]`);
+        button.disabled = true;
+        button.textContent = 'Processing...';
+        
+        // Send request to server
+        fetch('update_order_status.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `order_id=${orderId}&new_status=completed&csrf_token=${document.querySelector('meta[name="csrf-token"]').content}`
         })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert('Order marked as completed!');
-            location.reload(); // Refresh the page to show updated status
-        } else {
-            alert('Error: ' + (data.error || 'Unknown error occurred'));
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Network error occurred');
-    });
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Update the UI
+                const orderItem = button.closest('.order-item');
+                orderItem.querySelector('.order-status').textContent = 'completed';
+                orderItem.querySelector('.order-status').className = 'order-status status-completed';
+                button.remove();
+            } else {
+                throw new Error(data.message || 'Unknown error occurred');
+            }
+        })
+        .catch(error => {
+            alert('Error: ' + error.message);
+            button.disabled = false;
+            button.textContent = 'Complete Order';
+        });
+    }
 }
+
+// Event delegation for dynamically loaded buttons
+document.addEventListener('DOMContentLoaded', function() {
+    document.body.addEventListener('click', function(e) {
+        if (e.target.classList.contains('complete-order-btn')) {
+            const orderId = e.target.getAttribute('data-order-id');
+            markAsCompleted(orderId);
+        }
+    });
+});

@@ -52,8 +52,9 @@ CREATE TABLE orders (
         client_id INTEGER NOT NULL,
         freelancer_id INTEGER NOT NULL,
         service_id INTEGER NOT NULL,
-        status TEXT DEFAULT 'pending',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (
+        status IN ('pending', 'completed')
+    ),        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (client_id) REFERENCES users(user_id),
         FOREIGN KEY (freelancer_id) REFERENCES users(user_id),
         FOREIGN KEY (service_id) REFERENCES services(service_id)
@@ -73,7 +74,7 @@ CREATE TABLE ratings (
 );
 
 CREATE TABLE freelancer_profile (
-    user_id INTEGER, PRIMARY KEY,
+    user_id INTEGER PRIMARY KEY,
     bio TEXT,
     skills TEXT,
     FOREIGN KEY (user_id) REFERENCES users(user_id)
