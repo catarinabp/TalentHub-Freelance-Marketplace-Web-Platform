@@ -1,9 +1,7 @@
 <?php
-header('Content-Type: application/json');
-
-try {
-    $db = new SQLite3('database.db');
-} catch (Exception $e) {
+// Database connection (assuming PDO connection is already established)
+$pdo = new PDO('sqlite:database.db');
+if (!isset($pdo)) {
     echo json_encode(['error' => 'Database connection failed']);
     exit;
 }
@@ -28,16 +26,16 @@ if ($price !== '') {
 $sql .= " ORDER BY s.title ASC";
 
 try {
-    $stmt = $db->prepare($sql);
+    $stmt = $pdo->prepare($sql);
     
     for ($i = 0; $i < count($params); $i++) {
         $stmt->bindValue($i + 1, $params[$i]);
     }
     
-    $result = $stmt->execute();
+    $stmt->execute();
     $results = [];
     
-    while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $results[] = [
             'name' => $row['title']
         ];
