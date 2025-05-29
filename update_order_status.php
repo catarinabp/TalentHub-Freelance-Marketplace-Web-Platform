@@ -1,5 +1,7 @@
 <?php
+header('Content-Type: application/json');
 session_start();
+
 require_once 'db.php'; // Your database connection file
 
 // Validate user is logged in
