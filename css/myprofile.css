@@ -641,3 +641,95 @@
                 grid-template-columns: 1fr;
             }
         }
+        .received-orders-section {
+    width: 100%;
+    max-width: 1440px;
+    margin-top: 50px;
+    padding: 0 96px;
+}
+
+.received-orders-section h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #8a7a7a;
+}
+
+.orders-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-item {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-left: 4px solid #5a8188;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.order-header strong {
+    font-size: 18px;
+    color: #333;
+}
+
+.order-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-in_progress, .status-in-progress, .status-active, .status-ongoing, .status-accepted {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.order-details {
+    margin-bottom: 15px;
+}
+
+.order-details div {
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.complete-order-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.complete-order-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}

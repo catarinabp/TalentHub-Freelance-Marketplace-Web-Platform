@@ -195,6 +195,22 @@ try {
     error_log('Database error: ' . $e->getMessage());
     $error = "Database error occurred. Please try again later.";
 }
+    // Get orders received by freelancer (their services that were purchased)
+    $receivedOrders = [];
+if ($hasFreelancer) {
+    $receivedStmt = $db->prepare("
+        SELECT o.order_id, o.status, o.created_at,
+               s.service_id, s.title, s.price, s.delivery_time_days,
+               u.full_name AS client_name
+        FROM orders o
+        JOIN services s ON o.service_id = s.service_id
+        JOIN users u ON o.client_id = u.user_id
+        WHERE s.freelancer_id = ?  -- This is the key fix - use services table
+        ORDER BY o.created_at DESC
+    ");
+    $receivedStmt->execute([$user_id]);
+    $receivedOrders = $receivedStmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
 
 <!DOCTYPE html>
@@ -377,6 +393,44 @@ try {
             <?php endif; ?>
         </div>
     </div>
+    
+    <!-- Updated Orders Received Section -->
+    <?php if ($hasFreelancer && count($receivedOrders) > 0): ?>
+    <div class="received-orders-section">
+        <h2>Orders Received</h2>
+        <ul class="orders-list">
+        <?php foreach ($receivedOrders as $order): ?>
+            <li class="order-item" data-order-id="<?= $order['order_id'] ?>">
+                <div class="order-header">
+                    <strong><?= htmlspecialchars($order['title']) ?></strong>
+                    <span class="order-status status-<?= strtolower(str_replace(' ', '_', $order['status'])) ?>">
+                        <?= htmlspecialchars($order['status']) ?>
+                    </span>
+                </div>
+                <div class="order-details">
+                    <div>Client: <?= htmlspecialchars($order['client_name'] ?? 'Unknown Client') ?></div>
+                    <div>Price: $<?= number_format($order['price'], 2) ?></div>
+                    <div>Ordered on: <?= htmlspecialchars($order['created_at']) ?></div>
+                </div>
+                
+                <!-- Check for different possible status values -->
+                <?php if (in_array($order['status'], ['in_progress', 'in-progress', 'active', 'ongoing', 'accepted'])): ?>
+                    <button class="complete-order-btn" 
+                            onclick="markAsCompleted(<?= $order['order_id'] ?>)"
+                            data-order-id="<?= $order['order_id'] ?>">
+                        Complete Order
+                    </button>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+        </ul>
+    </div>
+<?php elseif ($hasFreelancer): ?>
+    <div class="received-orders-section">
+        <h2>Orders Received</h2>
+        <p>No orders received yet.</p>
+    </div>
+<?php endif; ?>
 
     <!-- Modals -->
     <div id="fullNameModal" class="modal">

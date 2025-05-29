@@ -23,11 +23,12 @@ if (!$order_id) {
 
 try {
     // Verify the order belongs to this freelancer
+    
     $stmt = $db->prepare("
         SELECT o.order_id, o.client_id, o.service_id, s.title 
         FROM orders o
         JOIN services s ON o.service_id = s.service_id
-        WHERE o.order_id = ? AND o.freelancer_id = ? AND o.status != 'completed'
+        WHERE o.order_id = ? AND s.freelancer_id = ? AND o.status != 'completed'
     ");
     $stmt->execute([$order_id, $freelancer_id]);
     $order = $stmt->fetch(PDO::FETCH_ASSOC);

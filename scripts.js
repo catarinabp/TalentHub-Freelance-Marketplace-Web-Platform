@@ -252,3 +252,33 @@ window.addEventListener('beforeunload', () => {
     window.messageSystem.destroy();
   }
 });
+
+// Completing orders
+function markAsCompleted(orderId) {
+    if (!confirm('Are you sure you want to mark this order as completed?')) {
+        return;
+    }
+    
+    fetch('complete_order.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            order_id: orderId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Order marked as completed!');
+            location.reload(); // Refresh the page to show updated status
+        } else {
+            alert('Error: ' + (data.error || 'Unknown error occurred'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Network error occurred');
+    });
+}
